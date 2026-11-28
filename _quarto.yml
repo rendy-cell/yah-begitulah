@@ -8,8 +8,8 @@ project:
     - assets/epub-reader.js
 
 book:
-  title: "Quarto Template"
-  author: "Bakti Siregar, M.Sc."
+  title: "Pengantar Statistika"
+  author: "Arjuna Agustrimono Sitompul"
   date: today
   description: "Deskripsi singkat tentang buku"
   cover-image: images/Cover.png
@@ -52,7 +52,7 @@ format:
     include-after-body: assets/hover-preview.html
     include-in-header:
       text: |
-        <meta name="author" content="Bakti Siregar, M.Sc.">
+        <meta name="author" content="Arjuna Agustrimono Sitompul">
   pdf:
     documentclass: book
     pdf-engine: xelatex

@@ -1,36 +1,32 @@
 ---
 # title: "Kata Pengantar"
-author: "Bakti Siregar, M.Sc."
+author: "Arjuna Agustrimono Sitompul"
 description: "Deskripsi Singkat"
 ---
 
 # Kata Pengantar {.unnumbered}
 
-Dengan mengucap syukur kepada Tuhan Yang Maha Esa, saya sangat senang dapat mempersembahkan eBook **"Quarto Template"** kepada para pembaca dan pengguna. eBook ini disusun sebagai panduan praktis untuk membantu mahasiswa, dosen, peneliti, serta praktisi dalam memanfaatkan Quarto sebagai salah satu perangkat untuk menyusun, mengelola, dan menerbitkan dokumen secara profesional.
+Puji syukur ke hadirat Tuhan Yang Maha Esa atas segala rahmat dan karunia-Nya, sehingga eBook **"Pengantar Statistika"** ini dapat terselesaikan dengan baik. Buku ini lahir dari keinginan untuk menghadirkan bahan bacaan yang tidak hanya membahas teori di atas kertas, tetapi juga menjembatani cara berpikir logis dalam membaca fenomena melalui angka.
 
-Quarto merupakan perangkat *open-source scientific and technical publishing* yang memungkinkan pengguna mengintegrasikan teks, kode pemrograman, hasil analisis, visualisasi data, serta berbagai elemen pendukung lainnya ke dalam satu dokumen. Dengan Quarto, proses penulisan dan publikasi dapat dilakukan secara lebih terstruktur, reproducible, dan efisien dalam berbagai format keluaran, seperti HTML, PDF, Microsoft Word, serta format publikasi lainnya.
+Di tengah banjir informasi saat ini, kemampuan memahami data bukan lagi sekadar keahlian tambahan, melainkan kebutuhan dasar di berbagai bidang—mulai dari riset akademik, bisnis, hingga pengambilan kebijakan publik. Statistika hadir sebagai alat bantu utama untuk menyaring kerumitan data menjadi informasi yang bermakna, terukur, dan jauh dari sekadar asumsi.
 
-Contoh sitasi: tuliskan `[@xie2015]` untuk merujuk entri `xie2015` di `references/book.bib`. Pada hasil render, sitasinya tampil seperti ini [@xie2015].
+Pembahasan dalam eBook ini dirancang mengalir dari konsep yang paling mendasar menuju penerapan praktis. Pembaca akan diajak mengenali karakteristik data dan cara penyajiannya, memahami ukuran pemusatan serta keragaman nilai, menelusuri konsep peluang dan berbagai distribusi teoretis, hingga melangkah ke ranah statistika inferensial untuk melakukan penaksiran dan pengujian hipotesis. Setiap topik dilengkapi dengan ilustrasi kasus serta visualisasi pendukung agar konsep abstrak lebih mudah dibayangkan dan dipraktikkan.
 
-Melalui eBook ini, pembaca akan diperkenalkan pada penggunaan template Quarto, mulai dari pengenalan struktur proyek, pengaturan konfigurasi, penulisan dokumen menggunakan Markdown, integrasi kode pemrograman, pengelolaan referensi, hingga proses *rendering* menjadi dokumen yang siap digunakan dan dipublikasikan.
+Tujuan utama penyusunan buku ini adalah membantu pembaca—baik mahasiswa yang baru menempuh mata kuliah statistika maupun pembelajar mandiri—agar tidak terjebak pada hafalan rumus semata. Lebih dari itu, pembaca diharapkan mampu memilih metode analisis yang tepat dan menafsirkan hasilnya secara kritis sesuai konteks masalah yang dihadapi.
 
-Materi disusun secara bertahap agar mudah dipahami dan dipraktikkan, termasuk oleh pengguna yang baru pertama kali mengenal Quarto. Template dan contoh yang disajikan diharapkan dapat menjadi referensi dalam mengembangkan berbagai kebutuhan dokumentasi akademik, laporan penelitian, modul pembelajaran, buku elektronik, maupun publikasi berbasis data.
+Penyusunan buku ini tentu tidak luput dari berbagai keterbatasan. Segala bentuk masukan, koreksi, maupun saran konstruktif dari para pembaca sangat terbuka untuk penyempurnaan pada edisi mendatang. Semoga kehadiran eBook ini dapat menjadi teman belajar yang menyenangkan sekaligus memberi kontribusi nyata bagi pengembangan literasi data di Indonesia.
 
-Saya berharap eBook ini dapat memberikan manfaat nyata dalam mendukung peningkatan literasi digital, produktivitas akademik, dan penerapan praktik penulisan ilmiah yang modern. Lebih dari sekadar panduan teknis, eBook ini diharapkan dapat mendorong pembaca untuk mengeksplorasi berbagai kemampuan Quarto dan mengembangkan template sesuai dengan kebutuhan masing-masing.
-
-Saya menyadari bahwa eBook ini masih memiliki ruang untuk penyempurnaan. Oleh karena itu, kritik, saran, dan masukan dari para pembaca sangat diharapkan sebagai bahan evaluasi untuk pengembangan edisi berikutnya.
-
-Akhir kata, semoga eBook ini dapat menjadi referensi yang bermanfaat dan memberikan kontribusi positif bagi dunia pendidikan, penelitian, dan pengembangan ilmu pengetahuan.
-
-**Bakti Siregar, M.Sc.**  
+**Arjuna Agustrimono Sitompul**  
 Penulis
 
 
 ## Penulis 
 
-![Foto Bakti Siregar, M.Sc.](images/author/Bakti.png){.author-portrait width=1.5in fig-align="right" fig-pos="H"}
+![Foto Arjuna Agustrimono Sitompul](images/author/arjuna.jpg){.author-portrait width=1.5in fig-align="right" fig-pos="H"}
 
-**[Bakti Siregar, M.Sc., CDS](https://www.linkedin.com/in/dsciencelabs/)** bekerja sebagai Dosen di Prodi Sains Data Institut Teknologi Sains Bandung. Beliau adalah meraih gelar Magister-nya dari Departemen Matematika Terapan (Applied Mathematics) National Sun Yat Sen University, Taiwan. Selain mengajar beliau juga pernah bekerja sebagai **Data Scientist Freelance** di perusahaan-perusahaan ternama seperti [JNE](https://www.jne.co.id/id/beranda), [Samora Group](https://www.samoragroup.co.id/home/en), [Pertamina](https://www.pertamina.com/), dan saat ini masih aktif sebagai **Data Scientist Freelance** di [PT. Green City Traffic](PT. Green City Traffic). Beliau memiliki antusiasme khusus dalam mengerjakan proyek (mengajar) Big Data Analytics, Machine Learning, Optimisasi, dan Analisis Time Series di bidang keuangan dan investasi. Keahlian utama yang dimilikinya adalah bahasa pemrograman Statistik seperti R Studio dan Python. Beliau juga sudah terbiasa dalam mengaplikasikan sistem basis data MySQL/NoSQL untuk manajemen data, serta mahir dalam menggunakan tools Big Data seperti Spark dan Hadoop. Beberapa project beliau dapat dilihat di link berikut: [Rpubs](https://rpubs.com/dsciencelabs), [Github](https://github.com/dsciencelabs), [Website](https://dsciencelabs.github.io/web/index.html), dan [Kaggle](https://www.kaggle.com/baktisiregar/code). 
+**[Arjuna Agustrimono Sitompul](https://www.linkedin.com/in/arjuna-agustrimono-sitompul-0543b1427/)** merupakan mahasiswa aktif Program Studi Sains Data di Institut Teknologi Sains Bandung (ITSB). Sebagai pembelajar di bidang sains data, ia memiliki ketertarikan besar pada analisis statistika, eksplorasi data, visualisasi, serta pemrograman untuk pengolahan data.
+
+Selama menempuh perkuliahan, Arjuna terus mengasah kemampuannya dalam menggunakan bahasa pemrograman yang umum digunakan dalam analisis data, seperti R (melalui RStudio) dan Python, serta memanfaatkan Quarto untuk menyusun dokumen dan laporan berbasis data secara terstruktur. Penyusunan eBook ini menjadi bagian dari proses belajarnya dalam mendalami konsep dasar statistika sekaligus menuangkannya ke dalam bahan bacaan yang mudah dipahami oleh sesama mahasiswa maupun pembaca pemula.
 
 
 ## Ucapan Terima Kasih 
@@ -48,4 +44,4 @@ Saya berharap Template eBook ini dapat menjadi referensi yang bermanfaat dan mem
 
 Semua masukan dan tanggapan Anda sangat berarti bagi kami untuk memperbaiki Ebook Quarto Template ini kedepannya. Bagi para pembaca/pengguna yang ingin menyampaikan masukan dan tanggapan, dipersilahkan melalui kontak dibawah ini!
 
-**Email:** dsciencelabs@outlook.com
+**Email:** arjunastpl13.com@gmail.com
