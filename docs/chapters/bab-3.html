@@ -6,9 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Arjuna Agustrimono Sitompul">
+<meta name="dcterms.date" content="2026-11-29">
 <meta name="description" content="Deskripsi singkat tentang buku">
 
-<title>3&nbsp; Bab3 – Pengantar Statistika</title>
+<title>3&nbsp; Pengumpulan dan Sampling Data – Pengantar Statistika</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -27,6 +29,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -37,7 +74,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../references/referensi.html" rel="next">
+<link href="../chapters/bab-4.html" rel="next">
 <link href="../chapters/bab-2.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -80,8 +117,38 @@ ul.task-list li input[type="checkbox"] {
 <style>html{ scroll-behavior: smooth; }</style>
 <meta name="author" content="Arjuna Agustrimono Sitompul">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -93,7 +160,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/bab-3.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bab3</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/bab-3.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Pengumpulan dan Sampling Data</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -132,19 +199,61 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/bab-1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Sampling Distribution dan Estimasi</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">bab-1.html</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/bab-2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Konsep dan Uji Hipotesis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">bab-2.html</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/bab-3.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bab3</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Pengumpulan dan Sampling Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Penyajian dan Visualisasi Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ukuran Pemusatan dan Penyebaran Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">bab-6.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">bab-7.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">bab-8.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Sampling Distribution dan Estimasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Konsep dan Uji Hipotesis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -163,7 +272,63 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Daftar Isi</h2>
    
   <ul>
-  <li><a href="#praktikum" id="toc-praktikum" class="nav-link active" data-scroll-target="#praktikum"><span class="header-section-number">3.1</span> Praktikum</a></li>
+  <li><a href="#metode-pengumpulan-data" id="toc-metode-pengumpulan-data" class="nav-link active" data-scroll-target="#metode-pengumpulan-data"><span class="header-section-number">4</span> Metode Pengumpulan Data</a>
+  <ul class="collapse">
+  <li><a href="#empat-metode-utama" id="toc-empat-metode-utama" class="nav-link" data-scroll-target="#empat-metode-utama"><span class="header-section-number">4.1</span> Empat Metode Utama</a></li>
+  <li><a href="#studi-observasional-vs-eksperimenstudi-observasional-vs-eksperimen" id="toc-studi-observasional-vs-eksperimenstudi-observasional-vs-eksperimen" class="nav-link" data-scroll-target="#studi-observasional-vs-eksperimenstudi-observasional-vs-eksperimen"><span class="header-section-number">4.2</span> Studi Observasional vs EksperimenStudi Observasional vs Eksperimen</a></li>
+  </ul></li>
+  <li><a href="#kerangka-sampelsampling-frame" id="toc-kerangka-sampelsampling-frame" class="nav-link" data-scroll-target="#kerangka-sampelsampling-frame"><span class="header-section-number">5</span> Kerangka Sampel(Sampling Frame)</a>
+  <ul class="collapse">
+  <li><a href="#populasi-simulasi" id="toc-populasi-simulasi" class="nav-link" data-scroll-target="#populasi-simulasi"><span class="header-section-number">5.1</span> Populasi Simulasi</a></li>
+  </ul></li>
+  <li><a href="#probability-sampling" id="toc-probability-sampling" class="nav-link" data-scroll-target="#probability-sampling"><span class="header-section-number">6</span> Probability Sampling</a>
+  <ul class="collapse">
+  <li><a href="#simple-random-sampling-srs" id="toc-simple-random-sampling-srs" class="nav-link" data-scroll-target="#simple-random-sampling-srs"><span class="header-section-number">6.1</span> Simple Random Sampling (SRS)</a></li>
+  <li><a href="#systematic-sampling" id="toc-systematic-sampling" class="nav-link" data-scroll-target="#systematic-sampling"><span class="header-section-number">6.2</span> Systematic Sampling</a></li>
+  <li><a href="#stratified-sampling" id="toc-stratified-sampling" class="nav-link" data-scroll-target="#stratified-sampling"><span class="header-section-number">6.3</span> Stratified Sampling</a></li>
+  <li><a href="#cluster-sampling" id="toc-cluster-sampling" class="nav-link" data-scroll-target="#cluster-sampling"><span class="header-section-number">6.4</span> Cluster Sampling</a></li>
+  <li><a href="#stratified-vs-cluster-jangan-tertukar" id="toc-stratified-vs-cluster-jangan-tertukar" class="nav-link" data-scroll-target="#stratified-vs-cluster-jangan-tertukar"><span class="header-section-number">6.5</span> Stratified vs Cluster: Jangan Tertukar</a></li>
+  </ul></li>
+  <li><a href="#non-probability-sampling" id="toc-non-probability-sampling" class="nav-link" data-scroll-target="#non-probability-sampling"><span class="header-section-number">7</span> Non-probability Sampling</a></li>
+  <li><a href="#simulasi-membandingkan-akurasi-dan-presisi" id="toc-simulasi-membandingkan-akurasi-dan-presisi" class="nav-link" data-scroll-target="#simulasi-membandingkan-akurasi-dan-presisi"><span class="header-section-number">8</span> Simulasi: Membandingkan Akurasi dan Presisi</a>
+  <ul class="collapse">
+  <li><a href="#memperbesar-sampel-tidak-menyembuhkan-bias" id="toc-memperbesar-sampel-tidak-menyembuhkan-bias" class="nav-link" data-scroll-target="#memperbesar-sampel-tidak-menyembuhkan-bias"><span class="header-section-number">8.1</span> Memperbesar Sampel Tidak Menyembuhkan Bias</a></li>
+  </ul></li>
+  <li><a href="#bias-dalam-pengumpulan-data" id="toc-bias-dalam-pengumpulan-data" class="nav-link" data-scroll-target="#bias-dalam-pengumpulan-data"><span class="header-section-number">9</span> Bias dalam Pengumpulan Data</a>
+  <ul class="collapse">
+  <li><a href="#akurasi-vs-presisi" id="toc-akurasi-vs-presisi" class="nav-link" data-scroll-target="#akurasi-vs-presisi"><span class="header-section-number">9.1</span> Akurasi vs Presisi</a></li>
+  <li><a href="#jenis-jenis-bias" id="toc-jenis-jenis-bias" class="nav-link" data-scroll-target="#jenis-jenis-bias"><span class="header-section-number">9.2</span> Jenis-jenis Bias</a>
+  <ul class="collapse">
+  <li><a href="#nonresponse-bias" id="toc-nonresponse-bias" class="nav-link" data-scroll-target="#nonresponse-bias"><span class="header-section-number">9.2.1</span> Nonresponse Bias</a></li>
+  <li><a href="#response-bias" id="toc-response-bias" class="nav-link" data-scroll-target="#response-bias"><span class="header-section-number">9.2.2</span> Response Bias</a></li>
+  <li><a href="#measurement-bias" id="toc-measurement-bias" class="nav-link" data-scroll-target="#measurement-bias"><span class="header-section-number">9.2.3</span> Measurement Bias</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#studi-kasus-komprehensif-merancang-survei-adopsi-qris-pedagang-pasar" id="toc-studi-kasus-komprehensif-merancang-survei-adopsi-qris-pedagang-pasar" class="nav-link" data-scroll-target="#studi-kasus-komprehensif-merancang-survei-adopsi-qris-pedagang-pasar"><span class="header-section-number">10</span> Studi Kasus Komprehensif: Merancang Survei Adopsi QRIS Pedagang Pasar</a>
+  <ul class="collapse">
+  <li><a href="#langkah-1-menentukan-komponen-survei" id="toc-langkah-1-menentukan-komponen-survei" class="nav-link" data-scroll-target="#langkah-1-menentukan-komponen-survei"><span class="header-section-number">10.1</span> Langkah 1: Menentukan Komponen Survei</a></li>
+  <li><a href="#langkah-2alokasidanpengambilansampel" id="toc-langkah-2alokasidanpengambilansampel" class="nav-link" data-scroll-target="#langkah-2alokasidanpengambilansampel"><span class="header-section-number">10.2</span> Langkah 2:AlokasidanPengambilanSampel</a></li>
+  <li><a href="#langkah-3membandingkan-dengan-desain-lain" id="toc-langkah-3membandingkan-dengan-desain-lain" class="nav-link" data-scroll-target="#langkah-3membandingkan-dengan-desain-lain"><span class="header-section-number">10.3</span> Langkah 3:Membandingkan dengan Desain Lain</a></li>
+  <li><a href="#pertanyaan-diskusi-dan-jawaban" id="toc-pertanyaan-diskusi-dan-jawaban" class="nav-link" data-scroll-target="#pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">10.4</span> Pertanyaan Diskusi dan Jawaban</a></li>
+  </ul></li>
+  <li><a href="#latihan-mandiri" id="toc-latihan-mandiri" class="nav-link" data-scroll-target="#latihan-mandiri"><span class="header-section-number">11</span> Latihan Mandiri</a>
+  <ul class="collapse">
+  <li><a href="#latihan-utama-survei-pengguna-transportasi-umum" id="toc-latihan-utama-survei-pengguna-transportasi-umum" class="nav-link" data-scroll-target="#latihan-utama-survei-pengguna-transportasi-umum"><span class="header-section-number">11.1</span> Latihan Utama: Survei Pengguna Transportasi Umum</a>
+  <ul class="collapse">
+  <li><a href="#tugas-1-ambil-srs-berukuran-150-dan-hitung-rata-rata-waktu-tempuhnya" id="toc-tugas-1-ambil-srs-berukuran-150-dan-hitung-rata-rata-waktu-tempuhnya" class="nav-link" data-scroll-target="#tugas-1-ambil-srs-berukuran-150-dan-hitung-rata-rata-waktu-tempuhnya"><span class="header-section-number">11.1.1</span> Tugas 1: Ambil SRS berukuran 150 dan hitung rata-rata waktu tempuhnya</a></li>
+  <li><a href="#tugas-2-ambil-systematic-sample-berukuran-150" id="toc-tugas-2-ambil-systematic-sample-berukuran-150" class="nav-link" data-scroll-target="#tugas-2-ambil-systematic-sample-berukuran-150"><span class="header-section-number">11.1.2</span> Tugas 2: Ambil systematic sample berukuran 150</a></li>
+  <li><a href="#tugas-3-ambil-stratified-sample-proporsional-menurut-kecamatan" id="toc-tugas-3-ambil-stratified-sample-proporsional-menurut-kecamatan" class="nav-link" data-scroll-target="#tugas-3-ambil-stratified-sample-proporsional-menurut-kecamatan"><span class="header-section-number">11.1.3</span> Tugas 3: Ambil stratified sample proporsional menurut kecamatan</a></li>
+  <li><a href="#tugas-4-ambil-cluster-sample-dengan-memilih-3rw-secara-acak" id="toc-tugas-4-ambil-cluster-sample-dengan-memilih-3rw-secara-acak" class="nav-link" data-scroll-target="#tugas-4-ambil-cluster-sample-dengan-memilih-3rw-secara-acak"><span class="header-section-number">11.1.4</span> Tugas 4: Ambil cluster sample dengan memilih 3RW secara acak</a></li>
+  <li><a href="#tugas-5-bandingkan-keempat-teknik-dengan-simulasi-500-ulangan" id="toc-tugas-5-bandingkan-keempat-teknik-dengan-simulasi-500-ulangan" class="nav-link" data-scroll-target="#tugas-5-bandingkan-keempat-teknik-dengan-simulasi-500-ulangan"><span class="header-section-number">11.1.5</span> Tugas 5: Bandingkan keempat teknik dengan simulasi 500 ulangan</a></li>
+  <li><a href="#tugas-6-tantangan-bias-survei-di-halte-pusat-kota" id="toc-tugas-6-tantangan-bias-survei-di-halte-pusat-kota" class="nav-link" data-scroll-target="#tugas-6-tantangan-bias-survei-di-halte-pusat-kota"><span class="header-section-number">11.1.6</span> Tugas 6 (Tantangan): Bias survei di halte pusat kota</a></li>
+  </ul></li>
+  <li><a href="#latihan-tambahan-self-check" id="toc-latihan-tambahan-self-check" class="nav-link" data-scroll-target="#latihan-tambahan-self-check"><span class="header-section-number">11.2</span> Latihan Tambahan (Self-Check)</a></li>
+  </ul></li>
+  <li><a href="#kesalahan-umum-dalam-pengumpulan-dan-sampling-data" id="toc-kesalahan-umum-dalam-pengumpulan-dan-sampling-data" class="nav-link" data-scroll-target="#kesalahan-umum-dalam-pengumpulan-dan-sampling-data"><span class="header-section-number">12</span> Kesalahan Umum dalam Pengumpulan dan Sampling Data</a></li>
+  <li><a href="#cheat-sheet-fungsi-r-yang-digunakan" id="toc-cheat-sheet-fungsi-r-yang-digunakan" class="nav-link" data-scroll-target="#cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">13</span> Cheat Sheet: Fungsi R yang Digunakan</a></li>
+  <li><a href="#glosarium-istilah" id="toc-glosarium-istilah" class="nav-link" data-scroll-target="#glosarium-istilah"><span class="header-section-number">14</span> Glosarium Istilah</a></li>
+  <li><a href="#rangkuman-dan-kesimpulan" id="toc-rangkuman-dan-kesimpulan" class="nav-link" data-scroll-target="#rangkuman-dan-kesimpulan"><span class="header-section-number">15</span> Rangkuman dan Kesimpulan</a></li>
+  <li><a href="#referensi-pendukung" id="toc-referensi-pendukung" class="nav-link" data-scroll-target="#referensi-pendukung"><span class="header-section-number">16</span> Referensi Pendukung</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/pakardata1/ebook-template-quarto.git/edit/main/chapters/bab-3.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pakardata1/ebook-template-quarto.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
@@ -172,14 +337,27 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bab3</span></h1>
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Pengumpulan dan Sampling Data</span></h1>
+<p class="subtitle lead">Pretemuan 3 : Pengumpulan dan Sampling Data</p>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Penulis</div>
+    <div class="quarto-title-meta-contents">
+             <p>Arjuna Agustrimono Sitompul </p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Diterbitkan</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">29 November 2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -189,8 +367,1609 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="praktikum" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="praktikum"><span class="header-section-number">3.1</span> Praktikum</h2>
+<div style="text-align:center;">
+<img class="zoom-img" src="../arjuna.jpg" style="width:250px;height:250px;border-radius:50%;
+            border:2px solid #2c3e50;
+            display:block;margin:auto;">
+<h3 class="zoom-text anchored" style="margin-top:12px;">
+Arjuna Agustrimono Sitompul
+</h3>
+<p style="text-align:center;font-size:14px;margin-top:3px;">
+<a class="zoom-link" href="https://www.linkedin.com/in/arjuna-agustrimono-sitompul-0543b1427" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;"> <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/174/174857.png" style="width:16px;height:16px;vertical-align:middle;"> LinkedIn </a> <span style="margin:0 6px;">|</span> <a class="zoom-link" href="https://github.com/rendy-cell" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;"> <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/25/25231.png" style="width:16px;height:16px;vertical-align:middle;"> GitHub </a> <span style="margin:0 6px;">|</span> <a class="zoom-link" href="mailto:arjunaastpl13.com@gmail.com" style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;"> <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/732/732200.png" style="width:16px;height:16px;vertical-align:middle;"> Email </a>
+</p>
+<p class="zoom-text" style="max-width:520px;margin:10px auto;text-align:center;
+          font-size:13.8px;line-height:1.5;color:#333;">
+Mahasiswa <strong>Sains Data </strong> di <strong>Institut Teknologi Sains Bandung (ITSB)</strong>, <br>Aktif mempelajari analisis statistik, dan mengasah keterampilan analitikal untuk menjadi <strong>Professional Data Analyst</strong>
+</p>
+</div>
+<hr>
+<section id="metode-pengumpulan-data" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Metode Pengumpulan Data</h1>
+<section id="empat-metode-utama" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="empat-metode-utama"><span class="header-section-number">4.1</span> Empat Metode Utama</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 22%">
+<col style="width: 21%">
+<col style="width: 24%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metode</th>
+<th style="text-align: left;">Cara kerja</th>
+<th style="text-align: left;">Kelebihan</th>
+<th style="text-align: left;">Kelemahan</th>
+<th style="text-align: left;">Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Observasi</strong></td>
+<td style="text-align: left;">Mencatat perilaku/kejadian secara langsung tanpa bertanya</td>
+<td style="text-align: left;">Data perilaku nyata, bukan pengakuan</td>
+<td style="text-align: left;">Tidak dapat mengungkap alasan/opini; bisa mengubah perilaku yang diamati</td>
+<td style="text-align: left;">Menghitung kendaraan di persimpangan; mencatat kadar TSS di titik pantau</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Survei</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(kuesioner)</td>
+<td style="text-align: left;">Mengajukan pertanyaan terstruktur kepada banyak responden</td>
+<td style="text-align: left;">Murah, cepat, menjangkau banyak orang</td>
+<td style="text-align: left;">Rentan bias respons dan nonrespons; kedalaman terbatas</td>
+<td style="text-align: left;">Survei kepuasan pelanggan <em>online</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Wawancara</strong></td>
+<td style="text-align: left;">Tanya jawab langsung, terstruktur atau mendalam</td>
+<td style="text-align: left;">Informasi mendalam; bisa menggali alasan</td>
+<td style="text-align: left;">Mahal, lama, sampel kecil; rentan bias pewawancara</td>
+<td style="text-align: left;">Wawancara tokoh masyarakat tentang dampak proyek</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Eksperimen</strong></td>
+<td style="text-align: left;">Peneliti <strong>memberi perlakuan</strong> secara acak lalu mengukur dampaknya</td>
+<td style="text-align: left;">Satu-satunya cara yang kuat untuk menyimpulkan <strong>sebab-akibat</strong></td>
+<td style="text-align: left;">Tidak selalu etis atau praktis; kondisi bisa artifisial</td>
+<td style="text-align: left;">Uji A/B dua desain halaman <em>checkout</em></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="studi-observasional-vs-eksperimenstudi-observasional-vs-eksperimen" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="studi-observasional-vs-eksperimenstudi-observasional-vs-eksperimen"><span class="header-section-number">4.2</span> Studi Observasional vs EksperimenStudi Observasional vs Eksperimen</h2>
+<p>Perbedaan kuncinya: <strong>siapa yang menentukan perlakuan?</strong></p>
+<p>• Pada <strong>studi observasional</strong>, subjek “memilih sendiri” kondisinya; peneliti hanya mencatat.</p>
+<p>• Pada <strong>eksperimen,</strong> peneliti <strong>menetapkan</strong> perlakuan secara <strong>acak</strong> <em>(random assignment).</em></p>
+<p>Mengapa pengacakan penting? Karena ia menyeimbangkan faktor-faktor lain– termasuk yang tidak kita ketahui– di antara kelompok. Tanpa pengacakan, perbedaan hasil bisa disebabkan oleh <strong>variabel pengganggu</strong> <em>(confounder).</em></p>
+<p><strong>Ilustrasi</strong>: apakah mengikuti kelas tambahan <em>(bootcamp)</em> meningkatkan nilai ujian? Kita simulasikan 200 mahasiswa. “Motivasi” memengaruhi <strong>keduanya</strong>: mahasiswa bermotivasi tinggi lebih mungkin ikut <em>bootcamp</em> <strong>dan</strong> memang cenderung bernilai tinggi. Efek sebenarnya dari bootcamp adalah <strong>+3 poin.</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">303</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>n_mhs <span class="ot">&lt;-</span> <span class="dv">200</span> </span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>motivasi <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_mhs, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>efek_bootcamp <span class="ot">&lt;-</span> <span class="dv">3</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#(a)Studiobservasional:mahasiswa memilih sendiriikutatautidak </span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>ikut_obs <span class="ot">&lt;-</span><span class="fu">rbinom</span>(n_mhs,<span class="dv">1</span>,<span class="at">prob=</span> <span class="fu">plogis</span>(<span class="fl">1.5</span><span class="sc">*</span> motivasi))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>nilai_obs <span class="ot">&lt;-</span><span class="dv">70</span><span class="sc">+</span> <span class="dv">6</span> <span class="sc">*</span>motivasi <span class="sc">+</span>efek_bootcamp <span class="sc">*</span>ikut_obs <span class="sc">+</span><span class="fu">rnorm</span>(n_mhs,<span class="dv">0</span>, <span class="dv">4</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>beda_obs <span class="ot">&lt;-</span><span class="fu">mean</span>(nilai_obs[ikut_obs<span class="sc">==</span> <span class="dv">1</span>])<span class="sc">-</span><span class="fu">mean</span>(nilai_obs[ikut_obs<span class="sc">==</span> <span class="dv">0</span>])</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">#(b)Eksperimen:penelitimengacaksiapa yangikut</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>ikut_eks <span class="ot">&lt;-</span><span class="fu">sample</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">each=</span> n_mhs <span class="sc">/</span><span class="dv">2</span>))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>nilai_eks <span class="ot">&lt;-</span><span class="dv">70</span><span class="sc">+</span> <span class="dv">6</span> <span class="sc">*</span>motivasi <span class="sc">+</span>efek_bootcamp <span class="sc">*</span>ikut_eks <span class="sc">+</span><span class="fu">rnorm</span>(n_mhs,<span class="dv">0</span>, <span class="dv">4</span>) </span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>beda_eks <span class="ot">&lt;-</span><span class="fu">mean</span>(nilai_eks[ikut_eks<span class="sc">==</span> <span class="dv">1</span>])<span class="sc">-</span><span class="fu">mean</span>(nilai_eks[ikut_eks<span class="sc">==</span> <span class="dv">0</span>]) </span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>( <span class="at">Desain=</span> <span class="fu">c</span>(<span class="st">"Observasional(memilihsendiri)"</span>,<span class="st">"Eksperimen(diacak)"</span>,<span class="st">"Efek sebenarnya"</span>),</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="at">Selisih_rata_nilai=</span> <span class="fu">round</span>(<span class="fu">c</span>(beda_obs, beda_eks,efek_bootcamp),<span class="dv">2</span>),</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="at">Rata_motivasi_ikut =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">mean</span>(motivasi[ikut_obs<span class="sc">==</span> <span class="dv">1</span>]),</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(motivasi[ikut_eks<span class="sc">==</span> <span class="dv">1</span>]),<span class="cn">NA</span>), <span class="dv">2</span>),  </span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="at">Rata_motivasi_tidak=</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">mean</span>(motivasi[ikut_obs<span class="sc">==</span> <span class="dv">0</span>]), </span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(motivasi[ikut_eks<span class="sc">==</span> <span class="dv">0</span>]),<span class="cn">NA</span>), <span class="dv">2</span>) ), <span class="at">caption =</span> <span class="st">"Studiobservasionalmelebih-lebihkanefekbootcamp"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Studiobservasionalmelebih-lebihkanefekbootcamp</caption>
+<colgroup>
+<col style="width: 34%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Desain</th>
+<th style="text-align: right;">Selisih_rata_nilai</th>
+<th style="text-align: right;">Rata_motivasi_ikut</th>
+<th style="text-align: right;">Rata_motivasi_tidak</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Observasional(memilihsendiri)</td>
+<td style="text-align: right;">8.82</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">-0.54</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Eksperimen(diacak)</td>
+<td style="text-align: right;">3.84</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">-0.10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Efek sebenarnya</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Pada studi observasional, kelompok yang ikut boot camp memang lebih termotivasi sejak awal, sehingga selisih nilainya <strong>jauh melebihi efek sebenarnya.</strong> Pada eksperimen, pengacakan membuat rata-rata motivasi kedua kelompok hampir sama, sehingga selisih nilainya mendekati efek sebenarnya (+3).</p>
+</section>
+</section>
+<section id="kerangka-sampelsampling-frame" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Kerangka Sampel(Sampling Frame)</h1>
+<p><strong>Kerangka sampel</strong> adalah <strong>daftar nyata</strong> unit populasi tempat sampel diambil misalnya daftar mahasiswa aktif, daftar pelanggan di CRM, atau daftar desa dalam satu kabupaten.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 23%">
+<col style="width: 47%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kondisi</th>
+<th style="text-align: left;">Akibat</th>
+<th style="text-align: left;">Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Kerangka = populasi</td>
+<td style="text-align: left;">Ideal</td>
+<td style="text-align: left;">Daftar lengkap seluruh karyawan untuk survei internal</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kerangka <strong>kurang</strong> dari populasi (<em>undercoverage</em>)</td>
+<td style="text-align: left;">Sebagian populasi tidak mungkin terpilih</td>
+<td style="text-align: left;">Survei telepon rumah tidak menjangkau warga tanpa telepon rumah (<em>Literary Digest</em>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kerangka memuat unit di luar populasi</td>
+<td style="text-align: left;">Unit tak relevan terpilih</td>
+<td style="text-align: left;">Daftar pelanggan memuat akun yang sudah tidak aktif</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Semua teknik <em>probability sampling</em> di bawah ini hanya seakurat kerangka sampelnya.</p>
+<section id="populasi-simulasi" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="populasi-simulasi"><span class="header-section-number">5.1</span> Populasi Simulasi</h2>
+<p>Untuk seluruh bagian sampling, kita memakai populasi simulasi <strong>2.000mahasiswa</strong> yang tersebar di 5 fakultas dan 40 kelas (masing-masing 50 mahasiswa). Variabel utama yang ingin kita duga adalah <strong>pengeluaran bulanan</strong> (jutarupiah).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2023</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>jumlah_fak <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Teknik =</span> <span class="dv">600</span>, <span class="at">Ekonomi =</span> <span class="dv">500</span>, <span class="at">Sains =</span> <span class="dv">400</span>, <span class="at">Hukum =</span> <span class="dv">300</span>, <span class="at">Kedokteran =</span> <span class="dv">200</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>rata_fak   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Teknik =</span> <span class="fl">2.2</span>, <span class="at">Ekonomi =</span> <span class="fl">2.6</span>, <span class="at">Sains =</span> <span class="fl">2.0</span>, <span class="at">Hukum =</span> <span class="fl">2.8</span>, <span class="at">Kedokteran =</span> <span class="fl">4.0</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>pop <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2000</span>, <span class="at">fakultas =</span> <span class="fu">rep</span>(<span class="fu">names</span>(jumlah_fak), jumlah_fak))</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>pop<span class="sc">$</span>kelas <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="fu">substr</span>(pop<span class="sc">$</span>fakultas, <span class="dv">1</span>, <span class="dv">3</span>), <span class="st">"-"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">ave</span>(pop<span class="sc">$</span>id, pop<span class="sc">$</span>fakultas, <span class="at">FUN =</span> <span class="cf">function</span>(i)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>                      <span class="fu">ceiling</span>(<span class="fu">seq_along</span>(i) <span class="sc">/</span> <span class="dv">50</span>)))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>efek_kelas <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">rnorm</span>(<span class="fu">length</span>(<span class="fu">unique</span>(pop<span class="sc">$</span>kelas)), <span class="dv">0</span>, <span class="fl">0.35</span>),</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>                       <span class="fu">unique</span>(pop<span class="sc">$</span>kelas))</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>pop<span class="sc">$</span>pengeluaran <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">pmax</span>(<span class="fl">0.5</span>, rata_fak[pop<span class="sc">$</span>fakultas] <span class="sc">+</span> efek_kelas[pop<span class="sc">$</span>kelas] <span class="sc">+</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>                              <span class="fu">rnorm</span>(<span class="dv">2000</span>, <span class="dv">0</span>, <span class="fl">0.5</span>)), <span class="dv">2</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>pop<span class="sc">$</span>jam_kerja   <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">pmax</span>(<span class="dv">0</span>, <span class="fu">rnorm</span>(<span class="dv">2000</span>, <span class="dv">8</span>, <span class="dv">6</span>)))       <span class="co"># jam kerja paruh waktu per minggu</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="fu">nrow</span>(pop)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>mu_pengeluaran <span class="ot">&lt;-</span> <span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran)  <span class="co"># parameter yang ingin diduga</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(pop)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id fakultas kelas pengeluaran jam_kerja
+1  1   Teknik Tek-1        2.38         1
+2  2   Teknik Tek-1        2.38        14
+3  3   Teknik Tek-1        2.39        10
+4  4   Teknik Tek-1        2.07         1
+5  5   Teknik Tek-1        2.32        12
+6  6   Teknik Tek-1        2.52        11</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(pop<span class="sc">$</span>fakultas)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+   Ekonomi      Hukum Kedokteran      Sains     Teknik 
+       500        300        200        400        600 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">unique</span>(pop<span class="sc">$</span>kelas))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 40</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(pengeluaran <span class="sc">~</span> <span class="fu">factor</span>(fakultas, <span class="at">levels =</span> <span class="fu">names</span>(jumlah_fak)), <span class="at">data =</span> pop, </span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="st">"#c6dbef"</span>, <span class="at">xlab =</span> <span class="st">"Fakultas"</span>, <span class="at">ylab =</span> <span class="st">"Pengeluaran (juta Rp/bulan)"</span>, </span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Pengeluaran Bulanan Berbeda Antarfakultas"</span>) </span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> mu_pengeluaran, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-3_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Perhatikan bahwa pengeluaran <strong>berbeda jelas antar fakultas</strong> (Kedokteran tertinggi). Fakta ini penting untuk memahami mengapa sebagian teknik sampling lebih unggul dari yang lain.</p>
+</section>
+</section>
+<section id="probability-sampling" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Probability Sampling</h1>
+<p>Pada <strong><em>probability sampling</em></strong>, setiap unit dalam kerangka sampel memiliki <strong>peluang terpilih yang diketahui dan lebih dari nol,</strong> dan pemilihannya dilakukan secara <strong>acak</strong>. Hanya dengan cara inilah kita dapat mengukur ketidakpastian estimasi secara sah (dasar statistika inferensial).</p>
+<p>Kita akan mengambil sampel berukuran <strong>n = 100</strong> dengan empat teknik.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">100</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="simple-random-sampling-srs" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="simple-random-sampling-srs"><span class="header-section-number">6.1</span> Simple Random Sampling (SRS)</h2>
+<p>Setiap unit dan setiap kombinasi 𝑛 unit memiliki peluang terpilih yang <strong>sama.</strong> Analoginya: mengundi nama dari sebuah kotak.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">11</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>idx_srs <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span>N, <span class="at">size =</span> n)               <span class="co"># tanpa pengembalian</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>sampel_srs <span class="ot">&lt;-</span> pop[idx_srs, ]</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sampel_srs<span class="sc">$</span>pengeluaran)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.4273</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(sampel_srs<span class="sc">$</span>fakultas)                     <span class="co"># komposisi fakultas terjadi secara kebetulan</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+   Ekonomi      Hukum Kedokteran      Sains     Teknik 
+        19         13          8         22         38 </code></pre>
+</div>
+</div>
+<p><strong>Kelebihan:</strong> paling sederhana, dasar teori statistika. <strong>Kelemahan:</strong> butuh kerangka lengkap; komposisi sampel bisa “kebetulan” tidak seimbang (misalnya fakultas kecil kurang terwakili).</p>
+</section>
+<section id="systematic-sampling" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="systematic-sampling"><span class="header-section-number">6.2</span> Systematic Sampling</h2>
+<p>Pilih setiap unit ke-𝑘 dari kerangka, dengan titik awal acak:</p>
+<p>𝑘 = 𝑁 / 𝑛 titik awal 𝑟 ∼acak di antara 1,…,𝑘 unit terpilih: 𝑟,𝑟 + 𝑘,𝑟 + 2𝑘,…</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">12</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> N <span class="sc">/</span> n                     <span class="co"># interval = 20</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span>k, <span class="dv">1</span>)            <span class="co"># titik awal acak</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>idx_sis <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="at">from =</span> r, <span class="at">by =</span> k, <span class="at">length.out =</span> n)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(idx_sis, <span class="dv">10</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]   2  22  42  62  82 102 122 142 162 182</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>sampel_sis <span class="ot">&lt;-</span> pop[idx_sis, ] </span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sampel_sis<span class="sc">$</span>pengeluaran)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.5727</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(sampel_sis<span class="sc">$</span>fakultas)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+   Ekonomi      Hukum Kedokteran      Sains     Teknik 
+        25         15         10         20         30 </code></pre>
+</div>
+</div>
+<p>Karena kerangka kita <strong>terurut menurut fakultas</strong>, <em>systematic sampling</em> otomatis menyebar ke semua fakultas secara proporsional – mirip <em>stratified sampling</em>.</p>
+<p><strong>Bahaya periodisitas.</strong> Jika kerangka memiliki pola berulang yang kebetulan sama dengan interval <em>k</em> (misalnya daftar transaksi harian yang dipilih setiap 7 hari – selalu jatuh di hari yang sama), sampel sistematik akan <strong>bias</strong>. Periksa urutan kerangka sebelum memakai teknik ini.</p>
+</section>
+<section id="stratified-sampling" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="stratified-sampling"><span class="header-section-number">6.3</span> Stratified Sampling</h2>
+<p>Populasi dibagi menjadi kelompok <strong>homogen</strong> yang disebut <strong>strata</strong> (di sini: fakultas), lalu diambil SRS <strong>dari setiap strata</strong>. Dengan <strong>alokasi proporsional</strong>, ukuran sampel tiap strata sebanding dengan ukurannya di populasi:</p>
+<p><span class="math display">\[n_h = n \times \frac{N_h}{N}\]</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>alokasi <span class="ot">&lt;-</span> <span class="fu">round</span>(n <span class="sc">*</span> jumlah_fak <span class="sc">/</span> N)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>alokasi</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Teknik    Ekonomi      Sains      Hukum Kedokteran 
+        30         25         20         15         10 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">13</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>idx_str <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="fu">names</span>(alokasi), <span class="cf">function</span>(f)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sample</span>(<span class="fu">which</span>(pop<span class="sc">$</span>fakultas <span class="sc">==</span> f), alokasi[[f]])))</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>sampel_str <span class="ot">&lt;-</span> pop[idx_str, ]</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(sampel_str<span class="sc">$</span>fakultas)          <span class="co"># komposisi DIJAMIN sesuai populasi</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+   Ekonomi      Hukum Kedokteran      Sains     Teknik 
+        25         15         10         20         30 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sampel_str<span class="sc">$</span>pengeluaran)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.544</code></pre>
+</div>
+</div>
+<p><strong>Kelebihan:</strong> menjamin setiap strata terwakili dan– jika strata berbeda satu sama lain– <strong>lebih</strong> presisi daripada SRS. <strong>Kelemahan:</strong> butuh informasi strata untuk seluruh kerangka.</p>
+</section>
+<section id="cluster-sampling" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="cluster-sampling"><span class="header-section-number">6.4</span> Cluster Sampling</h2>
+<p>Populasi dibagi menjadi kelompok alami yang disebut <strong>klaster</strong> (di sini: kelas). Beberapa <strong>klaster</strong> dipilih secara acak, lalu <strong>semua</strong> anggota klaster terpilih diamati.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">14</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>kelas_terpilih <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">unique</span>(pop<span class="sc">$</span>kelas), <span class="at">size =</span> <span class="dv">2</span>) <span class="co"># 2 kelas x 50 = 100 mahasiswa </span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>kelas_terpilih</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Tek-9" "Ked-4"</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>sampel_klas <span class="ot">&lt;-</span> pop[pop<span class="sc">$</span>kelas <span class="sc">%in%</span> kelas_terpilih, ] </span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(sampel_klas)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 100</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sampel_klas<span class="sc">$</span>pengeluaran)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.9309</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(sampel_klas<span class="sc">$</span>fakultas)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Kedokteran     Teknik 
+        50         50 </code></pre>
+</div>
+</div>
+<p><strong>Kelebihan:</strong> murah dan praktis– cukup mendatangi 2 kelas, tanpa perlu daftar seluruh mahasiswa. <strong>Kelemahan:</strong> anggota satu klaster cenderung <strong>mirip</strong> satu sama lain, sehingga 100 mahasiswa dari 2 kelas membawa informasi lebih sedikit daripada 100 mahasiswa yang dipilih acak dari seluruh kampus (presisi lebih rendah).</p>
+</section>
+<section id="stratified-vs-cluster-jangan-tertukar" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="stratified-vs-cluster-jangan-tertukar"><span class="header-section-number">6.5</span> Stratified vs Cluster: Jangan Tertukar</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 36%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Aspek</th>
+<th style="text-align: left;"><em>Stratified</em></th>
+<th style="text-align: left;"><em>Cluster</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Kelompok yang dibentuk</td>
+<td style="text-align: left;">Strata: <strong>homogen di dalam</strong>, berbeda antarstrata</td>
+<td style="text-align: left;">Klaster: idealnya <strong>heterogen di dalam</strong> (miniatur populasi)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Yang diacak</td>
+<td style="text-align: left;"><strong>Unit</strong> di dalam <strong>setiap</strong> strata</td>
+<td style="text-align: left;"><strong>Klaster</strong>-nya; semua unit klaster terpilih diamati</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Semua kelompok terwakili?</td>
+<td style="text-align: left;"><strong>Ya</strong></td>
+<td style="text-align: left;">Tidak, hanya klaster terpilih</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tujuan utama</td>
+<td style="text-align: left;">Meningkatkan presisi dan keterwakilan</td>
+<td style="text-align: left;">Menghemat biaya dan waktu</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="non-probability-sampling" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Non-probability Sampling</h1>
+<p>Pada <strong><em>non-probability sampling,</em></strong> unit dipilih <strong>tidak secara acak</strong> berdasarkan kemudahan, pertimbangan peneliti, atau kuota. Peluang terpilih setiap unit <strong>tidak diketahui,</strong> sehingga ketidakpastian estimasi <strong>tidak dapat diukur secara sah</strong> dan hasilnya berisiko bias.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 35%">
+<col style="width: 20%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Teknik</th>
+<th style="text-align: left;">Cara memilih</th>
+<th style="text-align: left;">Kapan wajar dipakai</th>
+<th style="text-align: left;">Risiko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><em>Convenience</em></strong></td>
+<td style="text-align: left;">Siapa saja yang <strong>mudah dijangkau</strong></td>
+<td style="text-align: left;">Uji coba kuesioner (<em>pilot</em>), eksplorasi awal</td>
+<td style="text-align: left;">Hanya mewakili kelompok yang mudah dijangkau</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><em>Purposive</em></strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(<em>judgmental</em>)</td>
+<td style="text-align: left;">Dipilih berdasarkan <strong>pertimbangan/kriteria</strong> peneliti</td>
+<td style="text-align: left;">Mewawancarai ahli atau informan kunci</td>
+<td style="text-align: left;">Bergantung penilaian subjektif peneliti</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><em>Quota</em></strong></td>
+<td style="text-align: left;">Memenuhi <strong>kuota</strong> per kelompok, tetapi pemilihan di dalam kelompok tidak acak</td>
+<td style="text-align: left;">Survei cepat dengan anggaran terbatas</td>
+<td style="text-align: left;">Komposisi tampak mewakili, tetapi bias di dalam kelompok tetap ada</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Kita simulasikan bahwa convenience sampling dilakukan di <strong>kantin kampus.</strong> Mahasiswa berpengeluaran tinggi lebih sering jajan di kantin, sehingga <strong>lebih mudah dijangkau.</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>pop<span class="sc">$</span>peluang_kantin <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">3</span> <span class="sc">+</span> <span class="fl">1.1</span> <span class="sc">*</span> pop<span class="sc">$</span>pengeluaran) <span class="co"># makin besar pengeluaran, makin sering ke kantin  </span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(pop<span class="sc">$</span>peluang_kantin, pop<span class="sc">$</span>fakultas, mean)[<span class="fu">names</span>(jumlah_fak)], <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Teknik    Ekonomi      Sains      Hukum Kedokteran 
+      0.34       0.49       0.36       0.50       0.82 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">15</span>)</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Convenience: yang kebetulan ada di kantin</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>idx_conv <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span>N, n, <span class="at">prob =</span> pop<span class="sc">$</span>peluang_kantin)</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Purposive: peneliti memilih hanya mahasiswa Teknik ("karena paling aktif berorganisasi")</span></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>idx_purp <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">which</span>(pop<span class="sc">$</span>fakultas <span class="sc">==</span> <span class="st">"Teknik"</span>), n)</span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Quota: kuota per fakultas proporsional, tetapi diisi dengan siapa yang ada di kantin</span></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>idx_quota <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="fu">names</span>(alokasi), <span class="cf">function</span>(f) {</span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>  kandidat <span class="ot">&lt;-</span> <span class="fu">which</span>(pop<span class="sc">$</span>fakultas <span class="sc">==</span> f)</span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sample</span>(kandidat, alokasi[[f]], <span class="at">prob =</span> pop<span class="sc">$</span>peluang_kantin[kandidat])</span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">Teknik =</span> <span class="fu">c</span>(<span class="st">"Parameter (populasi)"</span>, <span class="st">"Convenience"</span>, <span class="st">"Purposive"</span>, <span class="st">"Quota"</span>),</span>
+<span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">Rata_pengeluaran =</span> <span class="fu">round</span>(<span class="fu">c</span>(mu_pengeluaran, <span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[idx_conv]),</span>
+<span id="cb36-17"><a href="#cb36-17" aria-hidden="true" tabindex="-1"></a>                             <span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[idx_purp]),</span>
+<span id="cb36-18"><a href="#cb36-18" aria-hidden="true" tabindex="-1"></a>                             <span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[idx_quota])), <span class="dv">3</span>)</span>
+<span id="cb36-19"><a href="#cb36-19" aria-hidden="true" tabindex="-1"></a>), <span class="at">caption =</span> <span class="st">"Estimasi rata-rata pengeluaran dari sampel non-probabilitas (n = 100)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Estimasi rata-rata pengeluaran dari sampel non-probabilitas (n = 100)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Teknik</th>
+<th style="text-align: right;">Rata_pengeluaran</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Parameter (populasi)</td>
+<td style="text-align: right;">2.552</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Convenience</td>
+<td style="text-align: right;">2.705</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Purposive</td>
+<td style="text-align: right;">2.004</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quota</td>
+<td style="text-align: right;">2.729</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><em>Convenience</em> dan <em>quota</em> sampling <strong>melebih-lebihkan</strong> pengeluaran (mahasiswa kantin lebih boros), sedangkan <em>purposive</em> sampling hanya menggambarkan mahasiswa Teknik. Perhatikan bahwa <em>quota sampling</em> sudah memiliki komposisi fakultas yang “benar”, tetapi tetap bias karena <strong>di dalam</strong> setiap fakultas yang terpilih adalah pengunjung kantin.</p>
+</section>
+<section id="simulasi-membandingkan-akurasi-dan-presisi" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Simulasi: Membandingkan Akurasi dan Presisi</h1>
+<p>Satu sampel bisa saja “beruntung” atau “sial”. Untuk menilai sebuah teknik secara adil, kita ulangi setiap teknik <strong>1.000 kali</strong> dan melihat sebaran estimasinya.</p>
+<ul>
+<li><strong>Akurasi (bias kecil):</strong> rata-rata estimasi mendekati parameter.</li>
+<li><strong>Presisi (sebaran kecil):</strong> estimasi dari sampel ke sampel tidak banyak berubah.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>est_srs <span class="ot">&lt;-</span> <span class="cf">function</span>() <span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[<span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span>N, n)])</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>est_sistematik <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span>k, <span class="dv">1</span>)</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[<span class="fu">seq</span>(r, <span class="at">by =</span> k, <span class="at">length.out =</span> n)])</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>est_strata <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>  idx <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="fu">names</span>(alokasi), <span class="cf">function</span>(f)</span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sample</span>(<span class="fu">which</span>(pop<span class="sc">$</span>fakultas <span class="sc">==</span> f), alokasi[[f]])))</span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[idx])</span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a>est_klaster <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[pop<span class="sc">$</span>kelas <span class="sc">%in%</span> <span class="fu">sample</span>(<span class="fu">unique</span>(pop<span class="sc">$</span>kelas), <span class="dv">2</span>)])</span>
+<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb37-17"><a href="#cb37-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-18"><a href="#cb37-18" aria-hidden="true" tabindex="-1"></a>est_convenience <span class="ot">&lt;-</span> <span class="cf">function</span>() <span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[<span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span>N, n, <span class="at">prob =</span> pop<span class="sc">$</span>peluang_kantin)])</span>
+<span id="cb37-19"><a href="#cb37-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-20"><a href="#cb37-20" aria-hidden="true" tabindex="-1"></a>est_quota <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb37-21"><a href="#cb37-21" aria-hidden="true" tabindex="-1"></a>  idx <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="fu">names</span>(alokasi), <span class="cf">function</span>(f) {</span>
+<span id="cb37-22"><a href="#cb37-22" aria-hidden="true" tabindex="-1"></a>    kandidat <span class="ot">&lt;-</span> <span class="fu">which</span>(pop<span class="sc">$</span>fakultas <span class="sc">==</span> f)</span>
+<span id="cb37-23"><a href="#cb37-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sample</span>(kandidat, alokasi[[f]], <span class="at">prob =</span> pop<span class="sc">$</span>peluang_kantin[kandidat])</span>
+<span id="cb37-24"><a href="#cb37-24" aria-hidden="true" tabindex="-1"></a>  }))</span>
+<span id="cb37-25"><a href="#cb37-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[idx])</span>
+<span id="cb37-26"><a href="#cb37-26" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb37-27"><a href="#cb37-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-28"><a href="#cb37-28" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2027</span>)</span>
+<span id="cb37-29"><a href="#cb37-29" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb37-30"><a href="#cb37-30" aria-hidden="true" tabindex="-1"></a>hasil_sim <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb37-31"><a href="#cb37-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">SRS         =</span> <span class="fu">replicate</span>(B, <span class="fu">est_srs</span>()),</span>
+<span id="cb37-32"><a href="#cb37-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">Sistematik  =</span> <span class="fu">replicate</span>(B, <span class="fu">est_sistematik</span>()),</span>
+<span id="cb37-33"><a href="#cb37-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">Stratified  =</span> <span class="fu">replicate</span>(B, <span class="fu">est_strata</span>()),</span>
+<span id="cb37-34"><a href="#cb37-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">Cluster     =</span> <span class="fu">replicate</span>(B, <span class="fu">est_klaster</span>()),</span>
+<span id="cb37-35"><a href="#cb37-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">Convenience =</span> <span class="fu">replicate</span>(B, <span class="fu">est_convenience</span>()),</span>
+<span id="cb37-36"><a href="#cb37-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">Quota       =</span> <span class="fu">replicate</span>(B, <span class="fu">est_quota</span>())</span>
+<span id="cb37-37"><a href="#cb37-37" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb37-38"><a href="#cb37-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-39"><a href="#cb37-39" aria-hidden="true" tabindex="-1"></a>ringkasan_sim <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb37-40"><a href="#cb37-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">Teknik        =</span> <span class="fu">names</span>(hasil_sim),</span>
+<span id="cb37-41"><a href="#cb37-41" aria-hidden="true" tabindex="-1"></a>  <span class="at">Rata_estimasi =</span> <span class="fu">colMeans</span>(hasil_sim),</span>
+<span id="cb37-42"><a href="#cb37-42" aria-hidden="true" tabindex="-1"></a>  <span class="at">Bias          =</span> <span class="fu">colMeans</span>(hasil_sim) <span class="sc">-</span> mu_pengeluaran,</span>
+<span id="cb37-43"><a href="#cb37-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">SD_estimasi   =</span> <span class="fu">apply</span>(hasil_sim, <span class="dv">2</span>, sd)</span>
+<span id="cb37-44"><a href="#cb37-44" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb37-45"><a href="#cb37-45" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(ringkasan_sim) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb37-46"><a href="#cb37-46" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(ringkasan_sim, <span class="at">digits =</span> <span class="dv">3</span>,</span>
+<span id="cb37-47"><a href="#cb37-47" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="fu">paste0</span>(<span class="st">"Hasil 1.000 ulangan (parameter mu = "</span>, <span class="fu">round</span>(mu_pengeluaran, <span class="dv">3</span>), <span class="st">")"</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Hasil 1.000 ulangan (parameter mu = 2.552)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Teknik</th>
+<th style="text-align: right;">Rata_estimasi</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">SD_estimasi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">SRS</td>
+<td style="text-align: right;">2.550</td>
+<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">0.081</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sistematik</td>
+<td style="text-align: right;">2.553</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.043</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Stratified</td>
+<td style="text-align: right;">2.554</td>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">0.057</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cluster</td>
+<td style="text-align: right;">2.553</td>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">0.483</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Convenience</td>
+<td style="text-align: right;">2.901</td>
+<td style="text-align: right;">0.349</td>
+<td style="text-align: right;">0.081</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quota</td>
+<td style="text-align: right;">2.734</td>
+<td style="text-align: right;">0.182</td>
+<td style="text-align: right;">0.053</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(hasil_sim, <span class="at">horizontal =</span> <span class="cn">TRUE</span>, <span class="at">las =</span> <span class="dv">1</span>,</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"#9ecae1"</span>, <span class="dv">4</span>), <span class="fu">rep</span>(<span class="st">"#fdae6b"</span>, <span class="dv">2</span>)),</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Estimasi rata-rata pengeluaran (juta Rp)"</span>,</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Sebaran Estimasi dari 1.000 Sampel (n = 100)"</span>)</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> mu_pengeluaran, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"bottomright"</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">fill =</span> <span class="fu">c</span>(<span class="st">"#9ecae1"</span>, <span class="st">"#fdae6b"</span>),</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"Probability sampling"</span>, <span class="st">"Non-probability sampling"</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-3_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>) <span class="sc">+</span> <span class="fl">0.1</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Interpretasi:</strong></p>
+<ul>
+<li>Keempat teknik <em>probability sampling</em> <strong>tidak bias</strong> – kotaknya berpusat di sekitar garis merah (parameter).</li>
+<li><strong><em>Stratified</em></strong> (dan sistematik pada kerangka yang terurut per fakultas) paling <strong>presisi</strong>, karena variasi antarfakultas “dikunci” oleh desain.</li>
+<li><strong><em>Cluster</em></strong> paling <strong>tidak presisi</strong>: sampel dari 2 kelas bisa saja kebetulan dua kelas Kedokteran (sangat boros) atau dua kelas Sains (hemat).</li>
+<li><strong><em>Convenience</em></strong> dan <strong><em>quota</em> bias</strong> – kotaknya bergeser ke kanan. Bias ini <strong>tidak hilang</strong> meskipun diulang ribuan kali.</li>
+</ul>
+<section id="memperbesar-sampel-tidak-menyembuhkan-bias" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="memperbesar-sampel-tidak-menyembuhkan-bias"><span class="header-section-number">8.1</span> Memperbesar Sampel Tidak Menyembuhkan Bias</h2>
+<p>nilah pelajaran <em>Literary Digest.</em> Bandingkan SRS kecil dengan convenience sampling besar:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2028</span>)</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>srs_kecil  <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">500</span>, <span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[<span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span>N, <span class="dv">50</span>)]))</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>conv_besar <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">500</span>, <span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[<span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span>N, <span class="dv">800</span>, <span class="at">prob =</span> pop<span class="sc">$</span>peluang_kantin)]))</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">11</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(<span class="fu">list</span>(<span class="st">"SRS, n = 50"</span> <span class="ot">=</span> srs_kecil, <span class="st">"Convenience, n = 800"</span> <span class="ot">=</span> conv_besar),</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">horizontal =</span> <span class="cn">TRUE</span>, <span class="at">las =</span> <span class="dv">1</span>, <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#9ecae1"</span>, <span class="st">"#fdae6b"</span>),</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Estimasi rata-rata pengeluaran (juta Rp)"</span>,</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Sampel Kecil yang Acak vs Sampel Besar yang Bias"</span>)</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> mu_pengeluaran, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-3_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>) <span class="sc">+</span><span class="fl">0.1</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><em>Convenience sample</em> berukuran 800 sangat <strong>presisi</strong> (kotaknya sempit) tetapi <strong>presisi di tempat yang salah</strong>. SRS berukuran 50 kurang presisi, tetapi berpusat di nilai yang benar. Memperbesar sampel hanya mengecilkan <strong>galat acak</strong>, bukan <strong>galat sistematik (bias)</strong>.</p>
+</section>
+</section>
+<section id="bias-dalam-pengumpulan-data" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Bias dalam Pengumpulan Data</h1>
+<section id="akurasi-vs-presisi" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="akurasi-vs-presisi"><span class="header-section-number">9.1</span> Akurasi vs Presisi</h2>
+<p><strong>Bias</strong> adalah kesalahan <strong>sistematik:</strong> estimasi secara konsisten melenceng ke satu arah. Berbeda dengan galat acak yang “saling meniadakan” bila diulang.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5</span>)</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>papan_target <span class="ot">&lt;-</span> <span class="cf">function</span>(pusat_x, pusat_y, sebaran, judul) {</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(<span class="cn">NULL</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>), <span class="at">asp =</span> <span class="dv">1</span>, <span class="at">axes =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">""</span>, <span class="at">main =</span> judul)</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">symbols</span>(<span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">3</span>), <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">3</span>), <span class="at">circles =</span> <span class="fu">c</span>(<span class="fl">2.7</span>, <span class="fl">1.8</span>, <span class="fl">0.9</span>), <span class="at">inches =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">fg =</span> <span class="st">"grey60"</span>)</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">points</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="at">pch =</span> <span class="dv">3</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">cex =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">points</span>(<span class="fu">rnorm</span>(<span class="dv">25</span>, pusat_x, sebaran), <span class="fu">rnorm</span>(<span class="dv">25</span>, pusat_y, sebaran),</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>         <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="fu">rgb</span>(<span class="fl">0.2</span>, <span class="fl">0.4</span>, <span class="fl">0.7</span>, <span class="fl">0.7</span>))</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a><span class="fu">papan_target</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">0.3</span>,       <span class="st">"Akurat &amp; Presisi</span><span class="sc">\n</span><span class="st">(tidak bias, sebaran kecil)"</span>)</span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a><span class="fu">papan_target</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">1.0</span>,       <span class="st">"Akurat, Tidak Presisi</span><span class="sc">\n</span><span class="st">(tidak bias, sebaran besar)"</span>)</span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a><span class="fu">papan_target</span>(<span class="fl">1.4</span>, <span class="fl">1.2</span>, <span class="fl">0.3</span>, <span class="st">"Tidak Akurat, Presisi</span><span class="sc">\n</span><span class="st">(bias, sebaran kecil)"</span>)</span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a><span class="fu">papan_target</span>(<span class="fl">1.2</span>, <span class="fl">1.0</span>, <span class="fl">1.0</span>, <span class="st">"Tidak Akurat &amp; Tidak Presisi"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-3_files/figure-html/unnamed-chunk-30-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>) <span class="sc">+</span> <span class="fl">0.1</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Tanda silang merah adalah <strong>parameter</strong> yang ingin diduga; titik-titik biru adalah estimasi dari sampel berulang.</p>
+</section>
+<section id="jenis-jenis-bias" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="jenis-jenis-bias"><span class="header-section-number">9.2</span> Jenis-jenis Bias</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 10%">
+<col style="width: 39%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Jenis Bias</th>
+<th style="text-align: left;">Terjadi pada tahap</th>
+<th style="text-align: left;">Penyebab</th>
+<th style="text-align: left;">Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Sampling / selection bias</strong></td>
+<td style="text-align: left;">Pemilihan sampel</td>
+<td style="text-align: left;">Sebagian populasi lebih (atau tidak) mungkin terpilih</td>
+<td style="text-align: left;"><em>Literary Digest</em>; survei di kantin</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><em>Nonresponse bias</em></strong></td>
+<td style="text-align: left;">Pengumpulan</td>
+<td style="text-align: left;">Yang <strong>tidak menjawab</strong> berbeda secara sistematik dari yang menjawab</td>
+<td style="text-align: left;">Mahasiswa yang sibuk bekerja tidak sempat mengisi survei</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><em>Response bias</em></strong></td>
+<td style="text-align: left;">Menjawab</td>
+<td style="text-align: left;">Responden menjawab <strong>tidak jujur/tidak akurat</strong></td>
+<td style="text-align: left;">Melebih-lebihkan jam belajar; pertanyaan yang menggiring</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><em>Measurement bias</em></strong></td>
+<td style="text-align: left;">Pengukuran</td>
+<td style="text-align: left;"><strong>Alat ukur</strong> atau prosedur keliru secara sistematik</td>
+<td style="text-align: left;">Timbangan yang tidak dikalibrasi; sensor TSS yang <em>drift</em></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="nonresponse-bias" class="level3" data-number="9.2.1">
+<h3 data-number="9.2.1" class="anchored" data-anchor-id="nonresponse-bias"><span class="header-section-number">9.2.1</span> Nonresponse Bias</h3>
+<p>Survei dikirim ke 300 mahasiswa yang dipilih <strong>acak</strong> (desain sudah benar). Namun mahasiswa yang banyak bekerja paruh waktu lebih jarang membalas.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">21</span>)</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>diundang <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span>N, <span class="dv">300</span>)</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>p_membalas <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="fl">1.2</span> <span class="sc">-</span> <span class="fl">0.15</span> <span class="sc">*</span> pop<span class="sc">$</span>jam_kerja[diundang])</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>membalas <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">300</span>, <span class="dv">1</span>, p_membalas) <span class="sc">==</span> <span class="dv">1</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Tingkat_respons_persen =</span> <span class="fu">round</span>(<span class="fu">mean</span>(membalas) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Rata_jam_kerja_populasi =</span> <span class="fu">round</span>(<span class="fu">mean</span>(pop<span class="sc">$</span>jam_kerja), <span class="dv">2</span>),</span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">Rata_jam_kerja_diundang =</span> <span class="fu">round</span>(<span class="fu">mean</span>(pop<span class="sc">$</span>jam_kerja[diundang]), <span class="dv">2</span>),</span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">Rata_jam_kerja_responden =</span> <span class="fu">round</span>(<span class="fu">mean</span>(pop<span class="sc">$</span>jam_kerja[diundang][membalas]), <span class="dv">2</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Tingkat_respons_persen  Rata_jam_kerja_populasi  Rata_jam_kerja_diundang 
+                   49.00                     8.29                     7.80 
+Rata_jam_kerja_responden 
+                    5.37 </code></pre>
+</div>
+</div>
+<p>Sampel yang <strong>diundang</strong> mewakili populasi, tetapi <strong>responden</strong> yang membalas tidak — rata-rata jam kerja paruh waktu menjadi <strong>terlalu rendah</strong>. Pengacakan di awal tidak menolong jika tingkat respons rendah dan terkait dengan variabel yang diukur. Cara mengurangi: pengingat (<em>follow-up</em>), insentif, dan membandingkan karakteristik responden dengan populasi.</p>
+</section>
+<section id="response-bias" class="level3" data-number="9.2.2">
+<h3 data-number="9.2.2" class="anchored" data-anchor-id="response-bias"><span class="header-section-number">9.2.2</span> Response Bias</h3>
+<p>Mahasiswa diminta <strong>melaporkan sendiri</strong> jam belajarnya. Karena ingin terlihat rajin (<em>social desirability</em>), rata-rata mereka melebih-lebihkan sekitar 3 jam.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">22</span>)</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>jam_sebenarnya <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">pmax</span>(<span class="dv">0</span>, <span class="fu">rnorm</span>(<span class="dv">150</span>, <span class="dv">12</span>, <span class="dv">4</span>)), <span class="dv">1</span>)</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>jam_dilaporkan <span class="ot">&lt;-</span> <span class="fu">round</span>(jam_sebenarnya <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">150</span>, <span class="at">mean =</span> <span class="dv">3</span>, <span class="at">sd =</span> <span class="fl">1.5</span>), <span class="dv">1</span>)</span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Rata_sebenarnya =</span> <span class="fu">mean</span>(jam_sebenarnya), <span class="at">Rata_dilaporkan =</span> <span class="fu">mean</span>(jam_dilaporkan))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rata_sebenarnya Rata_dilaporkan 
+       11.79667        14.57733 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Rata_sebenarnya Rata_dilaporkan</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="do">##        11.79667        14.57733</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(jam_sebenarnya, jam_dilaporkan, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="fu">rgb</span>(<span class="fl">0.2</span>, <span class="fl">0.4</span>, <span class="fl">0.7</span>, <span class="fl">0.6</span>),</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Jam belajar sebenarnya (log aplikasi)"</span>, <span class="at">ylab =</span> <span class="st">"Jam belajar yang dilaporkan"</span>,</span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Response Bias: Hampir Semua Titik di Atas Garis y = x"</span>)</span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-3_files/figure-html/unnamed-chunk-34-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Bias susunan kalimat pertanyaan</strong> juga termasuk <em>response bias:</em></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 54%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pertanyaan menggiring (hindari)</th>
+<th style="text-align: left;">Pertanyaan netral (gunakan)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">“Setujukah Anda bahwa aplikasi baru yang <strong>lebih cepat</strong> ini memudahkan Anda?”</td>
+<td style="text-align: left;">“Bagaimana penilaian Anda terhadap kecepatan aplikasi baru?”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“Berapa jam Anda <strong>membuang waktu</strong> di media sosial setiap hari?”</td>
+<td style="text-align: left;">“Berapa jam rata-rata Anda menggunakan media sosial setiap hari?”</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">“Apakah Anda puas dengan harga <strong>dan</strong> pelayanan kami?” (dua hal sekaligus)</td>
+<td style="text-align: left;">Pisahkan menjadi dua pertanyaan: harga, lalu pelayanan</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="measurement-bias" class="level3" data-number="9.2.3">
+<h3 data-number="9.2.3" class="anchored" data-anchor-id="measurement-bias"><span class="header-section-number">9.2.3</span> Measurement Bias</h3>
+<p>Dua sensor mengukur kadar TSS (mg/L) sampel air yang sama. Sensor B belum dikalibrasi dan selalu membaca 8 mg/L lebih tinggi.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23</span>)</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>tss_sebenarnya <span class="ot">&lt;-</span> <span class="dv">48</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>sensor_A <span class="ot">&lt;-</span> <span class="fu">round</span>(tss_sebenarnya <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="dv">0</span>, <span class="dv">3</span>), <span class="dv">1</span>)</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>sensor_B <span class="ot">&lt;-</span> <span class="fu">round</span>(tss_sebenarnya <span class="sc">+</span> <span class="dv">8</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="dv">0</span>, <span class="dv">1</span>), <span class="dv">1</span>)</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Sensor =</span> <span class="fu">c</span>(<span class="st">"A (terkalibrasi)"</span>, <span class="st">"B (tidak terkalibrasi)"</span>),</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">Rata_pembacaan =</span> <span class="fu">c</span>(<span class="fu">mean</span>(sensor_A), <span class="fu">mean</span>(sensor_B)),</span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">SD_pembacaan   =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">sd</span>(sensor_A), <span class="fu">sd</span>(sensor_B)), <span class="dv">2</span>),</span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Bias           =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">mean</span>(sensor_A), <span class="fu">mean</span>(sensor_B)) <span class="sc">-</span> tss_sebenarnya, <span class="dv">2</span>)</span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>), <span class="at">caption =</span> <span class="st">"Sensor B presisi tetapi tidak akurat"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Sensor B presisi tetapi tidak akurat</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sensor</th>
+<th style="text-align: right;">Rata_pembacaan</th>
+<th style="text-align: right;">SD_pembacaan</th>
+<th style="text-align: right;">Bias</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A (terkalibrasi)</td>
+<td style="text-align: right;">48.77</td>
+<td style="text-align: right;">2.60</td>
+<td style="text-align: right;">0.77</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B (tidak terkalibrasi)</td>
+<td style="text-align: right;">55.89</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">7.89</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Sensor B tampak “lebih baik” karena pembacaannya konsisten, padahal selalu melenceng. Jika baku mutu TSS adalah 50 mg/L, sensor B akan melaporkan <strong>pelanggaran palsu</strong> secara terus-menerus. Solusinya adalah kalibrasi rutin terhadap standar.</p>
+</section>
+</section>
+</section>
+<section id="studi-kasus-komprehensif-merancang-survei-adopsi-qris-pedagang-pasar" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Studi Kasus Komprehensif: Merancang Survei Adopsi QRIS Pedagang Pasar</h1>
+<p><strong>Konteks:</strong> Dinas Koperasi dan UMKM sebuah kabupaten ingin mengetahui proporsi pedagang pasar tradisional yang sudah menerima pembayaran QRIS. Terdapat daftar resmi <strong>1.200 pedagang di 4 pasar</strong>. Anggaran hanya cukup untuk mewawancarai <strong>120 pedagang</strong>. Diketahui pasar di pusat kota jauh lebih “digital” daripada pasar di pinggiran.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">404</span>)</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>jml_pasar <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Pasar Sentral"</span> <span class="ot">=</span> <span class="dv">500</span>, <span class="st">"Pasar Baru"</span> <span class="ot">=</span> <span class="dv">350</span>, <span class="st">"Pasar Tani"</span> <span class="ot">=</span> <span class="dv">200</span>, <span class="st">"Pasar Desa"</span> <span class="ot">=</span> <span class="dv">150</span>)</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>adopsi_psr <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Pasar Sentral"</span> <span class="ot">=</span> <span class="fl">0.70</span>, <span class="st">"Pasar Baru"</span> <span class="ot">=</span> <span class="fl">0.55</span>, <span class="st">"Pasar Tani"</span> <span class="ot">=</span> <span class="fl">0.30</span>, <span class="st">"Pasar Desa"</span> <span class="ot">=</span> <span class="fl">0.15</span>)</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>pedagang <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">sprintf</span>(<span class="st">"PDG-%04d"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">1200</span>),</span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>                       <span class="at">pasar =</span> <span class="fu">rep</span>(<span class="fu">names</span>(jml_pasar), jml_pasar))</span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>pedagang<span class="sc">$</span>qris <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1200</span>, <span class="dv">1</span>, adopsi_psr[pedagang<span class="sc">$</span>pasar])</span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>pedagang<span class="sc">$</span>blok <span class="ot">&lt;-</span> <span class="fu">paste</span>(pedagang<span class="sc">$</span>pasar, <span class="fu">ave</span>(<span class="fu">seq_len</span>(<span class="dv">1200</span>), pedagang<span class="sc">$</span>pasar,</span>
+<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a>                                           <span class="at">FUN =</span> <span class="cf">function</span>(i) <span class="fu">ceiling</span>(<span class="fu">seq_along</span>(i) <span class="sc">/</span> <span class="dv">25</span>)))</span>
+<span id="cb50-10"><a href="#cb50-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-11"><a href="#cb50-11" aria-hidden="true" tabindex="-1"></a>p_populasi <span class="ot">&lt;-</span> <span class="fu">mean</span>(pedagang<span class="sc">$</span>qris)</span>
+<span id="cb50-12"><a href="#cb50-12" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(pedagang<span class="sc">$</span>qris, pedagang<span class="sc">$</span>pasar, mean)[<span class="fu">names</span>(jml_pasar)], <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Pasar Sentral    Pasar Baru    Pasar Tani    Pasar Desa 
+        0.700         0.546         0.325         0.127 </code></pre>
+</div>
+</div>
+<section id="langkah-1-menentukan-komponen-survei" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="langkah-1-menentukan-komponen-survei"><span class="header-section-number">10.1</span> Langkah 1: Menentukan Komponen Survei</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 83%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Komponen</th>
+<th style="text-align: left;">Keputusan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Populasi</td>
+<td style="text-align: left;">Seluruh pedagang pasar tradisional di kabupaten</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kerangka sampel</td>
+<td style="text-align: left;">Daftar resmi 1.200 pedagang di 4 pasar (periksa: apakah pedagang kaki lima tercatat?)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unit observasi</td>
+<td style="text-align: left;">Satu pedagang</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Variabel utama</td>
+<td style="text-align: left;">Menerima QRIS (Ya/Tidak) – nominal biner</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Metode pengumpulan</td>
+<td style="text-align: left;">Wawancara terstruktur + <strong>observasi</strong> keberadaan stiker/<em>standee</em> QRIS di lapak</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Teknik sampling</td>
+<td style="text-align: left;"><strong><em>Stratified</em></strong> menurut pasar, alokasi proporsional (karena adopsi sangat berbeda antarpasar)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="langkah-2alokasidanpengambilansampel" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="langkah-2alokasidanpengambilansampel"><span class="header-section-number">10.2</span> Langkah 2:AlokasidanPengambilanSampel</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>n_survei <span class="ot">&lt;-</span><span class="dv">120</span> </span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>alok_pasar<span class="ot">&lt;-</span><span class="fu">round</span>(n_survei <span class="sc">*</span> jml_pasar<span class="sc">/</span> <span class="fu">sum</span>(jml_pasar)) </span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>alok_pasar</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Pasar Sentral    Pasar Baru    Pasar Tani    Pasar Desa 
+           50            35            20            15 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">405</span>)</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>idx_pasar <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="fu">names</span>(alok_pasar), <span class="cf">function</span>(p)</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sample</span>(<span class="fu">which</span>(pedagang<span class="sc">$</span>pasar <span class="sc">==</span> p), alok_pasar[[p]])))</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>sampel_pasar <span class="ot">&lt;-</span> pedagang[idx_pasar, ]</span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(sampel_pasar[, <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"pasar"</span>)], <span class="dv">8</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          id         pasar
+313 PDG-0313 Pasar Sentral
+468 PDG-0468 Pasar Sentral
+433 PDG-0433 Pasar Sentral
+30  PDG-0030 Pasar Sentral
+193 PDG-0193 Pasar Sentral
+67  PDG-0067 Pasar Sentral
+20  PDG-0020 Pasar Sentral
+157 PDG-0157 Pasar Sentral</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>p_hat_strata <span class="ot">&lt;-</span><span class="fu">mean</span>(sampel_pasar<span class="sc">$</span>qris)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="langkah-3membandingkan-dengan-desain-lain" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="langkah-3membandingkan-dengan-desain-lain"><span class="header-section-number">10.3</span> Langkah 3:Membandingkan dengan Desain Lain</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">406</span>)</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>sim_pasar <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Stratified =</span> <span class="fu">replicate</span>(B, {</span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>    idx <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="fu">names</span>(alok_pasar), <span class="cf">function</span>(p)</span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>      <span class="fu">sample</span>(<span class="fu">which</span>(pedagang<span class="sc">$</span>pasar <span class="sc">==</span> p), alok_pasar[[p]])))</span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mean</span>(pedagang<span class="sc">$</span>qris[idx])</span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>  }),</span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">SRS =</span> <span class="fu">replicate</span>(B, <span class="fu">mean</span>(pedagang<span class="sc">$</span>qris[<span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">1200</span>, n_survei)])),</span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Cluster_blok =</span> <span class="fu">replicate</span>(B, {</span>
+<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a>    blok_pilih <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">unique</span>(pedagang<span class="sc">$</span>blok), <span class="dv">5</span>)</span>
+<span id="cb57-12"><a href="#cb57-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mean</span>(pedagang<span class="sc">$</span>qris[pedagang<span class="sc">$</span>blok <span class="sc">%in%</span> blok_pilih])</span>
+<span id="cb57-13"><a href="#cb57-13" aria-hidden="true" tabindex="-1"></a>  }),</span>
+<span id="cb57-14"><a href="#cb57-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">Hanya_Pasar_Sentral =</span> <span class="fu">replicate</span>(B,</span>
+<span id="cb57-15"><a href="#cb57-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mean</span>(pedagang<span class="sc">$</span>qris[<span class="fu">sample</span>(<span class="fu">which</span>(pedagang<span class="sc">$</span>pasar <span class="sc">==</span> <span class="st">"Pasar Sentral"</span>), n_survei)]))</span>
+<span id="cb57-16"><a href="#cb57-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb57-17"><a href="#cb57-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-18"><a href="#cb57-18" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb57-19"><a href="#cb57-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">Desain =</span> <span class="fu">names</span>(sim_pasar),</span>
+<span id="cb57-20"><a href="#cb57-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">Rata_estimasi =</span> <span class="fu">round</span>(<span class="fu">colMeans</span>(sim_pasar), <span class="dv">3</span>),</span>
+<span id="cb57-21"><a href="#cb57-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">Bias =</span> <span class="fu">round</span>(<span class="fu">colMeans</span>(sim_pasar) <span class="sc">-</span> p_populasi, <span class="dv">3</span>),</span>
+<span id="cb57-22"><a href="#cb57-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">SD_estimasi =</span> <span class="fu">round</span>(<span class="fu">apply</span>(sim_pasar, <span class="dv">2</span>, sd), <span class="dv">3</span>),</span>
+<span id="cb57-23"><a href="#cb57-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="cn">NULL</span></span>
+<span id="cb57-24"><a href="#cb57-24" aria-hidden="true" tabindex="-1"></a>), <span class="at">caption =</span> <span class="fu">paste0</span>(<span class="st">"Perbandingan desain survei (proporsi sebenarnya = "</span>, <span class="fu">round</span>(p_populasi, <span class="dv">3</span>), <span class="st">")"</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Perbandingan desain survei (proporsi sebenarnya = 0.521)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Desain</th>
+<th style="text-align: right;">Rata_estimasi</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">SD_estimasi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Stratified</td>
+<td style="text-align: right;">0.519</td>
+<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">0.040</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SRS</td>
+<td style="text-align: right;">0.522</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.044</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cluster_blok</td>
+<td style="text-align: right;">0.521</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.093</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hanya_Pasar_Sentral</td>
+<td style="text-align: right;">0.699</td>
+<td style="text-align: right;">0.178</td>
+<td style="text-align: right;">0.036</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="pertanyaan-diskusi-dan-jawaban" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">10.4</span> Pertanyaan Diskusi dan Jawaban</h2>
+<p><strong>1. Mengapa <em>stratified sampling</em> menurut pasar adalah pilihan terbaik?</strong></p>
+<p>Karena tingkat adopsi QRIS <strong>sangat berbeda antarpasar</strong> (strata homogen di dalam, berbeda antarstrata). Stratifikasi menjamin setiap pasar terwakili sesuai proporsinya sehingga SD estimasinya paling kecil <strong>di antara desain yang tidak bias</strong>. (Desain “hanya Pasar Sentral” memang ber-SD kecil, tetapi presisi di nilai yang salah.) Hasil sampel kita: <span class="math inline">\(\hat{p} = 0.558\)</span> dibanding proporsi sebenarnya 0.521.</p>
+<p><strong>2. Mengapa survei yang hanya dilakukan di Pasar Sentral menyesatkan?</strong></p>
+<p>Ini contoh <em>purposive/convenience sampling</em> (pasar terbesar dan termudah dijangkau). Estimasinya sekitar 0.7, jauh di atas proporsi sebenarnya, karena Pasar Sentral adalah pasar paling digital. Kesimpulan “mayoritas pedagang sudah memakai QRIS” akan membuat pemerintah <strong>mengabaikan</strong> pasar pinggiran yang paling membutuhkan pendampingan.</p>
+<p><strong>3. Kapan <em>cluster sampling</em> per blok layak dipilih?</strong></p>
+<p>Jika biaya perjalanan antarlapak mahal atau kerangka per pedagang tidak tersedia. Harganya adalah presisi lebih rendah (SD terbesar di antara desain acak). Kompromi yang sering dipakai adalah <strong>gabungan</strong>: stratifikasi per pasar, lalu memilih blok secara acak di dalam setiap pasar (<em>multistage sampling</em>).</p>
+<p><strong>4. Bias apa yang masih mungkin muncul meskipun desainnya acak?</strong></p>
+<ol type="a">
+<li><em>Undercoverage</em>: pedagang tidak resmi tidak ada dalam daftar. (b) <em>Nonresponse</em>: pedagang yang sibuk menolak diwawancarai. (c) <em>Response bias</em>: pedagang mengaku “menerima QRIS” karena merasa diawasi dinas – sebab itu wawancara dilengkapi <strong>observasi</strong> stiker QRIS di lapak.</li>
+</ol>
+</section>
+</section>
+<section id="latihan-mandiri" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Latihan Mandiri</h1>
+<section id="latihan-utama-survei-pengguna-transportasi-umum" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="latihan-utama-survei-pengguna-transportasi-umum"><span class="header-section-number">11.1</span> Latihan Utama: Survei Pengguna Transportasi Umum</h2>
+<p><strong>Konteks:</strong> Pemerintah kota ingin memperkirakan rata-rata waktu tempuh harian (menit) penglaju. Tersedia daftar 3.000 rumah tangga di 6 kecamatan (masing-masing dibagi menjadi RW berisi 50 rumah tangga). Anggaran: 150 rumah tangga.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">505</span>)</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>kec <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Pusat =</span> <span class="dv">700</span>, <span class="at">Utara =</span> <span class="dv">600</span>, <span class="at">Selatan =</span> <span class="dv">550</span>, <span class="at">Timur =</span> <span class="dv">450</span>, <span class="at">Barat =</span> <span class="dv">400</span>, <span class="at">Pinggiran =</span> <span class="dv">300</span>)</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>rata_tempuh <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Pusat =</span> <span class="dv">35</span>, <span class="at">Utara =</span> <span class="dv">50</span>, <span class="at">Selatan =</span> <span class="dv">55</span>, <span class="at">Timur =</span> <span class="dv">60</span>, <span class="at">Barat =</span> <span class="dv">65</span>, <span class="at">Pinggiran =</span> <span class="dv">95</span>)</span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>rt <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3000</span>, <span class="at">kecamatan =</span> <span class="fu">rep</span>(<span class="fu">names</span>(kec), kec))</span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a>rt<span class="sc">$</span>rw <span class="ot">&lt;-</span> <span class="fu">paste</span>(rt<span class="sc">$</span>kecamatan, <span class="fu">ave</span>(rt<span class="sc">$</span>id, rt<span class="sc">$</span>kecamatan, <span class="at">FUN =</span> <span class="cf">function</span>(i) <span class="fu">ceiling</span>(<span class="fu">seq_along</span>(i) <span class="sc">/</span> <span class="dv">50</span>)))</span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a>rt<span class="sc">$</span>waktu_tempuh <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">pmax</span>(<span class="dv">5</span>, <span class="fu">rnorm</span>(<span class="dv">3000</span>, rata_tempuh[rt<span class="sc">$</span>kecamatan], <span class="dv">12</span>)))</span>
+<span id="cb58-8"><a href="#cb58-8" aria-hidden="true" tabindex="-1"></a>mu_tempuh <span class="ot">&lt;-</span> <span class="fu">mean</span>(rt<span class="sc">$</span>waktu_tempuh)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="tugas-1-ambil-srs-berukuran-150-dan-hitung-rata-rata-waktu-tempuhnya" class="level3" data-number="11.1.1">
+<h3 data-number="11.1.1" class="anchored" data-anchor-id="tugas-1-ambil-srs-berukuran-150-dan-hitung-rata-rata-waktu-tempuhnya"><span class="header-section-number">11.1.1</span> Tugas 1: Ambil SRS berukuran 150 dan hitung rata-rata waktu tempuhnya</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>) </span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(rt<span class="sc">$</span>waktu_tempuh[<span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">150</span>)])</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 54.4</code></pre>
+</div>
+</div>
+</section>
+<section id="tugas-2-ambil-systematic-sample-berukuran-150" class="level3" data-number="11.1.2">
+<h3 data-number="11.1.2" class="anchored" data-anchor-id="tugas-2-ambil-systematic-sample-berukuran-150"><span class="header-section-number">11.1.2</span> Tugas 2: Ambil systematic sample berukuran 150</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2</span>) </span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>k_rt <span class="ot">&lt;-</span><span class="dv">3000</span> <span class="sc">/</span><span class="dv">150</span> </span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>awal <span class="ot">&lt;-</span><span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span>k_rt,<span class="dv">1</span>) </span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(rt<span class="sc">$</span>waktu_tempuh[<span class="fu">seq</span>(awal, <span class="at">by=</span> k_rt,<span class="at">length.out=</span> <span class="dv">150</span>)])</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 54.6</code></pre>
+</div>
+</div>
+</section>
+<section id="tugas-3-ambil-stratified-sample-proporsional-menurut-kecamatan" class="level3" data-number="11.1.3">
+<h3 data-number="11.1.3" class="anchored" data-anchor-id="tugas-3-ambil-stratified-sample-proporsional-menurut-kecamatan"><span class="header-section-number">11.1.3</span> Tugas 3: Ambil stratified sample proporsional menurut kecamatan</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>alok_rt<span class="ot">&lt;-</span><span class="fu">round</span>(<span class="dv">150</span><span class="sc">*</span>kec<span class="sc">/</span> <span class="fu">sum</span>(kec)) </span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>alok_rt</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Pusat     Utara   Selatan     Timur     Barat Pinggiran 
+       35        30        28        22        20        15 </code></pre>
+</div>
+</div>
+</section>
+<section id="tugas-4-ambil-cluster-sample-dengan-memilih-3rw-secara-acak" class="level3" data-number="11.1.4">
+<h3 data-number="11.1.4" class="anchored" data-anchor-id="tugas-4-ambil-cluster-sample-dengan-memilih-3rw-secara-acak"><span class="header-section-number">11.1.4</span> Tugas 4: Ambil cluster sample dengan memilih 3RW secara acak</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">4</span>) </span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>rw_pilih <span class="ot">&lt;-</span><span class="fu">sample</span>(<span class="fu">unique</span>(rt<span class="sc">$</span>rw),<span class="dv">3</span>) </span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>rw_pilih</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Pinggiran 2" "Pusat 11"    "Barat 5"    </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(rt<span class="sc">$</span>waktu_tempuh[rt<span class="sc">$</span>rw<span class="sc">%in%</span> rw_pilih])</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 65.53333</code></pre>
+</div>
+</div>
+</section>
+<section id="tugas-5-bandingkan-keempat-teknik-dengan-simulasi-500-ulangan" class="level3" data-number="11.1.5">
+<h3 data-number="11.1.5" class="anchored" data-anchor-id="tugas-5-bandingkan-keempat-teknik-dengan-simulasi-500-ulangan"><span class="header-section-number">11.1.5</span> Tugas 5: Bandingkan keempat teknik dengan simulasi 500 ulangan</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5</span>)</span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>sim_rt <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">SRS =</span> <span class="fu">replicate</span>(<span class="dv">500</span>, <span class="fu">mean</span>(rt<span class="sc">$</span>waktu_tempuh[<span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">150</span>)])),</span>
+<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Sistematik =</span> <span class="fu">replicate</span>(<span class="dv">500</span>, {</span>
+<span id="cb69-5"><a href="#cb69-5" aria-hidden="true" tabindex="-1"></a>    a <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span>k_rt, <span class="dv">1</span>); <span class="fu">mean</span>(rt<span class="sc">$</span>waktu_tempuh[<span class="fu">seq</span>(a, <span class="at">by =</span> k_rt, <span class="at">length.out =</span> <span class="dv">150</span>)])</span>
+<span id="cb69-6"><a href="#cb69-6" aria-hidden="true" tabindex="-1"></a>  }),</span>
+<span id="cb69-7"><a href="#cb69-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Stratified =</span> <span class="fu">replicate</span>(<span class="dv">500</span>, {</span>
+<span id="cb69-8"><a href="#cb69-8" aria-hidden="true" tabindex="-1"></a>    idx <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="fu">names</span>(alok_rt), <span class="cf">function</span>(kc)</span>
+<span id="cb69-9"><a href="#cb69-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">sample</span>(<span class="fu">which</span>(rt<span class="sc">$</span>kecamatan <span class="sc">==</span> kc), alok_rt[[kc]])))</span>
+<span id="cb69-10"><a href="#cb69-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mean</span>(rt<span class="sc">$</span>waktu_tempuh[idx])</span>
+<span id="cb69-11"><a href="#cb69-11" aria-hidden="true" tabindex="-1"></a>  }),</span>
+<span id="cb69-12"><a href="#cb69-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Cluster =</span> <span class="fu">replicate</span>(<span class="dv">500</span>, <span class="fu">mean</span>(rt<span class="sc">$</span>waktu_tempuh[rt<span class="sc">$</span>rw <span class="sc">%in%</span> <span class="fu">sample</span>(<span class="fu">unique</span>(rt<span class="sc">$</span>rw), <span class="dv">3</span>)]))</span>
+<span id="cb69-13"><a href="#cb69-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb69-14"><a href="#cb69-14" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">Bias =</span> <span class="fu">colMeans</span>(sim_rt) <span class="sc">-</span> mu_tempuh, <span class="at">SD =</span> <span class="fu">apply</span>(sim_rt, <span class="dv">2</span>, sd)), <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      SRS Sistematik Stratified Cluster
+Bias 0.03      -0.03       0.06    0.53
+SD   1.59       1.23       0.96    9.93</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(sim_rt,<span class="at">col=</span> <span class="st">"#c7e9c0"</span>,<span class="at">ylab=</span> <span class="st">"Estimasirata-ratawaktutempuh(menit)"</span>,</span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"PerbandinganTeknikSampling (500ulangan)"</span>) </span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span>mu_tempuh,<span class="at">col=</span> <span class="st">"firebrick"</span>,<span class="at">lwd=</span> <span class="dv">2</span>, <span class="at">lty=</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-3_files/figure-html/unnamed-chunk-50-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Jawaban:</strong> Keempat teknik tidak bias (bias mendekati 0). <em>Stratified</em> dan sistematik (kerangka terurut per kecamatan) memiliki SD terkecilk arena waktu tempuh sangat berbeda antar kecamatan. <em>Cluster</em> 3RW memiliki SD terbesar– jika kebetulan terpilih RW diPinggiran, estimasinya melonjak.</p>
+</section>
+<section id="tugas-6-tantangan-bias-survei-di-halte-pusat-kota" class="level3" data-number="11.1.6">
+<h3 data-number="11.1.6" class="anchored" data-anchor-id="tugas-6-tantangan-bias-survei-di-halte-pusat-kota"><span class="header-section-number">11.1.6</span> Tugas 6 (Tantangan): Bias survei di halte pusat kota</h3>
+<p>Petugas hanya mewawancarai penglaju di halte kecamatan Pusat. Simulasikan estimasinya dan jelaskan arah biasnya.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">6</span>)</span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>est_halte <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">500</span>, <span class="fu">mean</span>(rt<span class="sc">$</span>waktu_tempuh[<span class="fu">sample</span>(<span class="fu">which</span>(rt<span class="sc">$</span>kecamatan <span class="sc">==</span> <span class="st">"Pusat"</span>), <span class="dv">150</span>)]))</span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Rata_estimasi =</span> <span class="fu">mean</span>(est_halte), <span class="at">Parameter =</span> mu_tempuh, <span class="at">Bias =</span> <span class="fu">mean</span>(est_halte) <span class="sc">-</span> mu_tempuh)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rata_estimasi     Parameter          Bias 
+     35.22573      55.64200     -20.41627 </code></pre>
+</div>
+</div>
+<p><strong>Jawaban:</strong> Estimasi jauh <strong>di bawah parameter</strong> (bias negatif) karena warga pusat kota tinggal dekat dengan tempat aktivitasnya. Kebijakan yang didasarkan pada angka ini akan <strong>meremehkan</strong> beban perjalanan warga pinggiran– persis kelompok yang paling membutuhkan layanan transportasi.</p>
+</section>
+</section>
+<section id="latihan-tambahan-self-check" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="latihan-tambahan-self-check"><span class="header-section-number">11.2</span> Latihan Tambahan (Self-Check)</h2>
+<p>Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada komentar kode.</p>
+<p><strong>Soal A.</strong> Tentukan teknik sampling:</p>
+<ol type="1">
+<li><p>Memilih setiap pelanggan ke-50 dari daftar CRM mulai dari nomor acak 17.</p></li>
+<li><p>Membagi karyawan per departemen lalu mengambil 10% secara acak dari tiap departemen.</p></li>
+<li><p>Mengundi 5 sekolah dari 80 sekolah, lalu mensurvei semua guru di 5 sekolah itu.</p></li>
+<li><p>Menyebar kuesioner melalui grup WhatsApp angkatan.</p></li>
+<li><p>Mewawancarai 8 kepala desa yang dianggap paling memahami konflik lahan.</p></li>
+<li><p>Mengisi 50 responden laki-laki dan 50 perempuan dari siapa pun yang lewat di mal.</p></li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (1) Systematic    (2) Stratified (proporsional)    (3) Cluster</span></span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a><span class="co"># (4) Convenience   (5) Purposive                    (6) Quota</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Soal B.</strong> Sebuah aplikasi meminta pengguna memberi rating setelah transaksi. Hanya 4% pengguna yang memberi rating, dan rata-ratanya 4,8 dari 5. Bias apa yang paling mungkin? Mengapa?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Nonresponse bias (juga disebut voluntary response bias): pengguna yang memberi</span></span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a><span class="co"># rating sukarela cenderung yang sangat puas (atau sangat kecewa), tidak mewakili 96%</span></span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a><span class="co"># lainnya.</span></span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Rating 4,8 kemungkinan besar terlalu tinggi dibanding kepuasan seluruh pengguna.</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Soal C.</strong> Dari populasi pop pada praktikum ini, ambil stratified sample berukuran 200 dengan alokasi proporsional menurut fakultas, lalu bandingkan rata-rata pengeluarannya dengan parameter.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>alok200 <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="dv">200</span> <span class="sc">*</span> jumlah_fak <span class="sc">/</span> N)</span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>idx200  <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="fu">names</span>(alok200), <span class="cf">function</span>(f)</span>
+<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sample</span>(<span class="fu">which</span>(pop<span class="sc">$</span>fakultas <span class="sc">==</span> f), alok200[[f]])))</span>
+<span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Estimasi =</span> <span class="fu">mean</span>(pop<span class="sc">$</span>pengeluaran[idx200]), <span class="at">Parameter =</span> mu_pengeluaran)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Estimasi Parameter 
+  2.53150   2.55181 </code></pre>
+</div>
+</div>
+<p><strong>Soal D</strong>. Sebuah studi menemukan bahwa pengguna yang berlangganan fitur premium berbelanja 40% lebih banyak. Manajer menyimpulkan: “Fitur premium membuat pengguna berbelanja lebih banyak.” Kritik kesimpulan ini dan usulkan desain yang lebih baik</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Studi ini observasional: pengguna MEMILIH SENDIRI berlangganan premium.</span></span>
+<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Pengguna yang memang sudah gemar berbelanja lebih mungkin berlangganan</span></span>
+<span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (confounding / self-selection).</span></span>
+<span id="cb78-5"><a href="#cb78-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Desain lebih baik: eksperimen (uji A/B) -- acak sebagian pengguna untuk menerima</span></span>
+<span id="cb78-6"><a href="#cb78-6" aria-hidden="true" tabindex="-1"></a><span class="co"># uji coba premium gratis, lalu bandingkan belanja kelompok perlakuan dan kontrol.</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="kesalahan-umum-dalam-pengumpulan-dan-sampling-data" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Kesalahan Umum dalam Pengumpulan dan Sampling Data</h1>
+<ol type="1">
+<li><strong>Mengira sampel besar pasti akurat</strong> – sampel besar yang bias tetap bias (<em>Literary Digest</em>).</li>
+<li><strong>Menyamakan “acak” dengan “sembarangan”</strong> – memilih “siapa saja yang lewat” adalah <em>convenience sampling</em>, bukan <em>random sampling</em>.</li>
+<li><strong>Tertukar antara <em>stratified</em> dan <em>cluster</em></strong> – <em>stratified</em> mengambil sebagian unit dari <strong>setiap</strong> kelompok; <em>cluster</em> mengambil <strong>semua</strong> unit dari <strong>sebagian</strong> kelompok.</li>
+<li><strong>Mengabaikan kualitas kerangka sampel</strong> – unit yang tidak ada dalam daftar tidak akan pernah terpilih.</li>
+<li><strong>Memakai <em>systematic sampling</em> pada daftar yang berpola periodik</strong> – sampel dapat selalu jatuh pada pola yang sama.</li>
+<li><strong>Menganggap <em>quota sampling</em> setara dengan <em>stratified sampling</em></strong> – komposisinya sama, tetapi pemilihan di dalam kuota tidak acak.</li>
+<li><strong>Mengabaikan tingkat respons</strong> – sampel acak dengan tingkat respons rendah dapat mengalami <em>nonresponse bias</em>.</li>
+<li><strong>Menyimpulkan sebab-akibat dari studi observasional</strong> – gunakan eksperimen dengan pengacakan bila memungkinkan.</li>
+<li><strong>Menulis pertanyaan yang menggiring atau bermakna ganda</strong> – merusak data sebelum dianalisis.</li>
+<li><strong>Menganggap alat ukur yang konsisten pasti benar</strong> – presisi tidak sama dengan akurasi; kalibrasi alat secara rutin.</li>
+<li><strong>Tidak mendokumentasikan metode sampling</strong> – pembaca tidak dapat menilai sejauh mana hasil dapat digeneralisasi.</li>
+</ol>
+</section>
+<section id="cheat-sheet-fungsi-r-yang-digunakan" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Cheat Sheet: Fungsi R yang Digunakan</h1>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">Fungsi =</span> <span class="fu">c</span>(</span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`sample(x, size)`"</span>,</span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`sample(x, size, prob = p)`"</span>,</span>
+<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`sample(rep(c(0, 1), each = m))`"</span>,</span>
+<span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`seq(from = r, by = k, length.out = n)`"</span>,</span>
+<span id="cb79-8"><a href="#cb79-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`which(kondisi)`"</span>,</span>
+<span id="cb79-9"><a href="#cb79-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`lapply(data, fungsi) + unlist()`"</span>,</span>
+<span id="cb79-10"><a href="#cb79-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`x %in% daftar`"</span>,</span>
+<span id="cb79-11"><a href="#cb79-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`unique(x)`"</span>,</span>
+<span id="cb79-12"><a href="#cb79-12" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`round(n * N_h / N)`"</span>,</span>
+<span id="cb79-13"><a href="#cb79-13" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`replicate(B, ekspresi)`"</span>,</span>
+<span id="cb79-14"><a href="#cb79-14" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`colMeans(df)` / `apply(df, 2, sd)`"</span>,</span>
+<span id="cb79-15"><a href="#cb79-15" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`tapply(x, g, mean)`"</span>,</span>
+<span id="cb79-16"><a href="#cb79-16" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`ave(x, g, FUN)`"</span>,</span>
+<span id="cb79-17"><a href="#cb79-17" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`rbinom(n, 1, p)`"</span>,</span>
+<span id="cb79-18"><a href="#cb79-18" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`plogis(z)`"</span>,</span>
+<span id="cb79-19"><a href="#cb79-19" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`set.seed(k)`"</span>,</span>
+<span id="cb79-20"><a href="#cb79-20" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`boxplot(list/df, horizontal = TRUE)`"</span>,</span>
+<span id="cb79-21"><a href="#cb79-21" aria-hidden="true" tabindex="-1"></a>      <span class="st">"`symbols(..., circles = ...)`"</span></span>
+<span id="cb79-22"><a href="#cb79-22" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb79-23"><a href="#cb79-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">Kegunaan =</span> <span class="fu">c</span>(</span>
+<span id="cb79-24"><a href="#cb79-24" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Simple random sampling tanpa pengembalian"</span>,</span>
+<span id="cb79-25"><a href="#cb79-25" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Pemilihan dengan peluang tidak sama (simulasi bias/convenience)"</span>,</span>
+<span id="cb79-26"><a href="#cb79-26" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Pengacakan perlakuan dalam eksperimen"</span>,</span>
+<span id="cb79-27"><a href="#cb79-27" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Indeks systematic sampling"</span>,</span>
+<span id="cb79-28"><a href="#cb79-28" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Indeks unit yang memenuhi kondisi (memilih strata)"</span>,</span>
+<span id="cb79-29"><a href="#cb79-29" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Mengambil sampel dari setiap strata lalu menggabungkannya"</span>,</span>
+<span id="cb79-30"><a href="#cb79-30" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Memilih semua unit anggota klaster terpilih"</span>,</span>
+<span id="cb79-31"><a href="#cb79-31" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Daftar klaster/kategori unik"</span>,</span>
+<span id="cb79-32"><a href="#cb79-32" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Alokasi proporsional stratified sampling"</span>,</span>
+<span id="cb79-33"><a href="#cb79-33" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Mengulang pengambilan sampel untuk simulasi"</span>,</span>
+<span id="cb79-34"><a href="#cb79-34" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Rata-rata dan SD sampel hasil simulasi"</span>,</span>
+<span id="cb79-35"><a href="#cb79-35" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Rata-rata per kelompok"</span>,</span>
+<span id="cb79-36"><a href="#cb79-36" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Menghitung nilai per kelompok dengan panjang tetap (membuat nomor klaster)"</span>,</span>
+<span id="cb79-37"><a href="#cb79-37" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Membangkitkan data biner Ya/Tidak"</span>,</span>
+<span id="cb79-38"><a href="#cb79-38" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Mengubah skor menjadi peluang 0–1 untuk simulasi"</span>,</span>
+<span id="cb79-39"><a href="#cb79-39" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Membuat hasil acak dapat direproduksi"</span>,</span>
+<span id="cb79-40"><a href="#cb79-40" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Membandingkan sebaran estimasi antarmetode"</span>,</span>
+<span id="cb79-41"><a href="#cb79-41" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Menggambar lingkaran (papan target)"</span></span>
+<span id="cb79-42"><a href="#cb79-42" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb79-43"><a href="#cb79-43" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb79-44"><a href="#cb79-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">escape =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb79-45"><a href="#cb79-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Cheat Sheet: Fungsi R yang Digunakan"</span></span>
+<span id="cb79-46"><a href="#cb79-46" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Cheat Sheet: Fungsi R yang Digunakan</caption>
+<colgroup>
+<col style="width: 34%">
+<col style="width: 65%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Fungsi</th>
+<th style="text-align: left;">Kegunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>sample(x, size)</code></td>
+<td style="text-align: left;">Simple random sampling tanpa pengembalian</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>sample(x, size, prob = p)</code></td>
+<td style="text-align: left;">Pemilihan dengan peluang tidak sama (simulasi bias/convenience)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>sample(rep(c(0, 1), each = m))</code></td>
+<td style="text-align: left;">Pengacakan perlakuan dalam eksperimen</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>seq(from = r, by = k, length.out = n)</code></td>
+<td style="text-align: left;">Indeks systematic sampling</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>which(kondisi)</code></td>
+<td style="text-align: left;">Indeks unit yang memenuhi kondisi (memilih strata)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>lapply(data, fungsi) + unlist()</code></td>
+<td style="text-align: left;">Mengambil sampel dari setiap strata lalu menggabungkannya</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>x %in% daftar</code></td>
+<td style="text-align: left;">Memilih semua unit anggota klaster terpilih</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>unique(x)</code></td>
+<td style="text-align: left;">Daftar klaster/kategori unik</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>round(n * N_h / N)</code></td>
+<td style="text-align: left;">Alokasi proporsional stratified sampling</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>replicate(B, ekspresi)</code></td>
+<td style="text-align: left;">Mengulang pengambilan sampel untuk simulasi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>colMeans(df)</code> / <code>apply(df, 2, sd)</code></td>
+<td style="text-align: left;">Rata-rata dan SD sampel hasil simulasi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>tapply(x, g, mean)</code></td>
+<td style="text-align: left;">Rata-rata per kelompok</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ave(x, g, FUN)</code></td>
+<td style="text-align: left;">Menghitung nilai per kelompok dengan panjang tetap (membuat nomor klaster)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>rbinom(n, 1, p)</code></td>
+<td style="text-align: left;">Membangkitkan data biner Ya/Tidak</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>plogis(z)</code></td>
+<td style="text-align: left;">Mengubah skor menjadi peluang 0–1 untuk simulasi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>set.seed(k)</code></td>
+<td style="text-align: left;">Membuat hasil acak dapat direproduksi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>boxplot(list/df, horizontal = TRUE)</code></td>
+<td style="text-align: left;">Membandingkan sebaran estimasi antarmetode</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>symbols(..., circles = ...)</code></td>
+<td style="text-align: left;">Menggambar lingkaran (papan target)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="glosarium-istilah" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> Glosarium Istilah</h1>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">Istilah =</span> <span class="fu">c</span>(</span>
+<span id="cb80-4"><a href="#cb80-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Observasi"</span>,</span>
+<span id="cb80-5"><a href="#cb80-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Survei"</span>,</span>
+<span id="cb80-6"><a href="#cb80-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Wawancara"</span>,</span>
+<span id="cb80-7"><a href="#cb80-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Eksperimen"</span>,</span>
+<span id="cb80-8"><a href="#cb80-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Studi Observasional"</span>,</span>
+<span id="cb80-9"><a href="#cb80-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Random Assignment"</span>,</span>
+<span id="cb80-10"><a href="#cb80-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Variabel Pengganggu (Confounder)"</span>,</span>
+<span id="cb80-11"><a href="#cb80-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Kerangka Sampel"</span>,</span>
+<span id="cb80-12"><a href="#cb80-12" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Undercoverage"</span>,</span>
+<span id="cb80-13"><a href="#cb80-13" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Probability Sampling"</span>,</span>
+<span id="cb80-14"><a href="#cb80-14" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Simple Random Sampling"</span>,</span>
+<span id="cb80-15"><a href="#cb80-15" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Systematic Sampling"</span>,</span>
+<span id="cb80-16"><a href="#cb80-16" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Stratified Sampling"</span>,</span>
+<span id="cb80-17"><a href="#cb80-17" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Cluster Sampling"</span>,</span>
+<span id="cb80-18"><a href="#cb80-18" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Alokasi Proporsional"</span>,</span>
+<span id="cb80-19"><a href="#cb80-19" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Non-probability Sampling"</span>,</span>
+<span id="cb80-20"><a href="#cb80-20" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Convenience / Purposive / Quota Sampling"</span>,</span>
+<span id="cb80-21"><a href="#cb80-21" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bias"</span>,</span>
+<span id="cb80-22"><a href="#cb80-22" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Akurasi / Presisi"</span>,</span>
+<span id="cb80-23"><a href="#cb80-23" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Sampling Bias"</span>,</span>
+<span id="cb80-24"><a href="#cb80-24" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Nonresponse Bias"</span>,</span>
+<span id="cb80-25"><a href="#cb80-25" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Response Bias"</span>,</span>
+<span id="cb80-26"><a href="#cb80-26" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Measurement Bias"</span></span>
+<span id="cb80-27"><a href="#cb80-27" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb80-28"><a href="#cb80-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Definisi Singkat</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb80-29"><a href="#cb80-29" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Pengumpulan data dengan mencatat langsung tanpa bertanya"</span>,</span>
+<span id="cb80-30"><a href="#cb80-30" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Pengumpulan data dengan pertanyaan terstruktur kepada banyak responden"</span>,</span>
+<span id="cb80-31"><a href="#cb80-31" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Tanya jawab langsung antara peneliti dan responden"</span>,</span>
+<span id="cb80-32"><a href="#cb80-32" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Studi di mana peneliti memberi perlakuan secara acak lalu mengukur dampaknya"</span>,</span>
+<span id="cb80-33"><a href="#cb80-33" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Studi tanpa pemberian perlakuan oleh peneliti"</span>,</span>
+<span id="cb80-34"><a href="#cb80-34" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Pengacakan subjek ke kelompok perlakuan/kontrol"</span>,</span>
+<span id="cb80-35"><a href="#cb80-35" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Variabel yang memengaruhi perlakuan sekaligus hasil"</span>,</span>
+<span id="cb80-36"><a href="#cb80-36" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Daftar unit populasi tempat sampel diambil"</span>,</span>
+<span id="cb80-37"><a href="#cb80-37" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Sebagian populasi tidak tercakup dalam kerangka sampel"</span>,</span>
+<span id="cb80-38"><a href="#cb80-38" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Pemilihan acak dengan peluang terpilih yang diketahui"</span>,</span>
+<span id="cb80-39"><a href="#cb80-39" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Setiap unit memiliki peluang terpilih yang sama"</span>,</span>
+<span id="cb80-40"><a href="#cb80-40" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Memilih setiap unit ke-k dari titik awal acak"</span>,</span>
+<span id="cb80-41"><a href="#cb80-41" aria-hidden="true" tabindex="-1"></a>      <span class="st">"SRS di dalam setiap strata (kelompok homogen)"</span>,</span>
+<span id="cb80-42"><a href="#cb80-42" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Memilih klaster secara acak lalu mengamati seluruh anggotanya"</span>,</span>
+<span id="cb80-43"><a href="#cb80-43" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Ukuran sampel tiap strata sebanding ukuran strata di populasi"</span>,</span>
+<span id="cb80-44"><a href="#cb80-44" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Pemilihan tidak acak; peluang terpilih tidak diketahui"</span>,</span>
+<span id="cb80-45"><a href="#cb80-45" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Memilih yang mudah dijangkau / berdasarkan pertimbangan / memenuhi kuota"</span>,</span>
+<span id="cb80-46"><a href="#cb80-46" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Kesalahan sistematik yang membuat estimasi melenceng ke satu arah"</span>,</span>
+<span id="cb80-47"><a href="#cb80-47" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Kedekatan rata-rata estimasi dengan parameter / kecilnya sebaran estimasi"</span>,</span>
+<span id="cb80-48"><a href="#cb80-48" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bias akibat cara pemilihan sampel"</span>,</span>
+<span id="cb80-49"><a href="#cb80-49" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bias karena yang tidak menjawab berbeda dari yang menjawab"</span>,</span>
+<span id="cb80-50"><a href="#cb80-50" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bias karena jawaban responden tidak akurat atau tidak jujur"</span>,</span>
+<span id="cb80-51"><a href="#cb80-51" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bias akibat alat atau prosedur pengukuran yang keliru"</span></span>
+<span id="cb80-52"><a href="#cb80-52" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb80-53"><a href="#cb80-53" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb80-54"><a href="#cb80-54" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Glosarium Istilah"</span></span>
+<span id="cb80-55"><a href="#cb80-55" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Glosarium Istilah</caption>
+<colgroup>
+<col style="width: 34%">
+<col style="width: 65%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Istilah</th>
+<th style="text-align: left;">Definisi.Singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Observasi</td>
+<td style="text-align: left;">Pengumpulan data dengan mencatat langsung tanpa bertanya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Survei</td>
+<td style="text-align: left;">Pengumpulan data dengan pertanyaan terstruktur kepada banyak responden</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wawancara</td>
+<td style="text-align: left;">Tanya jawab langsung antara peneliti dan responden</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Eksperimen</td>
+<td style="text-align: left;">Studi di mana peneliti memberi perlakuan secara acak lalu mengukur dampaknya</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Studi Observasional</td>
+<td style="text-align: left;">Studi tanpa pemberian perlakuan oleh peneliti</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Random Assignment</td>
+<td style="text-align: left;">Pengacakan subjek ke kelompok perlakuan/kontrol</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Variabel Pengganggu (Confounder)</td>
+<td style="text-align: left;">Variabel yang memengaruhi perlakuan sekaligus hasil</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kerangka Sampel</td>
+<td style="text-align: left;">Daftar unit populasi tempat sampel diambil</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Undercoverage</td>
+<td style="text-align: left;">Sebagian populasi tidak tercakup dalam kerangka sampel</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Probability Sampling</td>
+<td style="text-align: left;">Pemilihan acak dengan peluang terpilih yang diketahui</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Simple Random Sampling</td>
+<td style="text-align: left;">Setiap unit memiliki peluang terpilih yang sama</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Systematic Sampling</td>
+<td style="text-align: left;">Memilih setiap unit ke-k dari titik awal acak</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Stratified Sampling</td>
+<td style="text-align: left;">SRS di dalam setiap strata (kelompok homogen)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cluster Sampling</td>
+<td style="text-align: left;">Memilih klaster secara acak lalu mengamati seluruh anggotanya</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alokasi Proporsional</td>
+<td style="text-align: left;">Ukuran sampel tiap strata sebanding ukuran strata di populasi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Non-probability Sampling</td>
+<td style="text-align: left;">Pemilihan tidak acak; peluang terpilih tidak diketahui</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Convenience / Purposive / Quota Sampling</td>
+<td style="text-align: left;">Memilih yang mudah dijangkau / berdasarkan pertimbangan / memenuhi kuota</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bias</td>
+<td style="text-align: left;">Kesalahan sistematik yang membuat estimasi melenceng ke satu arah</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Akurasi / Presisi</td>
+<td style="text-align: left;">Kedekatan rata-rata estimasi dengan parameter / kecilnya sebaran estimasi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sampling Bias</td>
+<td style="text-align: left;">Bias akibat cara pemilihan sampel</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nonresponse Bias</td>
+<td style="text-align: left;">Bias karena yang tidak menjawab berbeda dari yang menjawab</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Response Bias</td>
+<td style="text-align: left;">Bias karena jawaban responden tidak akurat atau tidak jujur</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Measurement Bias</td>
+<td style="text-align: left;">Bias akibat alat atau prosedur pengukuran yang keliru</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="rangkuman-dan-kesimpulan" class="level1" data-number="15">
+<h1 data-number="15"><span class="header-section-number">15</span> Rangkuman dan Kesimpulan</h1>
+<ol type="1">
+<li><p><strong>Cara data dikumpulkan menentukan kesimpulan yang boleh ditarik.</strong> Hanya <strong>eksperimen</strong> dengan pengacakan yang kuat untuk menyimpulkan sebab-akibat; studi observasional rentan <em>confounding.</em></p></li>
+<li><p><strong>Kerangka sampel</strong> harus mencakup populasi; <em>undercoverage</em> tidak dapat diperbaiki oleh teknik sampling apa pun.</p></li>
+<li><p><strong><em>Probability sampling</em></strong> <em>(simple random, systematic, stratified, cluster)</em> menghasilkan estimasi <strong>tidak bias</strong> dan memungkinkan pengukuran ketidakpastian. <em>Stratified</em> unggul dalam presisi; <em>cluster</em> unggul dalam efisiensi biaya.</p></li>
+<li><p><strong><em>Non-probability sampling</em></strong> berguna untuk eksplorasi, tetapi hasilnya <strong>tidak dapat digeneralisasi</strong> secara sah.</p></li>
+<li><p><strong>Bias adalah galat sistematik</strong> yang tidak hilang dengan memperbesar sampel. Waspadai <em>sampling bias, nonresponse bias, response bias,</em> dan <em>measurement</em> bias di setiap tahap.</p></li>
+<li><p><strong>Akurasi dan presisi berbeda:</strong> alat atau sampel yang konsisten belum tentu benar. <strong>Jembatan ke sesi berikutnya:</strong> setelah data terkumpul dengan benar, Pertemuan 4 membahas cara <strong>menyajikannya</strong> – tabel frekuensi, frekuensi relatif dan kumulatif, serta visualisasi (diagram batang, diagram lingkaran, histogram, <em>stem-and-leaf</em>) beserta prinsip visualisasi yang jujur.</p></li>
+</ol>
+</section>
+<section id="referensi-pendukung" class="level1" data-number="16">
+<h1 data-number="16"><span class="header-section-number">16</span> Referensi Pendukung</h1>
+<p>Materi ini merangkum topik pengumpulan data dan teknik sampling (data collection and sampling methods) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:</p>
+<ul>
+<li><p>Modul/slide perkuliahan “Introduction to Statistics (SDT-1102)” – Pertemuan 3: Pengumpulan dan Sampling Data.</p></li>
+<li><p>Squire, P. (1988). Why the 1936 Literary Digest Poll Failed. Public Opinion Quarterly, 52(1), 125–133.</p></li>
+<li><p>Lohr, S. L. Sampling: Design and Analysis. CRC Press (bab pendahuluan, stratified, dan cluster sampling).</p></li>
+<li><p>Dokumentasi resmi R: ?sample, ?seq, ?replicate, ?tapply, ?ave (dapat diakses langsung di R/RStudio).</p></li>
+</ul>
 
 
 </section>
@@ -724,13 +2503,13 @@ document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((li
   </script>
 <nav class="page-navigation" aria-label="Halaman">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/bab-2.html" class="pagination-link" aria-label="Konsep dan Uji Hipotesis">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Konsep dan Uji Hipotesis</span></span>
+      <a href="../chapters/bab-2.html" class="pagination-link" aria-label="bab-2.html">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">bab-2.html</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../references/referensi.html" class="pagination-link" aria-label="Referensi">
-        <span class="nav-page-text">Referensi</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/bab-4.html" class="pagination-link" aria-label="Penyajian dan Visualisasi Data">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Penyajian dan Visualisasi Data</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
