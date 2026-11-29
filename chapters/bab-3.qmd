@@ -63,9 +63,9 @@ Mahasiswa <strong>Sains Data</strong> di <strong>Institut Teknologi Sains Bandun
 
 ---
 
-# Metode Pengumpulan Data
+## Metode Pengumpulan Data
 
-## Empat Metode Utama
+### Empat Metode Utama
 
 ```{r echo=FALSE}
 tabel_metode <- data.frame(
@@ -98,7 +98,7 @@ knitr::kable(
 )
 ```
 
-## Studi Observasional vs Eksperimen
+### Studi Observasional vs Eksperimen
 
 Perbedaan kuncinya: **siapa yang menentukan perlakuan?** 
 
@@ -136,7 +136,7 @@ knitr::kable(
 
 Pada studi observasional, kelompok yang ikut *bootcamp* memang lebih termotivasi sejak awal, sehingga selisih nilainya **jauh melebihi efek sebenarnya**. Pada eksperimen, pengacakan membuat rata-rata motivasi kedua kelompok hampir sama, sehingga selisih nilainya mendekati efek sebenarnya (+3).
 
-# Kerangka Sampel (Sampling Frame)
+## Kerangka Sampel (Sampling Frame)
 
 **Kerangka sampel** adalah **daftar nyata** unit populasi tempat sampel diambil, misalnya daftar mahasiswa aktif, daftar pelanggan di CRM, atau daftar desa dalam satu kabupaten.
 
@@ -162,7 +162,7 @@ knitr::kable(
 
 Semua teknik *probability sampling* di bawah ini hanya seakurat kerangka sampelnya.
 
-## Populasi Simulasi
+### Populasi Simulasi
 
 Untuk seluruh bagian sampling, kita memakai populasi simulasi **2.000 mahasiswa** yang tersebar di 5 fakultas dan 40 kelas (masing-masing 50 mahasiswa). Variabel utama yang ingin kita duga adalah **pengeluaran bulanan** (juta rupiah).
 
@@ -205,7 +205,7 @@ abline(h = mu_pengeluaran, col = "firebrick", lwd = 2, lty = 2)
 
 Perhatikan bahwa pengeluaran **berbeda jelas antar fakultas** (Kedokteran tertinggi). Fakta ini penting untuk memahami mengapa sebagian teknik sampling lebih unggul dari yang lain.
 
-# Probability Sampling
+## Probability Sampling
 
 Pada ***probability sampling***, setiap unit dalam kerangka sampel memiliki **peluang terpilih yang diketahui dan lebih dari nol**, dan pemilihannya dilakukan secara **acak**. Hanya dengan cara inilah kita dapat mengukur ketidakpastian estimasi secara sah (dasar statistika inferensial). 
 
@@ -215,7 +215,7 @@ Kita akan mengambil sampel berukuran **$n = 100$** dengan empat teknik.
 n <- 100
 ```
 
-## Simple Random Sampling (SRS)
+### Simple Random Sampling (SRS)
 
 Setiap unit dan setiap kombinasi $n$ unit memiliki peluang terpilih yang **sama**. Analoginya: mengundi nama dari sebuah kotak.
 
@@ -233,7 +233,7 @@ table(sampel_srs$fakultas)
 
 **Kelebihan:** paling sederhana, dasar teori statistika. **Kelemahan:** butuh kerangka lengkap; komposisi sampel bisa “kebetulan” tidak seimbang (misalnya fakultas kecil kurang terwakili).
 
-## Systematic Sampling
+### Systematic Sampling
 
 Pilih setiap unit ke-$k$ dari kerangka, dengan titik awal acak:
 
@@ -261,7 +261,7 @@ Karena kerangka kita **terurut menurut fakultas**, *systematic sampling* otomati
 
 **Bahaya periodisitas.** Jika kerangka memiliki pola berulang yang kebetulan sama dengan interval $k$ (misalnya daftar transaksi harian yang dipilih setiap 7 hari—selalu jatuh di hari yang sama), sampel sistematik akan **bias**. Periksa urutan kerangka sebelum memakai teknik ini.
 
-## Stratified Sampling
+### Stratified Sampling
 
 Populasi dibagi menjadi kelompok **homogen** yang disebut **strata** (di sini: fakultas), lalu diambil SRS **dari setiap strata**. Dengan **alokasi proporsional**, ukuran sampel tiap strata sebanding dengan ukurannya di populasi:
 
@@ -287,7 +287,7 @@ mean(sampel_str$pengeluaran)
 
 **Kelebihan:** menjamin setiap strata terwakili dan—jika strata berbeda satu sama lain—**lebih** presisi daripada SRS. **Kelemahan:** butuh informasi strata untuk seluruh kerangka.
 
-## Cluster Sampling
+### Cluster Sampling
 
 Populasi dibagi menjadi kelompok alami yang disebut **klaster** (di sini: kelas). Beberapa **klaster** dipilih secara acak, lalu **semua** anggota klaster terpilih diamati.
 
@@ -312,7 +312,7 @@ table(sampel_klas$fakultas)
 
 **Kelebihan:** murah dan praktis—cukup mendatangi 2 kelas, tanpa perlu daftar seluruh mahasiswa. **Kelemahan:** anggota satu klaster cenderung **mirip** satu sama lain, sehingga 100 mahasiswa dari 2 kelas membawa informasi lebih sedikit daripada 100 mahasiswa yang dipilih acak dari seluruh kampus (presisi lebih rendah).
 
-## Stratified vs Cluster: Jangan Tertukar
+### Stratified vs Cluster: Jangan Tertukar
 
 ```{r echo=FALSE}
 tabel_perbandingan <- data.frame(
@@ -337,7 +337,7 @@ knitr::kable(
 )
 ```
 
-# Non-probability Sampling
+## Non-probability Sampling
 
 Pada ***non-probability sampling***, unit dipilih **tidak secara acak** berdasarkan kemudahan, pertimbangan peneliti, atau kuota. Peluang terpilih setiap unit **tidak diketahui**, sehingga ketidakpastian estimasi **tidak dapat diukur secara sah** dan hasilnya berisiko bias.
 
@@ -392,7 +392,7 @@ knitr::kable(data.frame(
 
 *Convenience* dan *quota* sampling **melebih-lebihkan** pengeluaran (mahasiswa kantin lebih boros), sedangkan *purposive* sampling hanya menggambarkan mahasiswa Teknik. Perhatikan bahwa *quota sampling* sudah memiliki komposisi fakultas yang “benar”, tetapi tetap bias karena **di dalam** setiap fakultas yang terpilih adalah pengunjung kantin.
 
-# Simulasi: Membandingkan Akurasi dan Presisi
+## Simulasi: Membandingkan Akurasi dan Presisi
 
 Satu sampel bisa saja “beruntung” atau “sial”. Untuk menilai sebuah teknik secara adil, kita ulangi setiap teknik **1.000 kali** dan melihat sebaran estimasinya.
 
@@ -471,7 +471,7 @@ par(mar = c(5, 4, 4, 2) + 0.1)
 - ***Cluster*** paling **tidak presisi**: sampel dari 2 kelas bisa saja kebetulan dua kelas Kedokteran (sangat boros) atau dua kelas Sains (hemat).
 - ***Convenience*** dan ***quota* bias**—kotaknya bergeser ke kanan. Bias ini **tidak hilang** meskipun diulang ribuan kali.
 
-## Memperbesar Sampel Tidak Menyembuhkan Bias
+### Memperbesar Sampel Tidak Menyembuhkan Bias
 
 Inilah pelajaran *Literary Digest*. Bandingkan SRS kecil dengan *convenience sampling* besar:
 
@@ -496,7 +496,7 @@ par(mar = c(5, 4, 4, 2) + 0.1)
 
 # Bias dalam Pengumpulan Data
 
-## Akurasi vs Presisi
+### Akurasi vs Presisi
 
 **Bias** adalah kesalahan **sistematik:** estimasi secara konsisten melenceng ke satu arah. Berbeda dengan galat acak yang “saling meniadakan” bila diulang.
 
@@ -525,7 +525,7 @@ par(mfrow = c(1, 1), mar = c(5, 4, 4, 2) + 0.1)
 
 Tanda silang merah adalah **parameter** yang ingin diduga; titik-titik biru adalah estimasi dari sampel berulang.
 
-## Jenis-jenis Bias
+### Jenis-jenis Bias
 
 ```{r echo=FALSE}
 tabel_bias <- data.frame(
@@ -554,7 +554,7 @@ knitr::kable(
 )
 ```
 
-### Nonresponse Bias
+#### Nonresponse Bias
 
 Survei dikirim ke 300 mahasiswa yang dipilih **acak** (desain sudah benar). Namun mahasiswa yang banyak bekerja paruh waktu lebih jarang membalas.
 
@@ -572,7 +572,7 @@ c(Tingkat_respons_persen = round(mean(membalas) * 100, 1),
 
 Sampel yang **diundang** mewakili populasi, tetapi **responden** yang membalas tidak—rata-rata jam kerja paruh waktu menjadi **terlalu rendah**. Pengacakan di awal tidak menolong jika tingkat respons rendah dan terkait dengan variabel yang diukur. Cara mengurangi: pengingat (*follow-up*), insentif, dan membandingkan karakteristik responden dengan populasi.
 
-### Response Bias
+#### Response Bias
 
 Mahasiswa diminta **melaporkan sendiri** jam belajarnya. Karena ingin terlihat rajin (*social desirability*), rata-rata mereka melebih-lebihkan sekitar 3 jam.
 
@@ -608,7 +608,7 @@ knitr::kable(
 )
 ```
 
-### Measurement Bias
+#### Measurement Bias
 
 Dua sensor mengukur kadar TSS (mg/L) sampel air yang sama. Sensor B belum dikalibrasi dan selalu membaca 8 mg/L lebih tinggi.
 
@@ -628,7 +628,7 @@ knitr::kable(data.frame(
 
 Sensor B tampak “lebih baik” karena pembacaannya konsisten, padahal selalu melenceng. Jika baku mutu TSS adalah 50 mg/L, sensor B akan melaporkan **pelanggaran palsu** secara terus-menerus. Solusinya adalah kalibrasi rutin terhadap standar.
 
-# Studi Kasus Komprehensif: Merancang Survei Adopsi QRIS Pedagang Pasar
+## Studi Kasus Komprehensif: Merancang Survei Adopsi QRIS Pedagang Pasar
 
 **Konteks:** Dinas Koperasi dan UMKM sebuah kabupaten ingin mengetahui proporsi pedagang pasar tradisional yang sudah menerima pembayaran QRIS. Terdapat daftar resmi **1.200 pedagang di 4 pasar**. Anggaran hanya cukup untuk mewawancarai **120 pedagang**. Diketahui pasar di pusat kota jauh lebih “digital” daripada pasar di pinggiran.
 
@@ -647,7 +647,7 @@ p_populasi <- mean(pedagang$qris)
 round(tapply(pedagang$qris, pedagang$pasar, mean)[names(jml_pasar)], 3)
 ```
 
-## Langkah 1: Menentukan Komponen Survei
+### Langkah 1: Menentukan Komponen Survei
 
 ```{r echo=FALSE}
 tabel_rancangan <- data.frame(
@@ -672,7 +672,7 @@ knitr::kable(
 )
 ```
 
-## Langkah 2: Alokasi dan Pengambilan Sampel
+### Langkah 2: Alokasi dan Pengambilan Sampel
 
 ```{r}
 n_survei <- 120 
@@ -693,7 +693,7 @@ p_hat_strata <- mean(sampel_pasar$qris)
 p_hat_strata
 ```
 
-## Langkah 3: Membandingkan dengan Desain Lain
+### Langkah 3: Membandingkan dengan Desain Lain
 
 ```{r}
 set.seed(406)
@@ -722,7 +722,7 @@ knitr::kable(data.frame(
 ), caption = paste0("Perbandingan desain survei (proporsi sebenarnya = ", round(p_populasi, 3), ")"))
 ```
 
-## Pertanyaan Diskusi dan Jawaban
+### Pertanyaan Diskusi dan Jawaban
 
 **1. Mengapa *stratified sampling* menurut pasar adalah pilihan terbaik?**
 
@@ -740,9 +740,9 @@ Jika biaya perjalanan antarlapak mahal atau kerangka per pedagang tidak tersedia
 
 (a) *Undercoverage*: pedagang tidak resmi tidak ada dalam daftar. (b) *Nonresponse*: pedagang yang sibuk menolak diwawancarai. (c) *Response bias*: pedagang mengaku “menerima QRIS” karena merasa diawasi dinas—sebab itu wawancara dilengkapi **observasi** stiker QRIS di lapak.
 
-# Latihan Mandiri
+## Latihan Mandiri
 
-## Latihan Utama: Survei Pengguna Transportasi Umum
+### Latihan Utama: Survei Pengguna Transportasi Umum
 
 **Konteks:** Pemerintah kota ingin memperkirakan rata-rata waktu tempuh harian (menit) penglaju. Tersedia daftar 3.000 rumah tangga di 6 kecamatan (masing-masing dibagi menjadi RW berisi 50 rumah tangga). Anggaran: 150 rumah tangga.
 
@@ -757,14 +757,14 @@ rt$waktu_tempuh <- round(pmax(5, rnorm(3000, rata_tempuh[rt$kecamatan], 12)))
 mu_tempuh <- mean(rt$waktu_tempuh)
 ```
 
-### Tugas 1: Ambil SRS berukuran 150 dan hitung rata-rata waktu tempuhnya
+#### Tugas 1: Ambil SRS berukuran 150 dan hitung rata-rata waktu tempuhnya
 
 ```{r}
 set.seed(1) 
 mean(rt$waktu_tempuh[sample(1:3000, 150)])
 ```
 
-### Tugas 2: Ambil systematic sample berukuran 150
+#### Tugas 2: Ambil systematic sample berukuran 150
 
 ```{r}
 set.seed(2) 
@@ -773,7 +773,7 @@ awal <- sample(1:k_rt, 1)
 mean(rt$waktu_tempuh[seq(awal, by = k_rt, length.out = 150)])
 ```
 
-### Tugas 3: Ambil stratified sample proporsional menurut kecamatan
+#### Tugas 3: Ambil stratified sample proporsional menurut kecamatan
 
 ```{r}
 alok_rt <- round(150 * kec / sum(kec)) 
@@ -787,7 +787,7 @@ idx_rt_str <- unlist(lapply(names(alok_rt), function(kc)
 mean(rt$waktu_tempuh[idx_rt_str])
 ```
 
-### Tugas 4: Ambil cluster sample dengan memilih 3 RW secara acak
+#### Tugas 4: Ambil cluster sample dengan memilih 3 RW secara acak
 
 ```{r}
 set.seed(4) 
@@ -799,7 +799,7 @@ rw_pilih
 mean(rt$waktu_tempuh[rt$rw %in% rw_pilih])
 ```
 
-### Tugas 5: Bandingkan keempat teknik dengan simulasi 500 ulangan
+#### Tugas 5: Bandingkan keempat teknik dengan simulasi 500 ulangan
 
 ```{r}
 set.seed(5)
@@ -827,7 +827,7 @@ abline(h = mu_tempuh, col = "firebrick", lwd = 2, lty = 2)
 
 **Jawaban:** Keempat teknik tidak bias (bias mendekati 0). *Stratified* dan sistematik (kerangka terurut per kecamatan) memiliki SD terkecil karena waktu tempuh sangat berbeda antar kecamatan. *Cluster* 3 RW memiliki SD terbesar—jika kebetulan terpilih RW di Pinggiran, estimasinya melonjak.
 
-### Tugas 6 (Tantangan): Bias survei di halte pusat kota
+#### Tugas 6 (Tantangan): Bias survei di halte pusat kota
 
 Petugas hanya mewawancarai penglaju di halte kecamatan Pusat. Simulasikan estimasinya dan jelaskan arah biasnya.
 
@@ -839,7 +839,7 @@ c(Rata_estimasi = mean(est_halte), Parameter = mu_tempuh, Bias = mean(est_halte)
 
 **Jawaban:** Estimasi jauh **di bawah parameter** (bias negatif) karena warga pusat kota tinggal dekat dengan tempat aktivitasnya. Kebijakan yang didasarkan pada angka ini akan **meremehkan** beban perjalanan warga pinggiran—persis kelompok yang paling membutuhkan layanan transportasi.
 
-## Latihan Tambahan (Self-Check)
+### Latihan Tambahan (Self-Check)
 
 Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada komentar kode.
 
@@ -883,7 +883,7 @@ c(Estimasi = mean(pop$pengeluaran[idx200]), Parameter = mu_pengeluaran)
 # Desain lebih baik: eksperimen (uji A/B) dengan mengacak pengguna ke kelompok perlakuan dan kontrol.
 ```
 
-# Kesalahan Umum dalam Pengumpulan dan Sampling Data
+## Kesalahan Umum dalam Pengumpulan dan Sampling Data
 
 1. **Mengira sampel besar pasti akurat** – sampel besar yang bias tetap bias (*Literary Digest*).
 2. **Menyamakan “acak” dengan “sembarangan”** – memilih “siapa saja yang lewat” adalah *convenience sampling*, bukan *random sampling*.
@@ -897,7 +897,7 @@ c(Estimasi = mean(pop$pengeluaran[idx200]), Parameter = mu_pengeluaran)
 10. **Menganggap alat ukur yang konsisten pasti benar** – presisi tidak sama dengan akurasi; kalibrasi alat secara rutin.
 11. **Tidak mendokumentasikan metode sampling** – pembaca tidak dapat menilai sejauh mana hasil dapat digeneralisasi.
 
-# Cheat Sheet: Fungsi R yang Digunakan
+## Cheat Sheet: Fungsi R yang Digunakan
 
 ```{r echo=FALSE}
 knitr::kable(
@@ -948,7 +948,7 @@ knitr::kable(
 )
 ```
 
-# Glosarium Istilah
+## Glosarium Istilah
 
 ```{r echo=FALSE}
 knitr::kable(
@@ -1008,7 +1008,7 @@ knitr::kable(
 )
 ```
 
-# Rangkuman dan Kesimpulan
+## Rangkuman dan Kesimpulan
 
 1. **Cara data dikumpulkan menentukan kesimpulan yang boleh ditarik.** Hanya **eksperimen** dengan pengacakan yang kuat untuk menyimpulkan sebab-akibat; studi observasional rentan *confounding*.
 2. **Kerangka sampel** harus mencakup populasi; *undercoverage* tidak dapat diperbaiki oleh teknik sampling apa pun.

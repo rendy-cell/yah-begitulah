@@ -64,9 +64,9 @@ Mahasiswa  <strong>Sains Data </strong> di <strong>Institut Teknologi Sains Band
 
 <hr style="border: 2px solid black;">
 
-# Prasyarat dan Notasi
+## Prasyarat dan Notasi
 
-## Skala Pengukuran Menentukan Ukuran yang Valid
+### Skala Pengukuran Menentukan Ukuran yang Valid
 
 Ingat kembali skala pengukuran dari Pertemuan 2. Skala data menentukan ukuran mana yang bermakna untuk dihitung:
 
@@ -79,7 +79,7 @@ Ingat kembali skala pengukuran dari Pertemuan 2. Skala data menentukan ukuran ma
 
 Contoh: “rata-rata golongan darah” tidak bermakna (nominal), sedangkan “rata-rata tinggi badan” bermakna (rasio).
 
-## Populasi vs Sampel: Notasi
+### Populasi vs Sampel: Notasi
 
 Karena statistik dari sampel dipakai untuk menduga parameter populasi, notasinya dibedakan:
 
@@ -92,7 +92,7 @@ Karena statistik dari sampel dipakai untuk menduga parameter populasi, notasinya
 
 Simbol ∑ (sigma besar) berarti “jumlahkan”: $$\sum_{i=1}^{n} x_i = x_1 + x_2 + \dots + x_n$$
 
-## Data Utama yang Dipakai
+### Data Utama yang Dipakai
 Sepanjang praktikum, kita memakai **nilai ujian Statistika 30 mahasiswa** dari Pertemuan 4. Pengelompokan kelasnya (Aturan Sturges: 6 kelas, lebar 6, batas nyata dimulai dari 62,5) sudah kita peroleh dan dipakai ulang pada bagian data terkelompok.
 
 ```{r}
@@ -121,9 +121,9 @@ dari 63 sampai 95. Praktikum ini mengubah perkiraan visual tersebut menjadi angk
 
 <hr style="border: 2px solid black;">
 
-# Ukuran Pemusatan Data
+## Ukuran Pemusatan Data
 
-## Rata-rata Hitung (Mean)
+### Rata-rata Hitung (Mean)
 
 Mean adalah jumlah seluruh nilai dibagi banyaknya data:
 
@@ -167,7 +167,7 @@ abline(v = mean(nilai_ujian), col = "firebrick", lwd = 2)
 legend("topleft", legend = "Mean", col = "firebrick", lwd = 2, bty = "n")
 ```
 
-### Rata-rata Tertimbang (Weighted Mean)
+#### Rata-rata Tertimbang (Weighted Mean)
 Jika setiap nilai memiliki bobot yang berbeda, gunakan rata-rata tertimbang:
 
 Rumus Rata-rata Tertimbang:
@@ -193,7 +193,7 @@ weighted.mean(nilai_mutu, w = sks) # IPK sebenarnya
 
 Rata-rata biasa (3,125) mengabaikan fakta bahwa Kalkulus (4 SKS) lebih “berat” daripada Algoritma (2 SKS). IPK yang benar adalah rata-rata tertimbang, yaitu 3.208.
 
-## Median
+### Median
 
 Median adalah **nilai tengah** setelah data diurutkan. Median membagi data menjadi dua bagian
 sama banyak: 50% data berada di bawahnya dan 50% di atasnya.
@@ -235,7 +235,7 @@ mean(gaji)
 
 Mean (10,83 juta) jauh lebih besar dari gaji **enam dari tujuh** karyawan, karena tertarik oleh satu nilai ekstrem (45 juta). Median (5,2 juta) tidak terpengaruh besarnya nilai ekstrem tersebut – median hanya peduli pada **urutan**, bukan besar nilainya. Inilah sebabnya median disebut ukuran yang **tahan (robust)** terhadap outlier.
 
-### Trimmed Mean: Jalan Tengah
+#### Trimmed Mean: Jalan Tengah
 
 Trimmed mean membuang sebagian persentase data terkecil dan terbesar sebelum menghitung rata-rata, sehingga tetap memakai banyak data tetapi lebih tahan terhadap outlier.
 
@@ -251,7 +251,7 @@ mean(gaji, trim = 0.2) # buang 20% terkecil & 20% terbesar (1 data tiap ujung)
 median(gaji) # trimmed mean ekstrem (trim = 0.5)
 ```
 
-## Modus
+### Modus
 
 Modus adalah nilai yang **paling sering muncul**. Berbeda dengan mean dan median, modus juga
 valid untuk data **nominal**. R tidak menyediakan fungsi bawaan untuk modus statistik (fungsi mode() di R menunjukkan tipe data, bukan modus), sehingga kita membuatnya sendiri:
@@ -285,7 +285,7 @@ hitung_modus(metode_bayar)
 modus dari data mentah tidak informatif. Solusinya adalah mencari **kelas modus** dari data yang
 sudah dikelompokkan (dibahas pada bagian Data Terkelompok).
 
-## Membandingkan dan Memilih Ukuran Pemusatan
+### Membandingkan dan Memilih Ukuran Pemusatan
 
 | Ukuran | Kelebihan | Kelemahan | Paling cocok untuk |
 | :--- | :--- | :--- | :--- |
@@ -315,7 +315,7 @@ legend = c("Mean", "Median", "Trimmed mean (20%)"))
 
 <hr style="border: 2px solid black;">
 
-# Catatan: Median sebagai Ukuran Letak
+## Catatan: Median sebagai Ukuran Letak
 
 Median membagi data terurut menjadi **dua** bagian sama banyak. Gagasan yang sama dapat diper-
 luas menjadi **kuartil** (empat bagian), **desil** (sepuluh bagian), dan **persentil** (seratus bagian), be-
@@ -323,9 +323,9 @@ serta rentang antarkuartil (IQR) sebagai ukuran sebaran yang tahan nilai ekstrem
 
 <hr style="border: 2px solid black;">
 
-# Ukuran Penyebaran Data
+## Ukuran Penyebaran Data
 
-## Mengapa Ukuran Pusat Saja Tidak Cukup?
+### Mengapa Ukuran Pusat Saja Tidak Cukup?
 
 Dua loket pelayanan mencatat waktu tunggu (menit) enam pelanggan. Keduanya memiliki mean **dan** median yang persis sama:
 
@@ -354,7 +354,7 @@ par(mfrow = c(1, 1))
 
 Kedua loket “rata-rata 10 menit”, tetapi pengalaman pelanggannya sangat berbeda: Loket **1 konsisten**, Loket 2 **tidak dapat diprediksi** (ada yang hanya menunggu 1 menit, ada yang 19 menit). Perbedaan inilah yang ditangkap oleh ukuran penyebaran.
 
-## Rentang (Range)
+### Rentang (Range)
 
 Rentang = xmax − xmin
 
@@ -376,7 +376,7 @@ diff(range(loket_2))
 
 Rentang mudah dihitung, tetapi hanya memakai **dua nilai** (terkecil dan terbesar) sehingga sangat dipengaruhi nilai ekstrem dan mengabaikan sebaran data di antaranya. Ukuran sebaran yang memakai **seluruh** data adalah varians dan simpangan baku.
 
-## Deviasi, Varians, dan Simpangan Baku
+### Deviasi, Varians, dan Simpangan Baku
 
 Untuk mengukur “rata-rata jarak data dari meannya”, langkah pertama yang terpikir adalah merata-ratakan **deviasi** (xi − ̄x). Namun sudah kita lihat bahwa jumlah deviasi selalu **nol** (yang positif dan negatif saling meniadakan), sehingga tidak informatif. Ada dua jalan keluar: memakai nilai mutlak (menghasilkan mean absolute deviation) atau **mengkuadratkan** deviasi (menghasilkan **varians**). Cara kedua lebih umum karena sifat matematisnya yang baik.
 
@@ -404,7 +404,7 @@ $$s = \sqrt{s^2}$$
 
 
 
-### Langkah Perhitungan Manual
+#### Langkah Perhitungan Manual
 
 **Contoh:** skor kuis 8 mahasiswa (sampel).
 
@@ -449,7 +449,7 @@ Jadi $s^2 = \frac{18}{7} \approx 2{,}571$ dan $s = \sqrt{2{,}571} \approx 1{,}60
 
 **Awas:** fungsi var() dan sd() di R **selalu membagi dengan** n−1 (versi sampel). Jika data Anda adalah seluruh populasi, gunakan mean((x - mean(x))^2) untuk varians populasi.
 
-### Mengapa Dibagi n − 1?
+#### Mengapa Dibagi n − 1?
 
 Deviasi dihitung terhadap ̄x (bukan μ yang sebenarnya), dan ̄x selalu “menyesuaikan diri” dengan sampel sehingga jumlah kuadrat deviasinya cenderung terlalu kecil. Pembagian dengan n − 1 (disebut koreksi Bessel, terkait derajat bebas) mengoreksi bias tersebut. Simulasi berikut membuktikannya:
 
@@ -475,7 +475,7 @@ Nilai = round(unname(c(sigma2, rowMeans(hasil))), 2)
 
 Pembagian dengan n rata-rata **menduga terlalu rendah** (sekitar 80% dari nilai sebenarnya untuk n = 5), sedangkan pembagian dengan n − 1 rata-rata tepat mendekati varians populasi sebenarnya. Inilah sebab n − 1 dipakai untuk sampel.
 
-### Menerapkan pada Data Nilai Ujian
+#### Menerapkan pada Data Nilai Ujian
 
 ```{r}
 c(Varians = var(nilai_ujian), SD = sd(nilai_ujian))
@@ -483,7 +483,7 @@ c(Varians = var(nilai_ujian), SD = sd(nilai_ujian))
 
 Simpangan baku nilai ujian sekitar 9.33 poin: secara umum, nilai seorang mahasiswa menyimpang sekitar 9.3 poin dari rata-rata kelas (80.1).
 
-## Koefisien Variasi (CV)
+### Koefisien Variasi (CV)
 
 Simpangan baku bergantung pada satuan dan besar data, sehingga **tidak adil** untuk membandingkan variabilitas dua variabel yang skalanya berbeda. Koefisien variasi menyatakan simpangan baku **relatif terhadap meannya:**
 
@@ -501,7 +501,7 @@ CV_Berat_persen = cv(berat[["mean"]], berat[["sd"]]))
 
 Simpangan baku berat badan (9 kg) memang hanya sedikit lebih besar daripada tinggi badan (8 cm), tetapi dalam kaitannya dengan meannya, **berat badan jauh lebih bervariatif** (CV sekitar 15% vs 4,8%). Perbandingan SD langsung antara “cm” dan “kg” tidak bermakna; CV tidak memiliki satuan sehingga dapat dibandingkan. **Syarat CV:** hanya valid untuk data **skala rasio** (nol mutlak) dengan mean positif dan tidak mendekati nol. Jangan gunakan CV untuk suhu dalam °C (skala interval).
 
-## Ringkasan Ukuran Penyebaran
+### Ringkasan Ukuran Penyebaran
 
 | Ukuran | Rumus | Satuan | Tahan Outlier? | Berpasangan dengan |
 | :--- | :--- | :--- | :---: | :--- |
@@ -514,7 +514,7 @@ Simpangan baku berat badan (9 kg) memang hanya sedikit lebih besar daripada ting
 
 <hr style="border: 2px solid black;">
 
-# Interpretasi: Bentuk Distribusi dari Pusat dan Sebaran
+## Interpretasi: Bentuk Distribusi dari Pusat dan Sebaran
 
 Posisi relatif mean, median, dan modus mengungkap **bentuk** distribusi:
 
@@ -589,11 +589,11 @@ Jawaban: mean (80.13) dan median (80.5) hampir sama dan Sk mendekati nol, sehing
 
 <hr style="border: 2px solid black;">
 
-# Interpretasi: Pengaruh Nilai Ekstrem
+## Interpretasi: Pengaruh Nilai Ekstrem
 
 Kita sudah melihat pada data gaji bahwa satu nilai ekstrem dapat menarik mean jauh dari “kebanyakan” data. Bagaimana dengan ukuran penyebaran?
 
-## Ukuran Mana yang Tahan Nilai Ekstrem?
+### Ukuran Mana yang Tahan Nilai Ekstrem?
 
 Bandingkan seluruh ukuran pada data gaji **dengan** dan **tanpa** outlier:
 
@@ -623,9 +623,9 @@ hampir tidak berubah. Ringkasnya:
 
 <hr style="border: 2px solid black;">
 
-# Interpretasi: Menafsirkan Simpangan Baku
+## Interpretasi: Menafsirkan Simpangan Baku
 
-## Z-Score
+### Z-Score
 
 Z-score menyatakan **berapa simpangan baku** sebuah nilai berada di atas (+) atau di bawah (-) mean:
 
@@ -655,7 +655,7 @@ c(z_Statistika = z_stat, z_Kalkulus = z_kalk)
 
 Meskipun nilai mentah Statistika lebih tinggi, prestasi relatif Andi lebih baik di Kalkulus (1,3 SD di atas rata-rata kelas, dibanding 1,0 SD pada Statistika). Nilai dengan |z| yang sangat besar berada jauh dari pusat data. Kapan nilai seperti itu layak disebut outlier – dan mengapa aturan “|z| > 3” punya kelemahan – dibahas pada Pertemuan 6.
 
-## Aturan Empiris (68-95-99.7)
+### Aturan Empiris (68-95-99.7)
 
 Untuk data yang berbentuk **lonceng dan simetris** (mendekati distribusi normal):
 
@@ -665,7 +665,7 @@ Untuk data yang berbentuk **lonceng dan simetris** (mendekati distribusi normal)
 | $\bar{x} \pm 2s$ | sekitar **95%** |
 | $\bar{x} \pm 3s$ | sekitar **99,7%** |
 
-## Teorema Chebyshev
+### Teorema Chebyshev
 
 Untuk **sembarang** bentuk distribusi (termasuk yang menceng atau bimodal), minimal proporsi data dalam k simpangan baku dari mean (k > 1) adalah:
 
@@ -688,11 +688,11 @@ Data nilai ujian (bentuk relatif simetris, tetapi n hanya 30) cukup mendekati at
 
 <hr style="border: 2px solid black;">
 
-# Statistik dari Data Terkelompok
+## Statistik dari Data Terkelompok
 
 Pada laporan atau publikasi, data sering hanya tersedia dalam bentuk **tabel distribusi frekuensi**, sehingga nilai aslinya tidak diketahui. Ukuran pemusatan dan penyebaran tetap dapat **diaproksimasi** dengan menganggap setiap data dalam suatu kelas bernilai sama dengan **titik tengah kelas** (m).
 
-## Rumus Data Terkelompok
+### Rumus Data Terkelompok
 
 Dengan f = frekuensi kelas, m = titik tengah, n = ∑ f, w = lebar kelas:
 
@@ -708,7 +708,7 @@ Keterangan:
 **• Median:** L = batas nyata bawah **kelas median** (kelas pertama yang frekuensi kumulatifnya mencapai n2); F = frekuensi kumulatif **sebelum** kelas median; fmed = frekuensi kelas median.
 **• Modus:** L = batas nyata bawah **kelas modus** (kelas dengan frekuensi terbesar); d1 = selisih frekuensi kelas modus dengan kelas **sebelumnya;** d2 = selisih dengan kelas sesudahnya.
 
-## Studi Kasus: Pendapatan Mingguan 100 Karyawan
+### Studi Kasus: Pendapatan Mingguan 100 Karyawan
 
 **Data:** pendapatan mingguan (USD) dari 100 karyawan, dikelompokkan ke dalam 6 kelas (data yang sama dengan Pertemuan 4).
 
@@ -722,7 +722,7 @@ m_p <- (L_p + U_p) / 2 # titik tengah
 n_p <- sum(f_p)
 ```
 
-## 9.2.1 Langkah 1: Mean
+### 9.2.1 Langkah 1: Mean
 
 ```{r}
 tabel_p <- data.frame(
@@ -746,7 +746,7 @@ Jadi ̄x =
 100
 = 1322,5 USD.
 
-### Langkah 2: Median
+#### Langkah 2: Median
 
 ```{r}
 n_p / 2 # posisi median = 50
@@ -767,7 +767,7 @@ Kelas median adalah **1201–1400** karena frekuensi kumulatifnya (70) pertama k
 
 $$\text{Median} = 1200{,}5 + \left(\frac{50 - 31}{39}\right) 200 \approx 1297{,}94$$
 
-### Langkah 3: Modus
+#### Langkah 3: Modus
 
 ```{r}
 i_mod <- which.max(f_p) # kelas modus
@@ -783,7 +783,7 @@ modus_p
 
 $$\text{Modus} = 1200{,}5 + \left(\frac{17}{17 + 24}\right) 200 \approx 1283{,}43$$
 
-### Langkah 4: Varians dan Simpangan Baku
+#### Langkah 4: Varians dan Simpangan Baku
 
 ```{r}
 tabel_var <- data.frame(
@@ -802,7 +802,7 @@ c(Varians = var_p, SD = sqrt(var_p), CV_persen = sqrt(var_p) / mean_p * 100)
 
 Data ini diperlakukan sebagai sampel sehingga pembaginya n − 1 = 99.
 
-### Fungsi Bantu Gabungan
+#### Fungsi Bantu Gabungan
 
 Karena langkah-langkah di atas akan dipakai berulang, kita bungkus dalam satu fungsi yang menerima **batas nyata** dan **frekuensi:**
 
@@ -828,7 +828,7 @@ statistik_terkelompok <- function(batas_nyata, f) {
 round(statistik_terkelompok(batas_nyata_p, f_p), 2)
 ```
 
-### Visualisasi dan Interpretasi
+#### Visualisasi dan Interpretasi
 
 ```{r}
 hasil_p <- statistik_terkelompok(batas_nyata_p, f_p)
@@ -845,7 +845,7 @@ legend("topright", bty = "n", lwd = 2, lty = 1:3,
 ```
 **menjulur ke kanan** (sedikit karyawan berpendapatan tinggi menarik mean ke atas). Koefisien kemencengan Pearson-nya 0.29 (positif, agak menceng kanan). Simpangan baku sekitar 256 USD dengan CV 19.3%. Pendapatan “tipikal” sebaiknya dilaporkan dengan median (sekitar 1298 USD).
 
-## Seberapa Akurat Aproksimasi Data Terkelompok?
+### Seberapa Akurat Aproksimasi Data Terkelompok?
 
 Kita punya data mentah nilai ujian sekaligus tabel kelompoknya, sehingga dapat membandingkan
 hasil **eksak** dan **aproksimasi:**
@@ -861,12 +861,12 @@ Selisihnya kecil, tetapi **tidak nol,** karena pengelompokan membuang informasi 
 
 <hr style="border: 2px solid black;">
 
-# Etika Pelaporan: Ketika Rata-rata Menyesatkan
+## Etika Pelaporan: Ketika Rata-rata Menyesatkan
 
 Sama seperti grafik, ukuran statistik dapat menyesatkan – disengaja atau tidak – bila dipilih atau
 dilaporkan secara keliru.
 
-## Contoh 1: Rata-rata pada Data Menceng
+### Contoh 1: Rata-rata pada Data Menceng
 
 “Rata-rata gaji di perusahaan kami mencapai 10,8 juta rupiah per bulan!” Kalimat ini **benar secara perhitungan** untuk data gaji, tetapi menyesatkan: enam dari tujuh karyawan bergaji di bawah 6 juta. Untuk data menceng atau beroutlier, laporkan **median.**
 
@@ -878,7 +878,7 @@ c(Mean = mean(gaji), Median = median(gaji))
 sum(gaji < mean(gaji)) # banyaknya karyawan bergaji di bawah "rata-rata"
 ```
 
-## Contoh 2: Rata-rata dari Rata-rata
+### Contoh 2: Rata-rata dari Rata-rata
 
 Kelas A (30 mahasiswa) memiliki rata-rata 80, dan Kelas B (10 mahasiswa) memiliki rata-rata 70. Berapa rata-rata gabungan?
 
@@ -896,11 +896,11 @@ mean(rata) # SALAH: mengabaikan ukuran kelas
 
 Rata-rata sederhana (75) salah karena memperlakukan kedua kelas sama penting; rata-rata gabungan yang benar adalah **77,5** karena Kelas A memiliki lebih banyak mahasiswa.
 
-## Contoh 3: Rata-rata pada Data Bimodal
+### Contoh 3: Rata-rata pada Data Bimodal
 
 Pada data **data_bimodal** (bagian Bentuk Distribusi), mean sekitar 50, padahal hampir tidak ada data di sekitar nilai tersebut. Mean di sini “merata-ratakan” dua kelompok berbeda dan tidak mewakili siapa pun.
 
-## Contoh 4: Pusat Tanpa Sebaran
+### Contoh 4: Pusat Tanpa Sebaran
 
 | Pelaporan sederhana | Pelaporan lebih baik |
 | :--- | :--- |
@@ -909,7 +909,7 @@ Pada data **data_bimodal** (bagian Bentuk Distribusi), mean sekitar 50, padahal 
 Pelaporan yang lebih baik memungkinkan pembaca menilai apakah “rata-rata 80” mewakili kelas
 secara wajar atau tidak.
 
-## Daftar Periksa (Checklist) Pelaporan Statistik yang Jujur
+### Daftar Periksa (Checklist) Pelaporan Statistik yang Jujur
 
 □ Ukuran pusat selalu disertai ukuran sebaran (mean dengan SD; median dengan rentang atau IQR)
 □ Ukuran sesuai dengan skala pengukuran (tidak ada “rata-rata” untuk data nominal)
@@ -921,7 +921,7 @@ secara wajar atau tidak.
 
 <hr style="border: 2px solid black;">
 
-# Studi Kasus Komprehensif: Membandingkan Dua Kelas
+## Studi Kasus Komprehensif: Membandingkan Dua Kelas
 
 **Konteks**: Dosen Statistika membandingkan nilai ujian dua kelas paralel, masing-masing 30 mahasiswa. Kelas A adalah data nilai_ujian yang sudah kita pakai. Kelas B dicatat berikut ini.
 
@@ -932,7 +932,7 @@ kelas_B <- c(72, 96, 56, 85, 100, 64, 91, 54, 78, 93,
              97, 74, 83, 65, 92, 76, 98, 80, 84, 95)
 ```
 
-## Langkah 1: Ringkasan Statistik Lengkap
+### Langkah 1: Ringkasan Statistik Lengkap
 
 ```{r}
 ringkasan <- function(x) {
@@ -946,7 +946,7 @@ knitr::kable(round(sapply(list(Kelas_A = kelas_A, Kelas_B = kelas_B), ringkasan)
       caption = "Ringkasan Statistik Deskriptif Kelas A dan Kelas B")
 ```
 
-## Langkah 2: Visualisasi Berdampingan
+### Langkah 2: Visualisasi Berdampingan
 
 ```{r}
 layout(matrix(c(1, 2, 3, 3), nrow = 2, byrow = TRUE), heights = c(3, 2.6))
@@ -976,7 +976,7 @@ for (i in 1:2) {
 layout(1)
 ```
 
-## Langkah 3: Posisi Relatif Seorang Mahasiswa
+### Langkah 3: Posisi Relatif Seorang Mahasiswa
 
 Seorang mahasiswa mendapat nilai 90. Seberapa baik posisinya jika ia berada di Kelas A dibandingkan Kelas B?
 
@@ -990,7 +990,7 @@ knitr::kable(data.frame(Kelas = c("A", "B"),
       caption = "Posisi Relatif Nilai 90")
 ```
 
-## Pertanyaan Diskusi dan Jawaban
+### Pertanyaan Diskusi dan Jawaban
 
 **1. Kelas mana yang berprestasi lebih baik berdasarkan ukuran pusat?**
 Mean kedua kelas hampir identik (80.1 vs 80), sehingga berdasarkan mean saja keduanya “sama”. Namun median Kelas B (82) lebih tinggi daripada mean-nya (80), yang mengindikasikan distribusi **menjulur kiri**: mayoritas mahasiswa Kelas B bernilai relatif tinggi, tetapi ditarik turun oleh segelintir nilai rendah (54–61). Kelas A hampir simetris (mean ≈ median).
@@ -1006,9 +1006,9 @@ Kelas A cukup ditangani dengan pengajaran standar. Kelas B membutuhkan **pendeka
 
 <hr style="border: 2px solid black;">
 
-# Latihan Mandiri
+## Latihan Mandiri
 
-## Latihan Utama (Exercise 2.14 Lanjutan): Kepemilikan Kartu Kredit
+### Latihan Utama (Exercise 2.14 Lanjutan): Kepemilikan Kartu Kredit
 
 **Konteks**: Sebuah sampel acak dari 80 orang dewasa ditanya mengenai jumlah kartu kredit yang mereka miliki. Data sudah disajikan dalam kelas (data terkelompok):
 
@@ -1023,11 +1023,11 @@ batas_atas_kk <- c(3, 7, 11, 15)
 batas_nyata_kk <- c(-0.5, 3.5, 7.5, 11.5, 15.5)
 ```
 
-### Tugas 1: Klasifikasi variabel dan pemilihan ukuran
+#### Tugas 1: Klasifikasi variabel dan pemilihan ukuran
 
 Variabel yang diamati adalah **jumlah kartu kredit yang dimiliki**. Karena berupa hasil **hitungan** (bilangan bulat non-negatif) dengan nol mutlak, variabelnya **kuantitatif diskrit berskala rasio**. Dengan skala rasio, semua ukuran pemusatan dan penyebaran (termasuk koefisien variasi) valid untuk dihitung.
 
-### Tugas 2: Hitung titik tengah kelas (m) untuk interval “4 to 7”
+#### Tugas 2: Hitung titik tengah kelas (m) untuk interval “4 to 7”
 ```{r}
 m_4_7 <- (4 + 7) / 2
 m_4_7
@@ -1035,7 +1035,7 @@ m_4_7
 
 Titik tengah kelas "4 to 7" adalah 5.5, diperoleh dari (4+7)/2 (sama dengan menggunakan batas nyata: (3,5+7,5)/2).
 
-### Tugas 3: Hitung mean, median, dan modus
+#### Tugas 3: Hitung mean, median, dan modus
 
 ```{r}
 hasil_kk <- statistik_terkelompok(batas_nyata_kk, frekuensi_kk)
@@ -1044,13 +1044,13 @@ round(hasil_kk[c("n", "Mean", "Median", "Modus")], 2)
 
 Kelas median dan kelas modus keduanya adalah “4 to 7” (frekuensi terbesar = 26; frekuensi kumulatif melampaui 40 di kelas ini).
 
-### Tugas 4: Hitung varians, simpangan baku, dan koefisien variasi
+#### Tugas 4: Hitung varians, simpangan baku, dan koefisien variasi
 
 ```{r}
 round(hasil_kk[c("Varians", "SD", "CV_persen")], 2)
 ```
 
-### Tugas 5: Interpretasikan bentuk distribusi dan variabilitasnya
+#### Tugas 5: Interpretasikan bentuk distribusi dan variabilitasnya
 
 ```{r}
 sk_kk <- 3 * (hasil_kk["Mean"] - hasil_kk["Median"]) / hasil_kk["SD"]
@@ -1072,7 +1072,7 @@ legend("topright", legend = c("Mean", "Median"), col = c("firebrick",
 
 **Jawaban**: Mean (7.1) sedikit di atas median (6.88) dan modus (6.17), dengan *Sk* = 0.16, sehingga distribusinya **hampir simetris dengan sedikit kemencengan ke kanan**. Rata-rata orang dalam sampel memiliki sekitar 7 kartu kredit. CV sebesar 57.8% menunjukkan variabilitas yang **tinggi** (simpangan baku mencapai lebih dari separuh mean-nya) – kepemilikan kartu kredit sangat beragam antarindividu.
 
-### Tugas 6 (Tantangan): Sensitivitas terhadap Kelas Terbuka
+#### Tugas 6 (Tantangan): Sensitivitas terhadap Kelas Terbuka
 
 Bagaimana jika kelas “12 or more” ternyata mencakup orang dengan hingga 19 kartu (batas atas 19, bukan 15)?
 
@@ -1088,7 +1088,7 @@ caption = "Dampak Asumsi Kelas Terbuka")
 
 **Jawaban**: Median dan modus **tidak berubah** (keduanya berada di kelas “4 to 7”), tetapi mean dan simpangan baku **meningkat** karena titik tengah kelas terakhir bergeser. Ini contoh nyata bahwa **median dan modus lebih tahan** terhadap ketidakjelasan kelas terbuka dibanding mean. Karena itu, asumsi batas kelas terbuka harus selalu dinyatakan secara eksplisit.
 
-## Latihan Tambahan (Self-Check)
+### Latihan Tambahan (Self-Check)
 
 Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada komentar kode.
 
@@ -1148,7 +1148,7 @@ Soal D. Rina mendapat nilai 72 pada ujian yang mean-nya 65 dengan SD 5. Dewi men
 
 <hr style="border: 2px solid black;">
 
-# Kesalahan Umum dalam Ukuran Pemusatan dan Penyebaran
+## Kesalahan Umum dalam Ukuran Pemusatan dan Penyebaran
 
 Ringkasan kesalahan yang paling sering dijumpai, berdasarkan contoh-contoh pada praktikum ini:
 
@@ -1178,7 +1178,7 @@ Ringkasan kesalahan yang paling sering dijumpai, berdasarkan contoh-contoh pada 
 
 <hr style="border: 2px solid black;">
 
-# Cheat Sheet: Fungsi R yang Digunakan
+## Cheat Sheet: Fungsi R yang Digunakan
 
 | Fungsi | Kegunaan |
 | :--- | :--- |
@@ -1204,7 +1204,7 @@ Ringkasan kesalahan yang paling sering dijumpai, berdasarkan contoh-contoh pada 
 
 <hr style="border: 2px solid black;">
 
-# Glosarium Istilah
+## Glosarium Istilah
 
 | Istilah | Definisi Singkat |
 | :--- | :--- |
@@ -1233,7 +1233,7 @@ Ringkasan kesalahan yang paling sering dijumpai, berdasarkan contoh-contoh pada 
 
 <hr style="border: 2px solid black;">
 
-# Rangkuman dan Kesimpulan
+## Rangkuman dan Kesimpulan
 
 1. **Pusat dan sebaran berpasangan**. Ukuran pemusatan menjawab “di mana pusat data?”, ukuran penyebaran menjawab “seberapa menyebar?”. Melaporkan salah satunya saja tidak lengkap.
 
@@ -1255,10 +1255,11 @@ Ringkasan kesalahan yang paling sering dijumpai, berdasarkan contoh-contoh pada 
 
 <hr style="border: 2px solid black;">
 
-# Referensi Pendukung
+## Referensi Pendukung
 
 Materi ini merangkum topik ukuran pemusatan dan penyebaran data (*measures of central tendency and dispersion*) yang umum dibahas pada bab statistika deskriptif buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:
 
     • Modul/slide perkuliahan “Introduction to Statistics (SDT-1102)” – Pertemuan 5: Statistika Deskriptif (Measures of Central Tendency and Dispersion).
     • Dokumentasi resmi R: `?mean, ?median, ?var, ?sd, ?weighted.mean, ?scale` (dapat diakses langsung di R/RStudio).
     • Buku teks pengantar statistika deskriptif pada bab Ukuran Pemusatan dan Ukuran Penyebaran.
+    

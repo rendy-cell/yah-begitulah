@@ -63,7 +63,7 @@ Mahasiswa <strong>Sains Data</strong> di <strong>Institut Teknologi Sains Bandun
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Tiga Distribusi yang Harus Dibedakan
+## Tiga Distribusi yang Harus Dibedakan
 
 | Distribusi | Isinya | Jumlah | Nilai Contoh |
 | :--- | :--- | :--- | :--- |
@@ -78,7 +78,7 @@ memiliki satu sampel. Namun dengan simulasi kita dapat “melihatnya”.
 **Interpretasi:** Pemisahan ketiga distribusi ini membedakan antara sebaran nilai mentah individu dan sebaran nilai ringkasan statistik. Distribusi populasi dan distribusi sampel sama-sama merekam variasi antar-individu pada skala observasi yang berbeda ($N$ vs $n$), sedangkan distribusi sampling memetakan bagaimana nilai statistik (seperti rata-rata sampel $\bar{x}$) berfluktuasi apabila proses pengambilan sampel diulang berkali-kali.
 :::
 
-## Populasi Simulasi
+### Populasi Simulasi
 
 Kita memakai populasi **20.000 mahasiswa** dengan variabel **waktu layar
 harian** (jam) yang **menjulur kanan**—bentuk yang sengaja dipilih
@@ -124,7 +124,7 @@ inti pertemuan ini.
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Distribusi Sampling Rata-rata Sampel
+## Distribusi Sampling Rata-rata Sampel
 
 Untuk sampel acak berukuran $n$ dari populasi dengan mean $\mu$ dan simpangan
 baku $\sigma$:
@@ -157,7 +157,7 @@ ini $n/N = 0{,}2\%$, sehingga koreksi dapat diabaikan.
 **Interpretasi:** Tabel perbandingan antara nilai teoretis dan hasil simulasi 10.000 sampel mengonfirmasi dua hukum utama distribusi sampling rata-rata: nilai harapan rata-rata sampel tepat berpusat pada parameter populasi ($\mu_{\bar{x}} = \mu$, sifat tak bias), dan simpangan bakunya menyusut sebesar faktor $\sqrt{n}$ menjadi $\sigma / \sqrt{40}$. Karena rasio sampling hanya $0{,}2\%$ dari total populasi, faktor koreksi populasi terhingga tidak memengaruhi presisi estimasi.
 :::
 
-## Pengaruh Ukuran Sampel
+### Pengaruh Ukuran Sampel
 
 ```{r}
 set.seed(2)
@@ -191,7 +191,7 @@ besar $n$: (1) distribusi semakin **sempit**, dan (2) bentuknya semakin
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Central Limit Theorem (CLT)
+## Central Limit Theorem (CLT)
 
 **Central Limit Theorem.** Jika sampel acak berukuran $n$ diambil dari
 populasi **sembarang bentuk** dengan mean $\mu$ dan simpangan baku $\sigma$
@@ -204,7 +204,7 @@ CLT adalah alasan mengapa distribusi normal muncul di mana-mana dalam
 statistika inferensial—bukan karena data selalu normal, tetapi karena
 **rata-rata** dari data cenderung normal.
 
-## Demonstrasi pada Tiga Bentuk Populasi
+### Demonstrasi pada Tiga Bentuk Populasi
 
 ```{r}
 set.seed(3)
@@ -242,7 +242,7 @@ terbesar untuk menghilangkan kemencengannya.
 **Interpretasi:** Matriks histogram membuktikan bahwa proses penjumlahan dan perata-rataan mampu menetralkan bentuk ekstrem distribusi asal. Populasi simetris seperti distribusi seragam langsung berubah menjadi kurva lonceng pada $n = 5$, populasi bimodal berangsur menyatu dari tiga puncak pada $n = 2$ menjadi unimodal pada $n = 30$, sementara populasi eksponensial yang sangat menjulur kanan membutuhkan ukuran sampel paling besar agar asimetrinya mereda menuju bentuk normal.
 :::
 
-## Seberapa Besar “Cukup Besar”?
+### Seberapa Besar “Cukup Besar”?
 
 | Bentuk populasi | Ukuran sampel yang biasanya cukup |
 | :--- | :--- |
@@ -270,7 +270,7 @@ Kemencengan distribusi $\bar{x}$ menyusut kira-kira sebanding dengan $1 / \sqrt{
 **Interpretasi:** Nilai koefisien kemencengan (*skewness*) yang turun bertahap dari $0{,}997$ pada $n = 2$ hingga mendekati nol ($0{,}150$) pada $n = 100$ memberikan bukti kuantitatif bahwa pendekatan normalitas bekerja secara bertahap seiring kenaikan ukuran sampel. Oleh karena itu, patokan praktis $n \ge 30$ efektif untuk kemencengan moderat, tetapi populasi dengan asimetri ekstrem tetap memerlukan sampel lebih besar agar sisa kemencengan tidak menggeser probabilitas ekor.
 :::
 
-## Menghitung Peluang dengan CLT
+### Menghitung Peluang dengan CLT
 
 **Contoh:** Jika diambil sampel acak 40 mahasiswa, berapa peluang
 rata-rata waktu layarnya melebihi 5,5 jam?
@@ -305,7 +305,7 @@ jauh lebih stabil.
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Distribusi Sampling Proporsi Sampel
+## Distribusi Sampling Proporsi Sampel
 
 Untuk variabel kategorik biner (Ya/Tidak), statistik yang dipakai adalah
 proporsi sampel $\hat{p} = x / n$.
@@ -362,9 +362,9 @@ sangat baik.
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Standard Error
+## Standard Error
 
-## Standard Error vs Simpangan Baku
+### Standard Error vs Simpangan Baku
 
 | Aspek | Simpangan baku ($s$ atau $\sigma$) | *Standard error* ($SE$) |
 | :--- | :--- | :--- |
@@ -398,7 +398,7 @@ knitr::kable(
 **Interpretasi:** Hasil simulasi pada tabel mempertegas perbedaan perilaku antara simpangan baku sampel ($s$) dan *standard error* ($SE$): ketika ukuran sampel dilipatempatkan dari $10$ ke $640$, nilai rata-rata $s$ tetap stabil di kisaran $\sigma \approx 3{,}55$ karena mencerminkan heterogenitas alami antar-individu, sedangkan nilai $SE$ menyusut tajam dari $1{,}096$ menjadi $0{,}140$ karena ketepatan taksiran rata-rata sampel meningkat.
 :::
 
-## Hukum Akar Kuadrat
+### Hukum Akar Kuadrat
 
 Karena $SE \propto 1 / \sqrt{n}$, untuk **membagi dua** $SE$ dibutuhkan sampel **empat
 kali lipat**. Presisi semakin mahal: menambah $n$ dari 100 ke 400 memberi
@@ -424,9 +424,9 @@ text(c(100, 400), sigma / sqrt(c(100, 400)), pos = 3,
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Estimasi
+## Estimasi
 
-## Point Estimate
+### Point Estimate
 
 *Point estimate* adalah **satu angka** yang menaksir parameter.
 
@@ -461,14 +461,14 @@ parameter, dan tidak memberi tahu seberapa jauh melesetnya.
 **Interpretasi:** Tabel estimator merangkum padanan statistik sampel terbaik untuk menaksir parameter populasi secara tak bias. Namun, karena estimator tunggal seperti $\bar{x}$ atau $\hat{p}$ merupakan realisasi dari satu sampel acak saja, angka tersebut hampir pasti memiliki selisih terhadap parameter sebenarnya dan tidak memuat informasi mengenai besar ketidakpastiannya.
 :::
 
-## Confidence Interval (Selang Kepercayaan)
+### Confidence Interval (Selang Kepercayaan)
 
 Selang kepercayaan memberikan **rentang nilai yang masuk akal** bagi
 parameter:
 
 $$\text{Point estimate} \pm \underbrace{\text{nilai kritis} \times SE}_{\text{margin of error}}$$
 
-### CI untuk Mean, $\sigma$ Diketahui ($z$)
+#### CI untuk Mean, $\sigma$ Diketahui ($z$)
 
 $$\bar{x} \pm z_{\alpha/2} \frac{\sigma}{\sqrt{n}}$$
 
@@ -504,7 +504,7 @@ round(qnorm(c(0.95, 0.975, 0.995)), 3)
 **Interpretasi:** Pada kondisi simpangan baku populasi $\sigma$ diketahui, lebar selang kepercayaan dikendalikan oleh pengali nilai kritis normal baku $z_{\alpha/2}$. Kenaikan tingkat kepercayaan dari $90\%$ ke $99\%$ memperbesar nilai pengali dari $1{,}645$ menjadi $2{,}576$, yang secara langsung memperlebar *margin of error* demi menangkap parameter populasi dengan kepastian lebih tinggi.
 :::
 
-### CI untuk Mean, $\sigma$ Tidak Diketahui ($t$)
+#### CI untuk Mean, $\sigma$ Tidak Diketahui ($t$)
 
 Dalam praktik $\sigma$ hampir tidak pernah diketahui dan diganti $s$. Penggantian
 ini menambah ketidakpastian, sehingga nilai kritis diambil dari
@@ -536,7 +536,7 @@ mendekati normal. Distribusi $t$ dibahas lebih dalam pada Pertemuan 11.
 **Interpretasi:** Kurva perbandingan kepadatan menunjukkan bahwa distribusi $t$ memiliki ekor yang lebih tebal dan puncak lebih landai dibandingkan distribusi normal baku, terutama pada derajat bebas kecil ($df = 3$, garis merah putus-putus). Akibatnya, nilai kritis $t_{0{,}975}$ pada $df = 4$ mencapai $2{,}776$ untuk mengompensasi ketidakpastian penaksiran $\sigma$ oleh $s$, lalu berangsur menyusut mendekati nilai $z = 1{,}960$ saat $df$ membesar.
 :::
 
-### Contoh Perhitungan
+#### Contoh Perhitungan
 
 Satu sampel 40 mahasiswa (`satu_sampel`) dipakai untuk menaksir rata-rata
 waktu layar seluruh mahasiswa.
@@ -564,7 +564,7 @@ hari, dengan selang kepercayaan 95% antara 3,95 dan 5,88 jam ($n = 40$).”
 **Interpretasi:** Perhitungan manual maupun fungsi bawaan `t.test()` menghasilkan interval kepercayaan 95% yang identik, yakni $[3{,}95;\ 5{,}88]$ jam per hari di sekitar taksiran titik $\bar{x} = 4{,}92$ jam dengan *margin of error* $\pm 0{,}97$ jam. Rentang ini berhasil mencakup nilai rata-rata populasi simulasi yang sebenarnya ($\mu \approx 5{,}00$ jam).
 :::
 
-### CI untuk Proporsi
+#### CI untuk Proporsi
 
 $$\hat{p} \pm z_{\alpha/2}\sqrt{\frac{\hat{p}(1 - \hat{p})}{n}} \qquad \text{syarat: } n\hat{p} \ge 10 \text{ dan } n(1 - \hat{p}) \ge 10$$
 
@@ -590,7 +590,7 @@ media dari hasil survei.
 **Interpretasi:** Karena jumlah pengguna QRIS ($n\hat{p} = 138$) maupun bukan pengguna ($n(1-\hat{p}) = 262$) jauh melampaui batas minimum 10, pendekatan normal sah digunakan. Dari proporsi sampel $\hat{p} = 0{,}345$ dan $SE = 0{,}0238$, diperoleh rentang estimasi populasi pengguna QRIS harian sebesar $29{,}84\%$ hingga $39{,}16\%$ pada tingkat kepercayaan 95%.
 :::
 
-## Menafsirkan Selang Kepercayaan dengan Benar
+### Menafsirkan Selang Kepercayaan dengan Benar
 
 Kepercayaan 95% adalah sifat **prosedurnya**, bukan satu selang
 tertentu: jika pengambilan sampel dan perhitungan selang diulang
@@ -629,7 +629,7 @@ prosedurnya berhasil sekitar 95% dari waktu.
 **Interpretasi:** Grafik simulasi 100 selang kepercayaan memperlihatkan bahwa 96 garis abu-abu berhasil memotong garis biru vertikal $\mu$, sementara 4 garis merah meleset sepenuhnya di kiri atau kanan $\mu$. Visualisasi ini menjelaskan bahwa tingkat kepercayaan 95% melekat pada keandalan metode konstruksi selang dalam jangka panjang—bukan probabilitas bahwa parameter $\mu$ yang bernilai tetap bergerak masuk ke dalam satu selang tunggal, dan bukan pula sebaran nilai individu mahasiswa.
 :::
 
-## Faktor yang Memengaruhi Lebar Selang
+### Faktor yang Memengaruhi Lebar Selang
 
 | Faktor | Jika dinaikkan | Lebar selang |
 | :--- | :--- | :--- |
@@ -655,7 +655,7 @@ kable(tabel_lebar, caption = "Lebar CI (s = 3) menurut ukuran sampel dan tingkat
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Menentukan Ukuran Sampel
+## Menentukan Ukuran Sampel
 
 Sebelum survei, peneliti biasanya menetapkan *margin of error* ($E$) yang
 diinginkan lalu menghitung $n$ minimum (**selalu dibulatkan ke atas**).
@@ -701,7 +701,7 @@ yang salah.
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Studi Kasus Komprehensif: Survei Adopsi QRIS UMKM
+## Studi Kasus Komprehensif: Survei Adopsi QRIS UMKM
 
 **Konteks:** Dinas Koperasi ingin menaksir (1) proporsi UMKM kuliner yang
 menerima QRIS dan (2) rata-rata nilai transaksi QRIS harian per UMKM
@@ -720,7 +720,7 @@ c(Jumlah_pengguna = sum(terima_qris))
 summary(nilai_trx)
 ```
 
-## Langkah 1: Estimasi Proporsi
+### Langkah 1: Estimasi Proporsi
 
 ```{r}
 p_hat_u <- mean(terima_qris)
@@ -737,7 +737,7 @@ round(c(p_hat = p_hat_u, SE = se_u, Bawah = ci_u[1], Atas = ci_u[2]), 4)
 **Interpretasi:** Dari 250 UMKM yang disurvei, tercatat 165 pengguna QRIS ($\hat{p} = 0{,}66$) dan 85 non-pengguna, sehingga syarat kecukupan sampel $n\hat{p} \ge 10$ dan $n(1-\hat{p}) \ge 10$ terpenuhi. Dengan $SE = 0{,}030$, tingkat adopsi QRIS pada populasi UMKM kuliner diperkirakan berada di antara $60{,}13\%$ hingga $71{,}87\%$ pada tingkat kepercayaan 95%.
 :::
 
-## Langkah 2: Estimasi Rata-rata Nilai Transaksi
+### Langkah 2: Estimasi Rata-rata Nilai Transaksi
 
 ```{r}
 hist(nilai_trx / 1000, breaks = 25, col = "#4C72B0", border = "white",
@@ -755,7 +755,7 @@ round(c(n = length(nilai_trx), Mean = mean(nilai_trx), Median = median(nilai_trx
 **Interpretasi:** Histogram transaksi harian memperlihatkan distribusi yang sangat menjulur kanan, di mana sebagian besar UMKM bertransaksi di bawah Rp 600 ribu tetapi segelintir pelaku usaha mencatatkan omzet di atas Rp 1,5 juta. Kondisi ini menarik nilai rata-rata sampel (Rp 526.261) jauh di atas mediannya (Rp 453.000), dengan estimasi selang kepercayaan 95% untuk rata-rata transaksi populasi berada pada rentang Rp 475.875 hingga Rp 576.647 per hari.
 :::
 
-## Langkah 3: Apakah CLT Dapat Diandalkan di Sini?
+### Langkah 3: Apakah CLT Dapat Diandalkan di Sini?
 
 Datanya **menjulur kanan**. Kita periksa dengan *bootstrap*: mengambil
 ulang sampel (dengan pengembalian) dari data kita sendiri untuk meniru
@@ -782,7 +782,7 @@ bekerja baik meskipun data individunya menceng.
 **Interpretasi:** Histogram dari 5.000 resampel *bootstrap* membentuk kurva simetris yang berimpit erat dengan kurva normal merah teoretis, serta menghasilkan interval persentil 95% sebesar $[\text{Rp } 478.260;\ \text{Rp } 578.814]$ yang sangat selaras dengan interval distribusi $t$. Kesesuaian ini membuktikan bahwa pada $n = 165$, *Central Limit Theorem* bekerja efektif menetralkan kemencengan data transaksi asli.
 :::
 
-## Langkah 4: Merencanakan Survei Lanjutan
+### Langkah 4: Merencanakan Survei Lanjutan
 
 Dinas ingin survei tahun depan menghasilkan *margin of error* proporsi $\pm 3\%$ dan rata-rata transaksi $\pm \text{Rp } 30.000$ (kepercayaan 95%).
 
@@ -795,7 +795,7 @@ c(n_untuk_proporsi = n_prop(E = 0.03, p = p_hat_u),
 **Interpretasi:** Pemanfaatan estimasi awal dari survei saat ini ($\hat{p} = 0{,}66$ dan $s \approx \text{Rp } 327.798$) menetapkan bahwa survei tahun berikutnya membutuhkan minimal $958$ UMKM secara keseluruhan untuk mencapai presisi proporsi $\pm 3\%$, serta minimal $459$ UMKM pengguna QRIS aktif untuk memperoleh taksiran rata-rata nilai transaksi dengan galat maksimal $\pm \text{Rp } 30.000$.
 :::
 
-## Pertanyaan Diskusi dan Jawaban
+### Pertanyaan Diskusi dan Jawaban
 
 **1. Bagaimana melaporkan hasil proporsi?** “Diperkirakan 66% UMKM
 kuliner telah menerima QRIS (CI 95%: 60,1%–71,9%; $n = 250$).” Kalimat ini
@@ -824,9 +824,9 @@ sebelumnya kita dapat menghemat biaya. Perbedaannya kecil karena $p(1 - p)$ hamp
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Latihan Mandiri
+## Latihan Mandiri
 
-## Latihan Utama: Berat Kemasan Kopi Bubuk
+### Latihan Utama: Berat Kemasan Kopi Bubuk
 
 **Konteks:** Mesin pengisi kopi bubuk dirancang mengisi kemasan dengan
 rata-rata 250 gram. Dari data historis, simpangan baku pengisian $\sigma = 6$
@@ -838,7 +838,7 @@ berat <- round(rnorm(36, mean = 248.5, sd = 6), 1)
 summary(berat)
 ```
 
-### Tugas 1: Hitung SE dan jelaskan maknanya
+#### Tugas 1: Hitung SE dan jelaskan maknanya
 
 ```{r}
 sigma_k <- 6
@@ -850,7 +850,7 @@ sigma_k / sqrt(n_k)
 meleset sekitar 1 gram dari rata-rata sebenarnya—jauh lebih kecil
 daripada variasi berat antarkemasan (6 gram).
 
-### Tugas 2: Jika mesin bekerja benar ($\mu = 250$), berapa peluang rata-rata 36 kemasan kurang dari 248 gram?
+#### Tugas 2: Jika mesin bekerja benar ($\mu = 250$), berapa peluang rata-rata 36 kemasan kurang dari 248 gram?
 
 ```{r}
 pnorm(248, mean = 250, sd = sigma_k / sqrt(n_k))
@@ -860,14 +860,14 @@ pnorm(248, mean = 250, sd = sigma_k / sqrt(n_k))
 Kejadian ini jarang jika mesin bekerja benar—gagasan yang menjadi
 dasar uji hipotesis di Pertemuan 10.
 
-### Tugas 3: Hitung CI 95% untuk rata-rata berat ($\sigma$ diketahui)
+#### Tugas 3: Hitung CI 95% untuk rata-rata berat ($\sigma$ diketahui)
 
 ```{r}
 ci_z <- mean(berat) + c(-1, 1) * qnorm(0.975) * sigma_k / sqrt(n_k)
 round(c(x_bar = mean(berat), Bawah = ci_z[1], Atas = ci_z[2]), 2)
 ```
 
-### Tugas 4: Hitung CI 95% jika $\sigma$ dianggap tidak diketahui ($t$)
+#### Tugas 4: Hitung CI 95% jika $\sigma$ dianggap tidak diketahui ($t$)
 
 ```{r}
 round(t.test(berat)$conf.int, 2)
@@ -877,7 +877,7 @@ round(t.test(berat)$conf.int, 2)
 round(c(s = sd(berat), t_kritis = qt(0.975, 35), z_kritis = qnorm(0.975)), 3)
 ```
 
-### Tugas 5: Tafsirkan hasilnya
+#### Tugas 5: Tafsirkan hasilnya
 
 **Jawaban:** Selang $z$ dan selang $t$ sangat mirip karena $n = 36$ cukup
 besar ($t$ kritis hanya sedikit di atas $1{,}96$) dan $s$ dekat dengan $\sigma$. Jika
@@ -885,7 +885,7 @@ nilai 250 **tidak** berada di dalam selang, data memberi indikasi bahwa
 rata-rata pengisian mesin berbeda dari target—yang dapat dikonfirmasi
 dengan uji hipotesis. Hasil sampel ini: 250 berada di luar selang $z$.
 
-### Tugas 6 (Tantangan): Ukuran sampel
+#### Tugas 6 (Tantangan): Ukuran sampel
 
 Berapa kemasan yang harus diambil agar *margin of error* CI 95% hanya $\pm 1$
 gram? Dan $\pm 0{,}5$ gram?
@@ -900,7 +900,7 @@ c(MoE_1 = n_mean(sigma = 6, E = 1), MoE_0.5 = n_mean(sigma = 6, E = 0.5))
 **Interpretasi:** Pada sampel $n = 36$ kemasan, penyusutan simpangan baku individu $\sigma = 6$ gram menjadi $SE = 1$ gram membuat penyimpangan rata-rata sampel ke 248 gram ($z = -2$) memiliki peluang kecil sebesar $2{,}28\%$ jika mesin akurat. Konstruksi selang kepercayaan 95% menggunakan distribusi $z$ ($[246{,}01;\ 249{,}93]$) maupun distribusi $t$ ($[246{,}06;\ 249{,}88]$) menghasilkan batas yang sangat berdekatan dan keduanya tidak memuat target 250 gram, yang mengindikasikan potensi pergeseran takaran mesin. Untuk memperketat *margin of error* dari $\pm 1$ gram menjadi $\pm 0{,}5$ gram, kebutuhan sampel meningkat empat kali lipat dari $139$ menjadi $554$ kemasan.
 :::
 
-## Latihan Tambahan (Self-Check)
+### Latihan Tambahan (Self-Check)
 
 Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban
 pada komentar kode.
@@ -949,7 +949,7 @@ ini.
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Kesalahan Umum dalam Sampling Distribution dan Estimasi
+## Kesalahan Umum dalam Sampling Distribution dan Estimasi
 
 1. **Menyamakan distribusi sampel dengan distribusi sampling** – yang pertama berisi data individu, yang kedua berisi statistik dari banyak sampel.
 2. **Mengira CLT membuat data menjadi normal** – CLT berbicara tentang distribusi rata-rata, bukan data individu.
@@ -965,7 +965,7 @@ ini.
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Cheat Sheet: Fungsi R yang Digunakan
+## Cheat Sheet: Fungsi R yang Digunakan
 
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
 library(knitr)
@@ -1019,7 +1019,7 @@ kable(
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Glosarium Istilah
+## Glosarium Istilah
 
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
 library(knitr)
@@ -1076,7 +1076,7 @@ kable(
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Rangkuman dan Kesimpulan
+## Rangkuman dan Kesimpulan
 
 1. **Distribusi sampling** menggambarkan bagaimana sebuah statistik
    bervariasi dari sampel ke sampel; ia adalah fondasi seluruh
@@ -1101,7 +1101,7 @@ signifikansi, *p-value*, dan kesalahan Tipe I dan II.
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Referensi Pendukung
+## Referensi Pendukung
 
 Materi ini merangkum topik distribusi sampling dan estimasi (*sampling
 distributions and confidence intervals*) yang umum dibahas pada buku
@@ -1114,5 +1114,4 @@ melengkapi pemahaman dengan merujuk pada:
   *Confidence Interval Estimation*.
 - Efron, B., & Tibshirani, R. J. (1993). *An Introduction to the
   Bootstrap*. Chapman & Hall.
-- Dokumentasi resmi R: `?pnorm`, `?qnorm`, `?qt`,
-  `?t.test`, `?replicate` (dapat diakses langsung di R/RStudio).
+- Dokumentasi resmi R: `?pnorm`, `?qnorm`, `?qt`,`?t.test`, `?replicate` (dapat diakses langsung di R/RStudio).
