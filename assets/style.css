@@ -1,251 +1,173 @@
-/* =========================================
-   1. TEKS, KETERANGAN & BLOK KODE
-   ========================================= */
+/* =========================================================
+   Tema: latar biru muda, garis biru langit & kuning, kode kuning muda
+   ========================================================= */
+
+:root {
+  --biru-muda: #EBF7FF;
+  --kuning-muda: #FFFBE0;
+  --biru-langit: #00A8E8;
+  --kuning: #FFD100;
+  --biru-teks: #0B2545;
+  --biru-kode: #004E89;
+  --kuning-gelap: #B86B00;
+}
+
+/* 1. Latar halaman */
+html,
 body {
-  text-align: left;
-  line-height: 1.75;
-  color: #2d3748;
-  background-color: #fafbfc;
+  background-color: var(--biru-muda);
+  color: var(--biru-teks);
 }
 
-.book.font-family-0 {
-  font-family: 'Source Sans Pro', arial, sans-serif;
+#quarto-document-content,
+main.content {
+  background-color: var(--biru-muda);
+  color: var(--biru-teks);
 }
 
-.book .book-header.fixed {
-  font-family: 'Pacifico', sans-serif;
-  background-color: #F2F2F2;
+/* 2. Judul dan tautan */
+h1, h2, h3, h4, .title {
+  color: var(--biru-kode);
 }
 
-.title {
-  font-family: 'Pacifico', sans-serif;
+h1, .title {
+  display: inline-block;
+  border-left: 4px solid var(--kuning);
+  border-right: 4px solid var(--biru-langit);
+  border-top: 4px solid var(--biru-langit);
+  border-bottom: 4px solid var(--kuning);
+  padding: 2px 12px;
+  margin-bottom: 12px;
 }
 
-.book .book-body .page-wrapper .page-inner {
-  max-width: 850px !important;
-  margin: 0 auto;
+a {
+  color: var(--biru-kode);
 }
 
-p.caption {
-  color: #777;
-  margin-top: 10px;
+a:hover {
+  color: var(--biru-langit);
 }
 
-p code {
-  white-space: inherit;
+/* 3. Sidebar */
+#quarto-sidebar {
+  background-color: var(--biru-muda);
+  border-right: 4px solid var(--kuning);
+  border-left: 4px solid var(--biru-langit);
+  box-shadow: 4px 0 0 var(--biru-langit);
 }
 
-pre {
-  word-break: normal;
-  word-wrap: normal;
+#quarto-sidebar .sidebar-title,
+#quarto-sidebar .sidebar-item a {
+  color: var(--biru-teks);
 }
 
-pre code {
-  white-space: inherit;
-}
-
-/* =========================================
-   2. TOC (DAFTAR ISI / SIDEBAR)
-   ========================================= */
-.book .book-summary {
-  position: absolute;
-  top: 0;
-  left: -300px;
-  bottom: 0;
-  z-index: 1;
-  width: 300px;
-  color: #FFFFFF;
-  font-family: 'PT Sans', sans-serif;
-  background: linear-gradient(180deg, #315479 0%, #1e3650 100%);
-  border-right: 1px solid rgba(0, 0, 0, .15);
-  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.1);
-}
-
-.book .book-summary ul.summary li a,
-.book .book-summary ul.summary li span {
-  margin: 5px 5px 5px 5px;
-  display: block;
-  padding: 10px 20px 10px 20px;
-  color: #FFFFFF;
-  background: 0 0;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-  position: relative;
-  transition: all 0.25s ease;
-}
-
-.book .book-summary ul.summary li.active > a {
-  padding-left: 15px;
-  border-radius: 10px 10px 10px 10px;
-  color: #FFFFFF;
+#quarto-sidebar .sidebar-item a.active {
+  color: var(--biru-langit);
   font-weight: bold;
-  background: rgba(243, 242, 242, .35);
-  text-decoration: none;
 }
 
-.book .book-summary ul.summary li a:hover {
-  padding-left: 15px;
-  border-radius: 10px 10px 10px 10px;
-  font-weight: bold;
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.2);
-  text-decoration: none;
+#TOC .nav-link.active {
+  color: var(--biru-langit);
 }
 
-/* =========================================
-   3. TABLES
-   ========================================= */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  border-radius: 10px 10px 10px 10px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  padding: 6px 13px;
-  border: none;
+/* 4. Kotak luar blok kode */
+div.sourceCode {
+  background-color: var(--kuning-muda);
+  border-top: 6px solid var(--biru-langit);
+  border-bottom: 6px solid var(--kuning);
+  border-left: 6px solid var(--kuning);
+  border-right: 6px solid var(--biru-langit);
+  border-radius: 8px;
   margin: 1.5rem 0;
+  padding: 1.25rem 1.75rem;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 168, 232, 0.25);
 }
 
-th {
-  background-color: #315479 !important;
-  color: #ffffff !important;
-  padding: 12px 15px;
-  text-align: left;
-}
-
-td {
-  color: #2c3e50 !important;
-  padding: 10px 15px;
-  border-bottom: 1px solid #e0e6ed;
-}
-
-tr:nth-child(even) {
-  background-color: #f4f7fa !important;
-}
-
-tr:nth-child(odd) {
-  background-color: #ffffff !important;
-}
-
-tr:hover {
-  background-color: #e3ecf5 !important;
-}
-
-caption {
-  color: black;
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-
-/* =========================================
-   4. SOURCE CODE COPY & DOWNLOAD BUTTON
-   ========================================= */
-.copy {
-  width: inherit;
-  background-color: #edf2f7;
-  color: #315479;
-  border: 1px solid #cbd5e0;
-  border-radius: 6px;
-  float: right;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 5px 10px;
-  margin-left: 5px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.download {
-  width: inherit;
-  background-color: #edf2f7;
-  color: #315479;
-  border: 1px solid #cbd5e0;
-  border-radius: 6px;
-  float: right;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 5px 10px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.copy:hover,
-.download:hover {
-  background-color: #315479;
-  color: #ffffff;
-}
-
-/* =========================================
-   5. PROFIL PENULIS (QUARTO)
-   ========================================= */
-#quarto-sidebar .sidebar-header::before {
-  content: "";
-  display: block;
-  width: 132px;
-  aspect-ratio: 1;
-  margin: 1rem auto 1.5rem;
-  background: url("../images/author/arjuna.jpg") center 26% / cover no-repeat;
-  border: 4px solid #fff;
-  border-radius: 50%;
-  outline: 2px solid #315479;
-  outline-offset: 3px;
-  box-shadow: 0 0 0 7px rgba(49, 84, 121, 0.12), 0 10px 24px rgba(0, 40, 70, 0.2);
-}
-
-#penulis .quarto-figure-right {
-  float: right;
-  width: clamp(150px, 24vw, 220px);
-  margin: 0 0 1rem 1.5rem;
-}
-
-#penulis .quarto-figure-right figure {
+/* 5. Blok pre dan teks kode */
+div.sourceCode pre.sourceCode {
+  background-color: transparent;
   margin: 0;
+  padding: 0;
+  border: none;
+  overflow-x: auto;
 }
 
-#penulis .author-portrait {
-  width: 100% !important;
-  aspect-ratio: 1;
+div.sourceCode pre.sourceCode code {
+  background-color: transparent;
+  color: var(--biru-kode);
+  font-size: 0.95em;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+/* 6. Token syntax highlighting */
+div.sourceCode pre.sourceCode code span {
+  color: var(--biru-kode);
+}
+
+div.sourceCode pre.sourceCode code span.dv,
+div.sourceCode pre.sourceCode code span.kw,
+div.sourceCode pre.sourceCode code span.cn {
+  color: var(--kuning-gelap);
+  font-weight: bold;
+}
+
+div.sourceCode pre.sourceCode code span.co,
+div.sourceCode pre.sourceCode code span.fu,
+div.sourceCode pre.sourceCode code span.bu,
+div.sourceCode pre.sourceCode code span.va,
+div.sourceCode pre.sourceCode code span.st,
+div.sourceCode pre.sourceCode code span.op,
+div.sourceCode pre.sourceCode code span.ot {
+  color: var(--biru-kode);
+  font-weight: bold;
+}
+
+/* 7. Tombol salin */
+div.sourceCode .code-copy-button {
+  color: var(--biru-kode);
+  background-color: transparent;
+  border: 1px solid var(--biru-kode);
+  border-radius: 4px;
+}
+
+div.sourceCode .code-copy-button:hover {
+  color: var(--kuning-gelap);
+  border-color: var(--kuning-gelap);
+}
+
+/* 8. Foto sidebar berbentuk lingkaran */
+#quarto-sidebar img.sidebar-logo {
+  display: block;
+  width: 130px;
+  height: 130px;
+  margin: 1rem auto 0.75rem;
   object-fit: cover;
   object-position: center 26%;
-  border: 4px solid #fff;
   border-radius: 50%;
-  outline: 2px solid #315479;
+  border: 4px solid var(--kuning);
+  outline: 4px solid var(--biru-langit);
   outline-offset: 3px;
-  box-shadow: 0 0 0 7px rgba(49, 84, 121, 0.12), 0 10px 24px rgba(0, 40, 70, 0.2);
+  box-shadow: 0 6px 16px rgba(0, 168, 232, 0.3);
 }
 
-#penulis .quarto-figure-right figcaption {
-  margin-top: 0.75rem;
-  text-align: center;
-}
-
+/* 9. Responsif untuk layar kecil */
 @media (max-width: 575.98px) {
-  #penulis .quarto-figure-right {
-    float: none;
-    width: min(60%, 220px);
-    margin: 0 auto 1.5rem;
+  div.sourceCode {
+    padding: 0.9rem 1rem;
+    margin: 1rem 0;
+  }
+
+  div.sourceCode pre.sourceCode code {
+    font-size: 0.85em;
   }
 }
 
-/* =========================================
-   6. NO SELECT + HIGHLIGHT COLOR
-   ========================================= */
-.nocopy,
-p {
-  -webkit-touch-callout: none;  /* iOS Safari */
-  -webkit-user-select: none;    /* Chrome all / Safari all */
-  -khtml-user-select: none;     /* Konqueror */
-  -moz-user-select: none;       /* Firefox all */
-  -ms-user-select: none;        /* IE 10+ */
-  -o-user-select: none;
-  user-select: none;            /* Likely future */
-}
-
-p::selection {
-  background: none;
-}
-
-p::-moz-selection {
-  background: none;
+/* 12. Garis pembatas ganda untuk daftar per bab */
+#quarto-sidebar .sidebar-item,
+#TOC .nav-link {
+  border-left: 4px solid var(--kuning);
+  box-shadow: 4px 0 0 var(--biru-langit);
+  padding-left: 10px;
 }

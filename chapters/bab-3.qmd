@@ -1,35 +1,34 @@
 ---
-title: "Pengumpulan dan Sampling Data"              # Judul utama dokumen
-subtitle: "Pretemuan 3 : Pengumpulan dan Sampling Data"            # Subjudul sesi
-author: "Arjuna Agustrimono Sitompul"         # Penulis
-date: "`r format(Sys.Date(), '%B %d, %Y')`"   # Tanggal otomatis
+title: "Pengumpulan dan Sampling Data"
+subtitle: "Pertemuan 3 : Pengumpulan dan Sampling Data"
+author: "Arjuna Agustrimono Sitompul"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
 
 output:
-  rmdformats::readthedown:                    # Format HTML Readthedown
-    self_contained: false                     # Resource eksternal (CSS/JS terpisah)
-    lib_dir: libs                             # Folder library
-    thumbnails: true                          # Thumbnail gambar
-    lightbox: true                            # Klik untuk zoom gambar
-    gallery: true                             # Mode galeri gambar
-    number_sections: true                     # Penomoran otomatis heading
-    toc_depth: 3                              # Sidebar tampil sampai ###
-                                              # (tanpa toc:true → hindari konflik)
-    df_print: "paged"                         # Tabel dengan pagination
-    code_folding: "hide"                      # Kode bisa disembunyikan
-    code_download: no                         # Disable download kode
+  rmdformats::readthedown:
+    self_contained: false
+    lib_dir: libs
+    thumbnails: true
+    lightbox: true
+    gallery: true
+    number_sections: true
+    toc_depth: 3
+    df_print: "paged"
+    code_folding: "hide"
+    code_download: no
 
-css: "style.css"                              # Styling tambahan
+css: "style.css"
 ---
 
 <div style="text-align:center;">
 
-````{=html}
+```{=html}
 <img class="zoom-img"
      src="../arjuna.jpg"
      style="width:250px;height:250px;border-radius:50%;
             border:2px solid #2c3e50;
             display:block;margin:auto;" />
-````
+```
 
 <h3 class="zoom-text" style="margin-top:12px;">Arjuna Agustrimono Sitompul</h3>
 
@@ -46,7 +45,7 @@ css: "style.css"                              # Styling tambahan
        style="width:16px;height:16px;vertical-align:middle;"> GitHub
 </a>
 <span style="margin:0 6px;">|</span>
-<a class="zoom-link" href="mailto:arjunaastpl13.com@gmail.com"
+<a class="zoom-link" href="mailto:arjunaastpl13@gmail.com"
    style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
   <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/732/732200.png"
        style="width:16px;height:16px;vertical-align:middle;"> Email
@@ -55,7 +54,7 @@ css: "style.css"                              # Styling tambahan
 
 <p class="zoom-text" style="max-width:520px;margin:10px auto;text-align:center;
           font-size:13.8px;line-height:1.5;color:#333;">
-Mahasiswa  <strong>Sains Data </strong> di <strong>Institut Teknologi Sains Bandung (ITSB)</strong>,
+Mahasiswa <strong>Sains Data</strong> di <strong>Institut Teknologi Sains Bandung (ITSB)</strong>,
 <br>Aktif mempelajari analisis statistik, dan mengasah keterampilan analitikal untuk menjadi
 <strong>Professional Data Analyst</strong>
 </p>
@@ -64,16 +63,14 @@ Mahasiswa  <strong>Sains Data </strong> di <strong>Institut Teknologi Sains Band
 
 ---
 
-
 # Metode Pengumpulan Data
 
 ## Empat Metode Utama
 
 ```{r echo=FALSE}
-
 tabel_metode <- data.frame(
   Metode = c("**Observasi**", 
-             "**Survei**\n(kuesioner)", 
+             "**Survei** (kuesioner)", 
              "**Wawancara**", 
              "**Eksperimen**"),
   Cara_kerja = c("Mencatat perilaku/kejadian secara langsung tanpa bertanya", 
@@ -101,19 +98,16 @@ knitr::kable(
 )
 ```
 
-
-## Studi Observasional vs EksperimenStudi Observasional vs Eksperimen
+## Studi Observasional vs Eksperimen
 
 Perbedaan kuncinya: **siapa yang menentukan perlakuan?** 
 
- • Pada **studi observasional**, subjek “memilih sendiri” kondisinya; peneliti hanya mencatat. 
+- Pada **studi observasional**, subjek “memilih sendiri” kondisinya; peneliti hanya mencatat. 
+- Pada **eksperimen**, peneliti **menetapkan** perlakuan secara **acak** *(random assignment)*.
  
- • Pada **eksperimen,** peneliti **menetapkan** perlakuan secara **acak** *(random assignment).*
- 
-Mengapa pengacakan penting? Karena ia menyeimbangkan faktor-faktor lain– termasuk yang tidak kita ketahui– di antara kelompok. Tanpa pengacakan, perbedaan hasil bisa disebabkan oleh **variabel pengganggu** *(confounder).*
+Mengapa pengacakan penting? Karena ia menyeimbangkan faktor-faktor lain—termasuk yang tidak kita ketahui—di antara kelompok. Tanpa pengacakan, perbedaan hasil bisa disebabkan oleh **variabel pengganggu** *(confounder)*.
 
-**Ilustrasi**: apakah mengikuti kelas tambahan *(bootcamp)* meningkatkan nilai ujian? Kita simulasikan 200 mahasiswa. “Motivasi” memengaruhi **keduanya**: mahasiswa bermotivasi tinggi lebih mungkin ikut *bootcamp* **dan** memang cenderung bernilai tinggi. Efek sebenarnya dari bootcamp adalah **+3 poin.**
-
+**Ilustrasi**: apakah mengikuti kelas tambahan *(bootcamp)* meningkatkan nilai ujian? Kita simulasikan 200 mahasiswa. “Motivasi” memengaruhi **keduanya**: mahasiswa bermotivasi tinggi lebih mungkin ikut *bootcamp* **dan** memang cenderung bernilai tinggi. Efek sebenarnya dari *bootcamp* adalah **+3 poin**.
 
 ```{r}
 set.seed(303)
@@ -121,31 +115,30 @@ n_mhs <- 200
 motivasi <- rnorm(n_mhs, mean = 0, sd = 1)
 efek_bootcamp <- 3
 
-#(a)Studiobservasional:mahasiswa memilih sendiriikutatautidak 
-ikut_obs <-rbinom(n_mhs,1,prob= plogis(1.5* motivasi))
-nilai_obs <-70+ 6 *motivasi +efek_bootcamp *ikut_obs +rnorm(n_mhs,0, 4)
-beda_obs <-mean(nilai_obs[ikut_obs== 1])-mean(nilai_obs[ikut_obs== 0])
+ikut_obs <- rbinom(n_mhs, 1, prob = plogis(1.5 * motivasi))
+nilai_obs <- 70 + 6 * motivasi + efek_bootcamp * ikut_obs + rnorm(n_mhs, 0, 4)
+beda_obs <- mean(nilai_obs[ikut_obs == 1]) - mean(nilai_obs[ikut_obs == 0])
 
-#(b)Eksperimen:penelitimengacaksiapa yangikut
-ikut_eks <-sample(rep(c(0, 1), each= n_mhs /2))
-nilai_eks <-70+ 6 *motivasi +efek_bootcamp *ikut_eks +rnorm(n_mhs,0, 4) 
-beda_eks <-mean(nilai_eks[ikut_eks== 1])-mean(nilai_eks[ikut_eks== 0]) 
+ikut_eks <- sample(rep(c(0, 1), each = n_mhs / 2))
+nilai_eks <- 70 + 6 * motivasi + efek_bootcamp * ikut_eks + rnorm(n_mhs, 0, 4) 
+beda_eks <- mean(nilai_eks[ikut_eks == 1]) - mean(nilai_eks[ikut_eks == 0]) 
 
-
-knitr::kable(data.frame( Desain= c("Observasional(memilihsendiri)","Eksperimen(diacak)","Efek sebenarnya"),
-Selisih_rata_nilai= round(c(beda_obs, beda_eks,efek_bootcamp),2),
-Rata_motivasi_ikut = round(c(mean(motivasi[ikut_obs== 1]),
-mean(motivasi[ikut_eks== 1]),NA), 2),  
-Rata_motivasi_tidak= round(c(mean(motivasi[ikut_obs== 0]), 
-mean(motivasi[ikut_eks== 0]),NA), 2) ), caption = "Studiobservasionalmelebih-lebihkanefekbootcamp")
+knitr::kable(
+  data.frame(
+    Desain = c("Observasional (memilih sendiri)", "Eksperimen (diacak)", "Efek sebenarnya"),
+    Selisih_rata_nilai = round(c(beda_obs, beda_eks, efek_bootcamp), 2),
+    Rata_motivasi_ikut = round(c(mean(motivasi[ikut_obs == 1]), mean(motivasi[ikut_eks == 1]), NA), 2),  
+    Rata_motivasi_tidak = round(c(mean(motivasi[ikut_obs == 0]), mean(motivasi[ikut_eks == 0]), NA), 2)
+  ),
+  caption = "Studi observasional melebih-lebihkan efek bootcamp"
+)
 ```
 
-Pada studi observasional, kelompok yang ikut boot camp memang lebih termotivasi sejak awal, sehingga selisih nilainya **jauh melebihi efek sebenarnya.** Pada eksperimen, pengacakan membuat rata-rata motivasi kedua kelompok hampir sama, sehingga selisih nilainya mendekati efek sebenarnya (+3).
+Pada studi observasional, kelompok yang ikut *bootcamp* memang lebih termotivasi sejak awal, sehingga selisih nilainya **jauh melebihi efek sebenarnya**. Pada eksperimen, pengacakan membuat rata-rata motivasi kedua kelompok hampir sama, sehingga selisih nilainya mendekati efek sebenarnya (+3).
 
+# Kerangka Sampel (Sampling Frame)
 
-# Kerangka Sampel(Sampling Frame)
-
-**Kerangka sampel** adalah **daftar nyata** unit populasi tempat sampel diambil misalnya daftar mahasiswa aktif, daftar pelanggan di CRM, atau daftar desa dalam satu kabupaten.
+**Kerangka sampel** adalah **daftar nyata** unit populasi tempat sampel diambil, misalnya daftar mahasiswa aktif, daftar pelanggan di CRM, atau daftar desa dalam satu kabupaten.
 
 ```{r echo=FALSE}
 tabel_kerangka <- data.frame(
@@ -169,11 +162,9 @@ knitr::kable(
 
 Semua teknik *probability sampling* di bawah ini hanya seakurat kerangka sampelnya.
 
-
-
 ## Populasi Simulasi
 
-Untuk seluruh bagian sampling, kita memakai populasi simulasi **2.000mahasiswa** yang tersebar di 5 fakultas dan 40 kelas (masing-masing 50 mahasiswa). Variabel utama yang ingin kita duga adalah **pengeluaran bulanan** (jutarupiah).
+Untuk seluruh bagian sampling, kita memakai populasi simulasi **2.000 mahasiswa** yang tersebar di 5 fakultas dan 40 kelas (masing-masing 50 mahasiswa). Variabel utama yang ingin kita duga adalah **pengeluaran bulanan** (juta rupiah).
 
 ```{r}
 set.seed(2023)
@@ -189,19 +180,22 @@ efek_kelas <- setNames(rnorm(length(unique(pop$kelas)), 0, 0.35),
 
 pop$pengeluaran <- round(pmax(0.5, rata_fak[pop$fakultas] + efek_kelas[pop$kelas] +
                               rnorm(2000, 0, 0.5)), 2)
-pop$jam_kerja   <- round(pmax(0, rnorm(2000, 8, 6)))       # jam kerja paruh waktu per minggu
+pop$jam_kerja   <- round(pmax(0, rnorm(2000, 8, 6)))
 
 N <- nrow(pop)
-mu_pengeluaran <- mean(pop$pengeluaran)  # parameter yang ingin diduga
+mu_pengeluaran <- mean(pop$pengeluaran)
 
 head(pop)
 ```
+
 ```{r}
 table(pop$fakultas)
 ```
+
 ```{r}
 length(unique(pop$kelas))
 ```
+
 ```{r}
 boxplot(pengeluaran ~ factor(fakultas, levels = names(jumlah_fak)), data = pop, 
         col = "#c6dbef", xlab = "Fakultas", ylab = "Pengeluaran (juta Rp/bulan)", 
@@ -211,48 +205,47 @@ abline(h = mu_pengeluaran, col = "firebrick", lwd = 2, lty = 2)
 
 Perhatikan bahwa pengeluaran **berbeda jelas antar fakultas** (Kedokteran tertinggi). Fakta ini penting untuk memahami mengapa sebagian teknik sampling lebih unggul dari yang lain.
 
+# Probability Sampling
 
-# Probability Sampling 
-Pada **_probability sampling_**, setiap unit dalam kerangka sampel memiliki **peluang terpilih yang diketahui dan lebih dari nol,** dan pemilihannya dilakukan secara **acak**. Hanya dengan cara inilah kita dapat mengukur ketidakpastian estimasi secara sah (dasar statistika inferensial). 
+Pada ***probability sampling***, setiap unit dalam kerangka sampel memiliki **peluang terpilih yang diketahui dan lebih dari nol**, dan pemilihannya dilakukan secara **acak**. Hanya dengan cara inilah kita dapat mengukur ketidakpastian estimasi secara sah (dasar statistika inferensial). 
 
-Kita akan mengambil sampel berukuran **n = 100** dengan empat teknik.
+Kita akan mengambil sampel berukuran **$n = 100$** dengan empat teknik.
+
 ```{r}
 n <- 100
 ```
 
 ## Simple Random Sampling (SRS)
 
-Setiap unit dan setiap kombinasi 𝑛 unit memiliki peluang terpilih yang  **sama.** Analoginya: mengundi nama dari sebuah kotak.
+Setiap unit dan setiap kombinasi $n$ unit memiliki peluang terpilih yang **sama**. Analoginya: mengundi nama dari sebuah kotak.
 
 ```{r}
 set.seed(11)
-idx_srs <- sample(1:N, size = n)               # tanpa pengembalian
+idx_srs <- sample(1:N, size = n)
 sampel_srs <- pop[idx_srs, ]
 
 mean(sampel_srs$pengeluaran)
 ```
 
-
 ```{r}
-table(sampel_srs$fakultas)                     # komposisi fakultas terjadi secara kebetulan
+table(sampel_srs$fakultas)
 ```
 
 **Kelebihan:** paling sederhana, dasar teori statistika. **Kelemahan:** butuh kerangka lengkap; komposisi sampel bisa “kebetulan” tidak seimbang (misalnya fakultas kecil kurang terwakili).
 
 ## Systematic Sampling
 
-Pilih setiap unit ke-𝑘 dari kerangka, dengan titik awal acak:
+Pilih setiap unit ke-$k$ dari kerangka, dengan titik awal acak:
 
- 𝑘 = 𝑁 / 𝑛 titik awal 𝑟 ∼acak di antara 1,…,𝑘      unit terpilih: 𝑟,𝑟 + 𝑘,𝑟 + 2𝑘,…
+$$k = \frac{N}{n}, \quad \text{titik awal } r \sim \text{acak di antara } 1, \dots, k, \quad \text{unit terpilih: } r, r + k, r + 2k, \dots$$
  
 ```{r}
 set.seed(12)
-k <- N / n                     # interval = 20
-r <- sample(1:k, 1)            # titik awal acak
+k <- N / n
+r <- sample(1:k, 1)
 
 idx_sis <- seq(from = r, by = k, length.out = n)
 head(idx_sis, 10)
-
 ```
 
 ```{r}
@@ -264,16 +257,16 @@ mean(sampel_sis$pengeluaran)
 table(sampel_sis$fakultas)
 ```
  
- Karena kerangka kita **terurut menurut fakultas**, *systematic sampling* otomatis menyebar ke semua fakultas secara proporsional – mirip *stratified sampling*.
+Karena kerangka kita **terurut menurut fakultas**, *systematic sampling* otomatis menyebar ke semua fakultas secara proporsional—mirip *stratified sampling*.
 
-**Bahaya periodisitas.** Jika kerangka memiliki pola berulang yang kebetulan sama dengan interval *k* (misalnya daftar transaksi harian yang dipilih setiap 7 hari – selalu jatuh di hari yang sama), sampel sistematik akan **bias**. Periksa urutan kerangka sebelum memakai teknik ini.
-
+**Bahaya periodisitas.** Jika kerangka memiliki pola berulang yang kebetulan sama dengan interval $k$ (misalnya daftar transaksi harian yang dipilih setiap 7 hari—selalu jatuh di hari yang sama), sampel sistematik akan **bias**. Periksa urutan kerangka sebelum memakai teknik ini.
 
 ## Stratified Sampling
 
 Populasi dibagi menjadi kelompok **homogen** yang disebut **strata** (di sini: fakultas), lalu diambil SRS **dari setiap strata**. Dengan **alokasi proporsional**, ukuran sampel tiap strata sebanding dengan ukurannya di populasi:
 
 $$n_h = n \times \frac{N_h}{N}$$
+
 ```{r}
 alokasi <- round(n * jumlah_fak / N)
 alokasi
@@ -285,22 +278,22 @@ idx_str <- unlist(lapply(names(alokasi), function(f)
   sample(which(pop$fakultas == f), alokasi[[f]])))
 sampel_str <- pop[idx_str, ]
 
-table(sampel_str$fakultas)          # komposisi DIJAMIN sesuai populasi
+table(sampel_str$fakultas)
 ```
 
 ```{r}
 mean(sampel_str$pengeluaran)
 ```
 
-
-**Kelebihan:** menjamin setiap strata terwakili dan– jika strata berbeda satu sama lain– **lebih** presisi daripada SRS. **Kelemahan:** butuh informasi strata untuk seluruh kerangka.
+**Kelebihan:** menjamin setiap strata terwakili dan—jika strata berbeda satu sama lain—**lebih** presisi daripada SRS. **Kelemahan:** butuh informasi strata untuk seluruh kerangka.
 
 ## Cluster Sampling
 
 Populasi dibagi menjadi kelompok alami yang disebut **klaster** (di sini: kelas). Beberapa **klaster** dipilih secara acak, lalu **semua** anggota klaster terpilih diamati.
+
 ```{r}
 set.seed(14)
-kelas_terpilih <- sample(unique(pop$kelas), size = 2) # 2 kelas x 50 = 100 mahasiswa 
+kelas_terpilih <- sample(unique(pop$kelas), size = 2)
 kelas_terpilih
 ``` 
 
@@ -317,7 +310,7 @@ mean(sampel_klas$pengeluaran)
 table(sampel_klas$fakultas)
 ```
 
-**Kelebihan:** murah dan praktis– cukup mendatangi 2 kelas, tanpa perlu daftar seluruh mahasiswa. **Kelemahan:** anggota satu klaster cenderung **mirip** satu sama lain, sehingga 100 mahasiswa dari 2 kelas membawa informasi lebih sedikit daripada 100 mahasiswa yang dipilih acak dari seluruh kampus (presisi lebih rendah).
+**Kelebihan:** murah dan praktis—cukup mendatangi 2 kelas, tanpa perlu daftar seluruh mahasiswa. **Kelemahan:** anggota satu klaster cenderung **mirip** satu sama lain, sehingga 100 mahasiswa dari 2 kelas membawa informasi lebih sedikit daripada 100 mahasiswa yang dipilih acak dari seluruh kampus (presisi lebih rendah).
 
 ## Stratified vs Cluster: Jangan Tertukar
 
@@ -346,12 +339,12 @@ knitr::kable(
 
 # Non-probability Sampling
 
-Pada **_non-probability sampling,_** unit dipilih **tidak secara acak**  berdasarkan kemudahan, pertimbangan peneliti, atau kuota. Peluang terpilih setiap unit **tidak diketahui,** sehingga ketidakpastian estimasi **tidak dapat diukur secara sah** dan hasilnya berisiko bias.
+Pada ***non-probability sampling***, unit dipilih **tidak secara acak** berdasarkan kemudahan, pertimbangan peneliti, atau kuota. Peluang terpilih setiap unit **tidak diketahui**, sehingga ketidakpastian estimasi **tidak dapat diukur secara sah** dan hasilnya berisiko bias.
 
 ```{r echo=FALSE}
 tabel_nonprob <- data.frame(
   Teknik = c("***Convenience***", 
-             "***Purposive***\n(*judgmental*)", 
+             "***Purposive*** (*judgmental*)", 
              "***Quota***"),
   Cara_memilih = c("Siapa saja yang **mudah dijangkau**", 
                    "Dipilih berdasarkan **pertimbangan/kriteria** peneliti", 
@@ -371,22 +364,19 @@ knitr::kable(
 )
 ```
 
-Kita simulasikan bahwa convenience sampling dilakukan di **kantin kampus.** Mahasiswa berpengeluaran tinggi lebih sering jajan di kantin, sehingga **lebih mudah dijangkau.**
+Kita simulasikan bahwa *convenience sampling* dilakukan di **kantin kampus**. Mahasiswa berpengeluaran tinggi lebih sering jajan di kantin, sehingga **lebih mudah dijangkau**.
 
 ```{r}
-pop$peluang_kantin <- plogis(-3 + 1.1 * pop$pengeluaran) # makin besar pengeluaran, makin sering ke kantin  
+pop$peluang_kantin <- plogis(-3 + 1.1 * pop$pengeluaran)
 round(tapply(pop$peluang_kantin, pop$fakultas, mean)[names(jumlah_fak)], 2)
 ```
 
 ```{r}
 set.seed(15)
-# Convenience: yang kebetulan ada di kantin
 idx_conv <- sample(1:N, n, prob = pop$peluang_kantin)
 
-# Purposive: peneliti memilih hanya mahasiswa Teknik ("karena paling aktif berorganisasi")
 idx_purp <- sample(which(pop$fakultas == "Teknik"), n)
 
-# Quota: kuota per fakultas proporsional, tetapi diisi dengan siapa yang ada di kantin
 idx_quota <- unlist(lapply(names(alokasi), function(f) {
   kandidat <- which(pop$fakultas == f)
   sample(kandidat, alokasi[[f]], prob = pop$peluang_kantin[kandidat])
@@ -400,15 +390,14 @@ knitr::kable(data.frame(
 ), caption = "Estimasi rata-rata pengeluaran dari sampel non-probabilitas (n = 100)")
 ```
 
-*Convenience* dan *quota* sampling **melebih-lebihkan** pengeluaran (mahasiswa kantin lebih boros), sedangkan *purposive* sampling hanya menggambarkan mahasiswa Teknik. Perhatikan bahwa *quota sampling* sudah memiliki komposisi fakultas yang "benar", tetapi tetap bias karena **di dalam** setiap fakultas yang terpilih adalah pengunjung kantin.
-
+*Convenience* dan *quota* sampling **melebih-lebihkan** pengeluaran (mahasiswa kantin lebih boros), sedangkan *purposive* sampling hanya menggambarkan mahasiswa Teknik. Perhatikan bahwa *quota sampling* sudah memiliki komposisi fakultas yang “benar”, tetapi tetap bias karena **di dalam** setiap fakultas yang terpilih adalah pengunjung kantin.
 
 # Simulasi: Membandingkan Akurasi dan Presisi
 
-Satu sampel bisa saja "beruntung" atau "sial". Untuk menilai sebuah teknik secara adil, kita ulangi setiap teknik **1.000 kali** dan melihat sebaran estimasinya.
+Satu sampel bisa saja “beruntung” atau “sial”. Untuk menilai sebuah teknik secara adil, kita ulangi setiap teknik **1.000 kali** dan melihat sebaran estimasinya.
 
-*   **Akurasi (bias kecil):** rata-rata estimasi mendekati parameter.
-*   **Presisi (sebaran kecil):** estimasi dari sampel ke sampel tidak banyak berubah.
+- **Akurasi (bias kecil):** rata-rata estimasi mendekati parameter.
+- **Presisi (sebaran kecil):** estimasi dari sampel ke sampel tidak banyak berubah.
 
 ```{r}
 est_srs <- function() mean(pop$pengeluaran[sample(1:N, n)])
@@ -477,16 +466,15 @@ par(mar = c(5, 4, 4, 2) + 0.1)
 
 **Interpretasi:**
 
-* Keempat teknik *probability sampling* **tidak bias** – kotaknya berpusat di sekitar garis merah (parameter).
-* ***Stratified*** (dan sistematik pada kerangka yang terurut per fakultas) paling **presisi**, karena variasi antarfakultas “dikunci” oleh desain.
-* ***Cluster*** paling **tidak presisi**: sampel dari 2 kelas bisa saja kebetulan dua kelas Kedokteran (sangat boros) atau dua kelas Sains (hemat).
-* ***Convenience*** dan ***quota* bias** – kotaknya bergeser ke kanan. Bias ini **tidak hilang** meskipun diulang ribuan kali.
-
-
+- Keempat teknik *probability sampling* **tidak bias**—kotaknya berpusat di sekitar garis merah (parameter).
+- ***Stratified*** (dan sistematik pada kerangka yang terurut per fakultas) paling **presisi**, karena variasi antarfakultas “dikunci” oleh desain.
+- ***Cluster*** paling **tidak presisi**: sampel dari 2 kelas bisa saja kebetulan dua kelas Kedokteran (sangat boros) atau dua kelas Sains (hemat).
+- ***Convenience*** dan ***quota* bias**—kotaknya bergeser ke kanan. Bias ini **tidak hilang** meskipun diulang ribuan kali.
 
 ## Memperbesar Sampel Tidak Menyembuhkan Bias
 
-nilah pelajaran *Literary Digest.* Bandingkan SRS kecil dengan convenience sampling besar:
+Inilah pelajaran *Literary Digest*. Bandingkan SRS kecil dengan *convenience sampling* besar:
+
 ```{r}
 set.seed(2028)
 srs_kecil  <- replicate(500, mean(pop$pengeluaran[sample(1:N, 50)]))
@@ -501,16 +489,16 @@ abline(v = mu_pengeluaran, col = "firebrick", lwd = 2, lty = 2)
 ```
 
 ```{r}
-par(mar = c(5,4, 4, 2) +0.1)
-
+par(mar = c(5, 4, 4, 2) + 0.1)
 ```
 
-*Convenience sample* berukuran 800 sangat **presisi** (kotaknya sempit) tetapi **presisi di tempat yang salah**. SRS berukuran 50 kurang presisi, tetapi berpusat di nilai yang benar. Memperbesar sampel hanya mengecilkan **galat acak**, bukan **galat sistematik (bias)**.
+*Convenience sample* berukuran 800 sangat **presisi** (kotaknya sempit), tetapi **presisi di tempat yang salah**. SRS berukuran 50 kurang presisi, tetapi berpusat di nilai yang benar. Memperbesar sampel hanya mengecilkan **galat acak**, bukan **galat sistematik (bias)**.
 
 # Bias dalam Pengumpulan Data
 
 ## Akurasi vs Presisi
-**Bias** adalah kesalahan **sistematik:** estimasi secara konsisten melenceng ke satu arah. Berbeda dengan galat acak yang "saling meniadakan" bila diulang.
+
+**Bias** adalah kesalahan **sistematik:** estimasi secara konsisten melenceng ke satu arah. Berbeda dengan galat acak yang “saling meniadakan” bila diulang.
 
 ```{r}
 set.seed(5)
@@ -525,8 +513,8 @@ papan_target <- function(pusat_x, pusat_y, sebaran, judul) {
 }
 
 par(mfrow = c(2, 2), mar = c(1, 1, 3, 1))
-papan_target(0, 0, 0.3,       "Akurat & Presisi\n(tidak bias, sebaran kecil)")
-papan_target(0, 0, 1.0,       "Akurat, Tidak Presisi\n(tidak bias, sebaran besar)")
+papan_target(0, 0, 0.3,     "Akurat & Presisi\n(tidak bias, sebaran kecil)")
+papan_target(0, 0, 1.0,     "Akurat, Tidak Presisi\n(tidak bias, sebaran besar)")
 papan_target(1.4, 1.2, 0.3, "Tidak Akurat, Presisi\n(bias, sebaran kecil)")
 papan_target(1.2, 1.0, 1.0, "Tidak Akurat & Tidak Presisi")
 ```
@@ -582,7 +570,7 @@ c(Tingkat_respons_persen = round(mean(membalas) * 100, 1),
   Rata_jam_kerja_responden = round(mean(pop$jam_kerja[diundang][membalas]), 2))
 ```
 
-Sampel yang **diundang** mewakili populasi, tetapi **responden** yang membalas tidak — rata-rata jam kerja paruh waktu menjadi **terlalu rendah**. Pengacakan di awal tidak menolong jika tingkat respons rendah dan terkait dengan variabel yang diukur. Cara mengurangi: pengingat (*follow-up*), insentif, dan membandingkan karakteristik responden dengan populasi.
+Sampel yang **diundang** mewakili populasi, tetapi **responden** yang membalas tidak—rata-rata jam kerja paruh waktu menjadi **terlalu rendah**. Pengacakan di awal tidak menolong jika tingkat respons rendah dan terkait dengan variabel yang diukur. Cara mengurangi: pengingat (*follow-up*), insentif, dan membandingkan karakteristik responden dengan populasi.
 
 ### Response Bias
 
@@ -595,16 +583,13 @@ jam_dilaporkan <- round(jam_sebenarnya + rnorm(150, mean = 3, sd = 1.5), 1)
 
 c(Rata_sebenarnya = mean(jam_sebenarnya), Rata_dilaporkan = mean(jam_dilaporkan))
 
-## Rata_sebenarnya Rata_dilaporkan
-##        11.79667        14.57733
-
 plot(jam_sebenarnya, jam_dilaporkan, pch = 16, col = rgb(0.2, 0.4, 0.7, 0.6),
      xlab = "Jam belajar sebenarnya (log aplikasi)", ylab = "Jam belajar yang dilaporkan",
      main = "Response Bias: Hampir Semua Titik di Atas Garis y = x")
 abline(0, 1, col = "firebrick", lwd = 2)
 ```
 
-**Bias susunan kalimat pertanyaan** juga termasuk *response bias:*
+**Bias susunan kalimat pertanyaan** juga termasuk *response bias*:
 
 ```{r echo=FALSE}
 tabel_pertanyaan <- data.frame(
@@ -623,13 +608,11 @@ knitr::kable(
 )
 ```
 
-
 ### Measurement Bias
 
 Dua sensor mengukur kadar TSS (mg/L) sampel air yang sama. Sensor B belum dikalibrasi dan selalu membaca 8 mg/L lebih tinggi.
 
 ```{r}
-
 set.seed(23)
 tss_sebenarnya <- 48
 sensor_A <- round(tss_sebenarnya + rnorm(20, 0, 3), 1)
@@ -645,9 +628,9 @@ knitr::kable(data.frame(
 
 Sensor B tampak “lebih baik” karena pembacaannya konsisten, padahal selalu melenceng. Jika baku mutu TSS adalah 50 mg/L, sensor B akan melaporkan **pelanggaran palsu** secara terus-menerus. Solusinya adalah kalibrasi rutin terhadap standar.
 
-
 # Studi Kasus Komprehensif: Merancang Survei Adopsi QRIS Pedagang Pasar
-**Konteks:** Dinas Koperasi dan UMKM sebuah kabupaten ingin mengetahui proporsi pedagang pasar tradisional yang sudah menerima pembayaran QRIS. Terdapat daftar resmi **1.200 pedagang di 4 pasar**. Anggaran hanya cukup untuk mewawancarai **120 pedagang**. Diketahui pasar di pusat kota jauh lebih "digital" daripada pasar di pinggiran.
+
+**Konteks:** Dinas Koperasi dan UMKM sebuah kabupaten ingin mengetahui proporsi pedagang pasar tradisional yang sudah menerima pembayaran QRIS. Terdapat daftar resmi **1.200 pedagang di 4 pasar**. Anggaran hanya cukup untuk mewawancarai **120 pedagang**. Diketahui pasar di pusat kota jauh lebih “digital” daripada pasar di pinggiran.
 
 ```{r}
 set.seed(404)
@@ -663,7 +646,6 @@ pedagang$blok <- paste(pedagang$pasar, ave(seq_len(1200), pedagang$pasar,
 p_populasi <- mean(pedagang$qris)
 round(tapply(pedagang$qris, pedagang$pasar, mean)[names(jml_pasar)], 3)
 ```
-
 
 ## Langkah 1: Menentukan Komponen Survei
 
@@ -690,12 +672,11 @@ knitr::kable(
 )
 ```
 
-
-## Langkah 2:AlokasidanPengambilanSampel
+## Langkah 2: Alokasi dan Pengambilan Sampel
 
 ```{r}
-n_survei <-120 
-alok_pasar<-round(n_survei * jml_pasar/ sum(jml_pasar)) 
+n_survei <- 120 
+alok_pasar <- round(n_survei * jml_pasar / sum(jml_pasar)) 
 alok_pasar
 ```
 
@@ -707,13 +688,12 @@ sampel_pasar <- pedagang[idx_pasar, ]
 head(sampel_pasar[, c("id", "pasar")], 8)
 ```
 
-
 ```{r}
-p_hat_strata <-mean(sampel_pasar$qris)
+p_hat_strata <- mean(sampel_pasar$qris)
+p_hat_strata
 ```
 
-
-## Langkah 3:Membandingkan dengan Desain Lain
+## Langkah 3: Membandingkan dengan Desain Lain
 
 ```{r}
 set.seed(406)
@@ -742,7 +722,6 @@ knitr::kable(data.frame(
 ), caption = paste0("Perbandingan desain survei (proporsi sebenarnya = ", round(p_populasi, 3), ")"))
 ```
 
-  
 ## Pertanyaan Diskusi dan Jawaban
 
 **1. Mengapa *stratified sampling* menurut pasar adalah pilihan terbaik?**
@@ -759,9 +738,7 @@ Jika biaya perjalanan antarlapak mahal atau kerangka per pedagang tidak tersedia
 
 **4. Bias apa yang masih mungkin muncul meskipun desainnya acak?**
 
-(a) *Undercoverage*: pedagang tidak resmi tidak ada dalam daftar. (b) *Nonresponse*: pedagang yang sibuk menolak diwawancarai. (c) *Response bias*: pedagang mengaku “menerima QRIS” karena merasa diawasi dinas – sebab itu wawancara dilengkapi **observasi** stiker QRIS di lapak.
-
-
+(a) *Undercoverage*: pedagang tidak resmi tidak ada dalam daftar. (b) *Nonresponse*: pedagang yang sibuk menolak diwawancarai. (c) *Response bias*: pedagang mengaku “menerima QRIS” karena merasa diawasi dinas—sebab itu wawancara dilengkapi **observasi** stiker QRIS di lapak.
 
 # Latihan Mandiri
 
@@ -780,7 +757,6 @@ rt$waktu_tempuh <- round(pmax(5, rnorm(3000, rata_tempuh[rt$kecamatan], 12)))
 mu_tempuh <- mean(rt$waktu_tempuh)
 ```
 
-
 ### Tugas 1: Ambil SRS berukuran 150 dan hitung rata-rata waktu tempuhnya
 
 ```{r}
@@ -792,28 +768,35 @@ mean(rt$waktu_tempuh[sample(1:3000, 150)])
 
 ```{r}
 set.seed(2) 
-k_rt <-3000 /150 
-awal <-sample(1:k_rt,1) 
-mean(rt$waktu_tempuh[seq(awal, by= k_rt,length.out= 150)])
+k_rt <- 3000 / 150 
+awal <- sample(1:k_rt, 1) 
+mean(rt$waktu_tempuh[seq(awal, by = k_rt, length.out = 150)])
 ```
 
 ### Tugas 3: Ambil stratified sample proporsional menurut kecamatan
 
 ```{r}
-alok_rt<-round(150*kec/ sum(kec)) 
+alok_rt <- round(150 * kec / sum(kec)) 
 alok_rt
 ```
 
-### Tugas 4: Ambil cluster sample dengan memilih 3RW secara acak
+```{r}
+set.seed(3)
+idx_rt_str <- unlist(lapply(names(alok_rt), function(kc)
+  sample(which(rt$kecamatan == kc), alok_rt[[kc]])))
+mean(rt$waktu_tempuh[idx_rt_str])
+```
+
+### Tugas 4: Ambil cluster sample dengan memilih 3 RW secara acak
 
 ```{r}
 set.seed(4) 
-rw_pilih <-sample(unique(rt$rw),3) 
+rw_pilih <- sample(unique(rt$rw), 3) 
 rw_pilih
 ```
 
 ```{r}
-mean(rt$waktu_tempuh[rt$rw%in% rw_pilih])
+mean(rt$waktu_tempuh[rt$rw %in% rw_pilih])
 ```
 
 ### Tugas 5: Bandingkan keempat teknik dengan simulasi 500 ulangan
@@ -823,7 +806,8 @@ set.seed(5)
 sim_rt <- data.frame(
   SRS = replicate(500, mean(rt$waktu_tempuh[sample(1:3000, 150)])),
   Sistematik = replicate(500, {
-    a <- sample(1:k_rt, 1); mean(rt$waktu_tempuh[seq(a, by = k_rt, length.out = 150)])
+    a <- sample(1:k_rt, 1)
+    mean(rt$waktu_tempuh[seq(a, by = k_rt, length.out = 150)])
   }),
   Stratified = replicate(500, {
     idx <- unlist(lapply(names(alok_rt), function(kc)
@@ -836,13 +820,12 @@ round(rbind(Bias = colMeans(sim_rt) - mu_tempuh, SD = apply(sim_rt, 2, sd)), 2)
 ```
 
 ```{r}
-boxplot(sim_rt,col= "#c7e9c0",ylab= "Estimasirata-ratawaktutempuh(menit)",
-        main = "PerbandinganTeknikSampling (500ulangan)") 
-abline(h =mu_tempuh,col= "firebrick",lwd= 2, lty= 2)
+boxplot(sim_rt, col = "#c7e9c0", ylab = "Estimasi rata-rata waktu tempuh (menit)",
+        main = "Perbandingan Teknik Sampling (500 ulangan)") 
+abline(h = mu_tempuh, col = "firebrick", lwd = 2, lty = 2)
 ```
 
-**Jawaban:** Keempat teknik tidak bias (bias mendekati 0). *Stratified* dan sistematik (kerangka terurut per kecamatan) memiliki SD terkecilk arena waktu tempuh sangat berbeda antar kecamatan. *Cluster* 3RW memiliki SD terbesar– jika kebetulan terpilih RW diPinggiran, estimasinya melonjak.
-
+**Jawaban:** Keempat teknik tidak bias (bias mendekati 0). *Stratified* dan sistematik (kerangka terurut per kecamatan) memiliki SD terkecil karena waktu tempuh sangat berbeda antar kecamatan. *Cluster* 3 RW memiliki SD terbesar—jika kebetulan terpilih RW di Pinggiran, estimasinya melonjak.
 
 ### Tugas 6 (Tantangan): Bias survei di halte pusat kota
 
@@ -854,30 +837,22 @@ est_halte <- replicate(500, mean(rt$waktu_tempuh[sample(which(rt$kecamatan == "P
 c(Rata_estimasi = mean(est_halte), Parameter = mu_tempuh, Bias = mean(est_halte) - mu_tempuh)
 ```
 
-
-**Jawaban:** Estimasi jauh **di bawah parameter** (bias negatif) karena warga pusat kota tinggal dekat dengan tempat aktivitasnya. Kebijakan yang didasarkan pada angka ini akan **meremehkan** beban perjalanan warga pinggiran– persis kelompok yang paling membutuhkan layanan transportasi.
-
+**Jawaban:** Estimasi jauh **di bawah parameter** (bias negatif) karena warga pusat kota tinggal dekat dengan tempat aktivitasnya. Kebijakan yang didasarkan pada angka ini akan **meremehkan** beban perjalanan warga pinggiran—persis kelompok yang paling membutuhkan layanan transportasi.
 
 ## Latihan Tambahan (Self-Check)
+
 Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada komentar kode.
 
 **Soal A.** Tentukan teknik sampling:
 
 (1) Memilih setiap pelanggan ke-50 dari daftar CRM mulai dari nomor acak 17.
-
 (2) Membagi karyawan per departemen lalu mengambil 10% secara acak dari tiap departemen.
-
 (3) Mengundi 5 sekolah dari 80 sekolah, lalu mensurvei semua guru di 5 sekolah itu.
-
 (4) Menyebar kuesioner melalui grup WhatsApp angkatan.
-
 (5) Mewawancarai 8 kepala desa yang dianggap paling memahami konflik lahan.
-
 (6) Mengisi 50 responden laki-laki dan 50 perempuan dari siapa pun yang lewat di mal.
 
-
 ```{r}
-# Kunci jawaban:
 # (1) Systematic    (2) Stratified (proporsional)    (3) Cluster
 # (4) Convenience   (5) Purposive                    (6) Quota
 ```
@@ -885,32 +860,27 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 **Soal B.** Sebuah aplikasi meminta pengguna memberi rating setelah transaksi. Hanya 4% pengguna yang memberi rating, dan rata-ratanya 4,8 dari 5. Bias apa yang paling mungkin? Mengapa?
 
 ```{r}
-# Kunci jawaban:
-# Nonresponse bias (juga disebut voluntary response bias): pengguna yang memberi
-# rating sukarela cenderung yang sangat puas (atau sangat kecewa), tidak mewakili 96%
-# lainnya.
+# Nonresponse bias (voluntary response bias): pengguna yang memberi rating sukarela
+# cenderung yang sangat puas atau sangat kecewa, tidak mewakili 96% lainnya.
 # Rating 4,8 kemungkinan besar terlalu tinggi dibanding kepuasan seluruh pengguna.
 ```
 
-**Soal C.** Dari populasi pop pada praktikum ini, ambil stratified sample berukuran 200 dengan alokasi proporsional menurut fakultas, lalu bandingkan rata-rata pengeluarannya dengan parameter.
+**Soal C.** Dari populasi `pop` pada praktikum ini, ambil *stratified sample* berukuran 200 dengan alokasi proporsional menurut fakultas, lalu bandingkan rata-rata pengeluarannya dengan parameter.
 
 ```{r}
+set.seed(7)
 alok200 <- round(200 * jumlah_fak / N)
 idx200  <- unlist(lapply(names(alok200), function(f)
   sample(which(pop$fakultas == f), alok200[[f]])))
 c(Estimasi = mean(pop$pengeluaran[idx200]), Parameter = mu_pengeluaran)
 ```
 
-**Soal D**. Sebuah studi menemukan bahwa pengguna yang berlangganan fitur premium berbelanja 40% lebih banyak. Manajer menyimpulkan: “Fitur premium membuat pengguna berbelanja lebih banyak.” Kritik kesimpulan ini dan usulkan desain yang lebih baik
+**Soal D.** Sebuah studi menemukan bahwa pengguna yang berlangganan fitur premium berbelanja 40% lebih banyak. Manajer menyimpulkan: “Fitur premium membuat pengguna berbelanja lebih banyak.” Kritik kesimpulan ini dan usulkan desain yang lebih baik.
 
 ```{r}
-# Kunci jawaban:
-# Studi ini observasional: pengguna MEMILIH SENDIRI berlangganan premium.
-# Pengguna yang memang sudah gemar berbelanja lebih mungkin berlangganan
-# (confounding / self-selection).
-# Desain lebih baik: eksperimen (uji A/B) -- acak sebagian pengguna untuk menerima
-# uji coba premium gratis, lalu bandingkan belanja kelompok perlakuan dan kontrol.
-
+# Studi observasional: pengguna memilih sendiri berlangganan premium.
+# Pengguna yang gemar berbelanja lebih mungkin berlangganan (confounding / self-selection).
+# Desain lebih baik: eksperimen (uji A/B) dengan mengacak pengguna ke kelompok perlakuan dan kontrol.
 ```
 
 # Kesalahan Umum dalam Pengumpulan dan Sampling Data
@@ -927,10 +897,9 @@ c(Estimasi = mean(pop$pengeluaran[idx200]), Parameter = mu_pengeluaran)
 10. **Menganggap alat ukur yang konsisten pasti benar** – presisi tidak sama dengan akurasi; kalibrasi alat secara rutin.
 11. **Tidak mendokumentasikan metode sampling** – pembaca tidak dapat menilai sejauh mana hasil dapat digeneralisasi.
 
-
 # Cheat Sheet: Fungsi R yang Digunakan
 
-```{r}
+```{r echo=FALSE}
 knitr::kable(
   data.frame(
     Fungsi = c(
@@ -977,12 +946,11 @@ knitr::kable(
   escape = FALSE,
   caption = "Cheat Sheet: Fungsi R yang Digunakan"
 )
-
 ```
 
 # Glosarium Istilah
 
-```{r}
+```{r echo=FALSE}
 knitr::kable(
   data.frame(
     Istilah = c(
@@ -1038,31 +1006,24 @@ knitr::kable(
   ),
   caption = "Glosarium Istilah"
 )
-
 ```
 
 # Rangkuman dan Kesimpulan
 
-1. **Cara data dikumpulkan menentukan kesimpulan yang boleh ditarik.** Hanya **eksperimen** dengan pengacakan yang kuat untuk menyimpulkan sebab-akibat; studi observasional rentan *confounding.*
-
+1. **Cara data dikumpulkan menentukan kesimpulan yang boleh ditarik.** Hanya **eksperimen** dengan pengacakan yang kuat untuk menyimpulkan sebab-akibat; studi observasional rentan *confounding*.
 2. **Kerangka sampel** harus mencakup populasi; *undercoverage* tidak dapat diperbaiki oleh teknik sampling apa pun.
-
 3. ***Probability sampling*** *(simple random, systematic, stratified, cluster)* menghasilkan estimasi **tidak bias** dan memungkinkan pengukuran ketidakpastian. *Stratified* unggul dalam presisi; *cluster* unggul dalam efisiensi biaya.
-
 4. ***Non-probability sampling*** berguna untuk eksplorasi, tetapi hasilnya **tidak dapat digeneralisasi** secara sah.
+5. **Bias adalah galat sistematik** yang tidak hilang dengan memperbesar sampel. Waspadai *sampling bias, nonresponse bias, response bias,* dan *measurement bias* di setiap tahap.
+6. **Akurasi dan presisi berbeda:** alat atau sampel yang konsisten belum tentu benar.
 
-5. **Bias adalah galat sistematik** yang tidak hilang dengan memperbesar sampel. Waspadai *sampling bias, nonresponse bias, response bias,* dan *measurement* bias di setiap tahap.
-
-6. **Akurasi dan presisi berbeda:** alat atau sampel yang konsisten belum tentu benar. **Jembatan ke sesi berikutnya:** setelah data terkumpul dengan benar, Pertemuan 4 membahas cara **menyajikannya** – tabel frekuensi, frekuensi relatif dan kumulatif, serta visualisasi (diagram batang, diagram lingkaran, histogram, *stem-and-leaf*) beserta prinsip visualisasi yang jujur.
+**Jembatan ke sesi berikutnya:** setelah data terkumpul dengan benar, Pertemuan 4 membahas cara **menyajikannya**—tabel frekuensi, frekuensi relatif dan kumulatif, serta visualisasi (diagram batang, diagram lingkaran, histogram, *stem-and-leaf*) beserta prinsip visualisasi yang jujur.
 
 # Referensi Pendukung
 
-Materi ini merangkum topik pengumpulan data dan teknik sampling (data collection and sampling methods) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:
+Materi ini merangkum topik pengumpulan data dan teknik sampling (*data collection and sampling methods*) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:
 
-* Modul/slide perkuliahan “Introduction to Statistics (SDT-1102)” – Pertemuan 3: Pengumpulan dan Sampling Data.
-
-* Squire, P. (1988). Why the 1936 Literary Digest Poll Failed. Public Opinion Quarterly, 52(1), 125–133.
-
-* Lohr, S. L. Sampling: Design and Analysis. CRC Press (bab pendahuluan, stratified, dan cluster sampling).
-
-* Dokumentasi resmi R: ?sample, ?seq, ?replicate, ?tapply, ?ave (dapat diakses langsung di R/RStudio).
+- Modul/slide perkuliahan “Introduction to Statistics (SDT-1102)” – Pertemuan 3: Pengumpulan dan Sampling Data.
+- Squire, P. (1988). *Why the 1936 Literary Digest Poll Failed*. Public Opinion Quarterly, 52(1), 125–133.
+- Lohr, S. L. *Sampling: Design and Analysis*. CRC Press (bab pendahuluan, stratified, dan cluster sampling).
+- Dokumentasi resmi R: `?sample`, `?seq`, `?replicate`, `?tapply`, `?ave` (dapat diakses langsung di R/RStudio).

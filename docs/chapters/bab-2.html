@@ -6,8 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Arjuna Agustrimono Sitompul">
+<meta name="dcterms.date" content="2026-11-29">
+<meta name="description" content="Deskripsi singkat tentang buku">
 
-<title>bab-2 – Pengantar Statistika</title>
+<title>2&nbsp; Jenis Data dan Skala Pengukuran – Pengantar Statistika</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +28,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -81,6 +119,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -92,7 +131,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/bab-2.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">bab-2.html</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/bab-2.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Jenis Data dan Skala Pengukuran</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -131,13 +170,13 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/bab-1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">bab-1.html</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Data dan Statistika</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/bab-2.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">bab-2.html</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Jenis Data dan Skala Pengukuran</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -199,17 +238,1864 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Daftar Isi</h2>
+   
+  <ul>
+  <li><a href="#jenis-data" id="toc-jenis-data" class="nav-link active" data-scroll-target="#jenis-data"><span class="header-section-number">2.1</span> Jenis Data</a>
+  <ul class="collapse">
+  <li><a href="#kualitatif-vs-kuantitatif" id="toc-kualitatif-vs-kuantitatif" class="nav-link" data-scroll-target="#kualitatif-vs-kuantitatif"><span class="header-section-number">2.1.1</span> Kualitatif vs Kuantitatif</a></li>
+  <li><a href="#kuantitatif-diskrit-vs-kontinu" id="toc-kuantitatif-diskrit-vs-kontinu" class="nav-link" data-scroll-target="#kuantitatif-diskrit-vs-kontinu"><span class="header-section-number">2.1.2</span> Kuantitatif Diskrit vs Kontinu</a></li>
+  <li><a href="#pohon-klasifikasi-data" id="toc-pohon-klasifikasi-data" class="nav-link" data-scroll-target="#pohon-klasifikasi-data"><span class="header-section-number">2.1.3</span> Pohon Klasifikasi Data</a></li>
+  </ul></li>
+  <li><a href="#sumber-data" id="toc-sumber-data" class="nav-link" data-scroll-target="#sumber-data"><span class="header-section-number">2.2</span> Sumber Data</a>
+  <ul class="collapse">
+  <li><a href="#data-primer-vs-sekunder" id="toc-data-primer-vs-sekunder" class="nav-link" data-scroll-target="#data-primer-vs-sekunder"><span class="header-section-number">2.2.1</span> Data Primer vs Sekunder</a></li>
+  <li><a href="#menjelajahi-data-sekunder-di-r" id="toc-menjelajahi-data-sekunder-di-r" class="nav-link" data-scroll-target="#menjelajahi-data-sekunder-di-r"><span class="header-section-number">2.2.2</span> Menjelajahi Data Sekunder di R</a></li>
+  <li><a href="#mensimulasikan-data-primer" id="toc-mensimulasikan-data-primer" class="nav-link" data-scroll-target="#mensimulasikan-data-primer"><span class="header-section-number">2.2.3</span> Mensimulasikan Data Primer</a></li>
+  </ul></li>
+  <li><a href="#skala-pengukuran" id="toc-skala-pengukuran" class="nav-link" data-scroll-target="#skala-pengukuran"><span class="header-section-number">2.3</span> Skala Pengukuran</a>
+  <ul class="collapse">
+  <li><a href="#operasi-yang-sah-untuk-tiap-skala" id="toc-operasi-yang-sah-untuk-tiap-skala" class="nav-link" data-scroll-target="#operasi-yang-sah-untuk-tiap-skala"><span class="header-section-number">2.3.1</span> Operasi yang Sah untuk Tiap Skala</a></li>
+  <li><a href="#nominal-angka-hanya-sebagai-label" id="toc-nominal-angka-hanya-sebagai-label" class="nav-link" data-scroll-target="#nominal-angka-hanya-sebagai-label"><span class="header-section-number">2.3.2</span> Nominal: Angka Hanya Sebagai Label</a></li>
+  <li><a href="#ordinal-berurutan-jarak-tidak-pasti" id="toc-ordinal-berurutan-jarak-tidak-pasti" class="nav-link" data-scroll-target="#ordinal-berurutan-jarak-tidak-pasti"><span class="header-section-number">2.3.3</span> Ordinal: Berurutan, Jarak Tidak Pasti</a></li>
+  <li><a href="#interval-selisih-bermakna-rasio-tidak" id="toc-interval-selisih-bermakna-rasio-tidak" class="nav-link" data-scroll-target="#interval-selisih-bermakna-rasio-tidak"><span class="header-section-number">2.3.4</span> Interval: Selisih Bermakna, Rasio Tidak</a></li>
+  <li><a href="#rasio-semua-operasi-sah" id="toc-rasio-semua-operasi-sah" class="nav-link" data-scroll-target="#rasio-semua-operasi-sah"><span class="header-section-number">2.3.5</span> Rasio: Semua Operasi Sah</a></li>
+  <li><a href="#menentukan-skala-tiga-pertanyaan-berurutan" id="toc-menentukan-skala-tiga-pertanyaan-berurutan" class="nav-link" data-scroll-target="#menentukan-skala-tiga-pertanyaan-berurutan"><span class="header-section-number">2.3.6</span> Menentukan Skala: Tiga Pertanyaan Berurutan</a></li>
+  </ul></li>
+  <li><a href="#skala-dan-tipe-data-di-r" id="toc-skala-dan-tipe-data-di-r" class="nav-link" data-scroll-target="#skala-dan-tipe-data-di-r"><span class="header-section-number">2.4</span> Skala dan Tipe Data di R</a>
+  <ul class="collapse">
+  <li><a href="#memetakan-skala-ke-tipe-data" id="toc-memetakan-skala-ke-tipe-data" class="nav-link" data-scroll-target="#memetakan-skala-ke-tipe-data"><span class="header-section-number">2.4.1</span> Memetakan Skala ke Tipe Data</a></li>
+  <li><a href="#urutan-level-yang-keliru" id="toc-urutan-level-yang-keliru" class="nav-link" data-scroll-target="#urutan-level-yang-keliru"><span class="header-section-number">2.4.2</span> Urutan Level yang Keliru</a></li>
+  <li><a href="#jebakan-mengonversi-factor-berisi-angka" id="toc-jebakan-mengonversi-factor-berisi-angka" class="nav-link" data-scroll-target="#jebakan-mengonversi-factor-berisi-angka"><span class="header-section-number">2.4.3</span> Jebakan: Mengonversi Factor Berisi Angka</a></li>
+  <li><a href="#jebakan-angka-tersimpan-sebagai-teks" id="toc-jebakan-angka-tersimpan-sebagai-teks" class="nav-link" data-scroll-target="#jebakan-angka-tersimpan-sebagai-teks"><span class="header-section-number">2.4.4</span> Jebakan: Angka Tersimpan sebagai Teks</a></li>
+  </ul></li>
+  <li><a href="#struktur-dataset" id="toc-struktur-dataset" class="nav-link" data-scroll-target="#struktur-dataset"><span class="header-section-number">2.5</span> Struktur Dataset</a>
+  <ul class="collapse">
+  <li><a href="#observasi-variabel-feature-dan-target" id="toc-observasi-variabel-feature-dan-target" class="nav-link" data-scroll-target="#observasi-variabel-feature-dan-target"><span class="header-section-number">2.5.1</span> Observasi, Variabel, Feature, dan Target</a></li>
+  <li><a href="#tidy-data" id="toc-tidy-data" class="nav-link" data-scroll-target="#tidy-data"><span class="header-section-number">2.5.2</span> Tidy Data</a></li>
+  <li><a href="#format-wide-vs-long" id="toc-format-wide-vs-long" class="nav-link" data-scroll-target="#format-wide-vs-long"><span class="header-section-number">2.5.3</span> Format Wide vs Long</a></li>
+  </ul></li>
+  <li><a href="#studi-kasus-komprehensif-membersihkan-data-pelanggan" id="toc-studi-kasus-komprehensif-membersihkan-data-pelanggan" class="nav-link" data-scroll-target="#studi-kasus-komprehensif-membersihkan-data-pelanggan"><span class="header-section-number">2.6</span> Studi Kasus Komprehensif: Membersihkan Data Pelanggan</a>
+  <ul class="collapse">
+  <li><a href="#langkah-1-klasifikasi-setiap-variabel" id="toc-langkah-1-klasifikasi-setiap-variabel" class="nav-link" data-scroll-target="#langkah-1-klasifikasi-setiap-variabel"><span class="header-section-number">2.6.1</span> Langkah 1: Klasifikasi Setiap Variabel</a></li>
+  <li><a href="#langkah-2-mengonversi-ke-tipe-yang-tepat" id="toc-langkah-2-mengonversi-ke-tipe-yang-tepat" class="nav-link" data-scroll-target="#langkah-2-mengonversi-ke-tipe-yang-tepat"><span class="header-section-number">2.6.2</span> Langkah 2: Mengonversi ke Tipe yang Tepat</a></li>
+  <li><a href="#langkah-3-ringkasan-yang-sesuai-skala" id="toc-langkah-3-ringkasan-yang-sesuai-skala" class="nav-link" data-scroll-target="#langkah-3-ringkasan-yang-sesuai-skala"><span class="header-section-number">2.6.3</span> Langkah 3: Ringkasan yang Sesuai Skala</a></li>
+  <li><a href="#langkah-4-memisahkan-feature-dan-target" id="toc-langkah-4-memisahkan-feature-dan-target" class="nav-link" data-scroll-target="#langkah-4-memisahkan-feature-dan-target"><span class="header-section-number">2.6.4</span> Langkah 4: Memisahkan Feature dan Target</a></li>
+  <li><a href="#pertanyaan-diskusi-dan-jawaban" id="toc-pertanyaan-diskusi-dan-jawaban" class="nav-link" data-scroll-target="#pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">2.6.5</span> Pertanyaan Diskusi dan Jawaban</a></li>
+  </ul></li>
+  <li><a href="#latihan-mandiri" id="toc-latihan-mandiri" class="nav-link" data-scroll-target="#latihan-mandiri"><span class="header-section-number">2.7</span> Latihan Mandiri</a>
+  <ul class="collapse">
+  <li><a href="#latihan-utama-dataset-airquality" id="toc-latihan-utama-dataset-airquality" class="nav-link" data-scroll-target="#latihan-utama-dataset-airquality"><span class="header-section-number">2.7.1</span> Latihan Utama: Dataset airquality</a></li>
+  <li><a href="#latihan-tambahan-self-check" id="toc-latihan-tambahan-self-check" class="nav-link" data-scroll-target="#latihan-tambahan-self-check"><span class="header-section-number">2.7.2</span> Latihan Tambahan (Self-Check)</a></li>
+  </ul></li>
+  <li><a href="#kesalahan-umum-dalam-jenis-data-dan-skala-pengukuran" id="toc-kesalahan-umum-dalam-jenis-data-dan-skala-pengukuran" class="nav-link" data-scroll-target="#kesalahan-umum-dalam-jenis-data-dan-skala-pengukuran"><span class="header-section-number">2.8</span> Kesalahan Umum dalam Jenis Data dan Skala Pengukuran</a></li>
+  <li><a href="#cheat-sheet-fungsi-r-yang-digunakan" id="toc-cheat-sheet-fungsi-r-yang-digunakan" class="nav-link" data-scroll-target="#cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">2.9</span> Cheat Sheet: Fungsi R yang Digunakan</a></li>
+  <li><a href="#glosarium-istilah" id="toc-glosarium-istilah" class="nav-link" data-scroll-target="#glosarium-istilah"><span class="header-section-number">2.10</span> Glosarium Istilah</a></li>
+  <li><a href="#rangkuman-dan-kesimpulan" id="toc-rangkuman-dan-kesimpulan" class="nav-link" data-scroll-target="#rangkuman-dan-kesimpulan"><span class="header-section-number">2.11</span> Rangkuman dan Kesimpulan</a></li>
+  <li><a href="#referensi-pendukung" id="toc-referensi-pendukung" class="nav-link" data-scroll-target="#referensi-pendukung"><span class="header-section-number">2.12</span> Referensi Pendukung</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/pakardata1/ebook-template-quarto.git/edit/main/chapters/bab-2.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pakardata1/ebook-template-quarto.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Jenis Data dan Skala Pengukuran</span></h1>
+<p class="subtitle lead">Practicum 02: Fundamental Statistics</p>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Penulis</div>
+    <div class="quarto-title-meta-contents">
+             <p>Arjuna Agustrimono Sitompul </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Diterbitkan</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">29 November 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
 
 
+</header>
 
+
+<div style="text-align:center;">
+<img class="zoom-img" src="../arjuna.jpg" style="width:250px;height:250px;border-radius:50%;
+            border:2px solid #2c3e50;
+            display:block;margin:auto;">
+<h3 class="zoom-text anchored" style="margin-top:12px;">
+Arjuna Agustrimono Sitompul
+</h3>
+<p style="text-align:center;font-size:14px;margin-top:3px;">
+<a class="zoom-link" href="https://www.linkedin.com/in/arjuna-agustrimono-sitompul-0543b1427" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;"> <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/174/174857.png" style="width:16px;height:16px;vertical-align:middle;"> LinkedIn </a> <span style="margin:0 6px;">|</span> <a class="zoom-link" href="https://github.com/rendy-cell" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;"> <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/25/25231.png" style="width:16px;height:16px;vertical-align:middle;"> GitHub </a> <span style="margin:0 6px;">|</span> <a class="zoom-link" href="mailto:arjunaastpl13.com@gmail.com" style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;"> <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/732/732200.png" style="width:16px;height:16px;vertical-align:middle;"> Email </a>
+</p>
+<p class="zoom-text" style="max-width:520px;margin:10px auto;text-align:center;
+          font-size:13.8px;line-height:1.5;color:#333;">
+Mahasiswa <strong>Sains Data </strong> di <strong>Institut Teknologi Sains Bandung (ITSB)</strong>, <br>Aktif mempelajari analisis statistik, dan mengasah keterampilan analitikal untuk menjadi <strong>Professional Data Analyst</strong>
+</p>
+</div>
+<hr>
+<section id="jenis-data" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="jenis-data"><span class="header-section-number">2.1</span> Jenis Data</h2>
+<section id="kualitatif-vs-kuantitatif" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="kualitatif-vs-kuantitatif"><span class="header-section-number">2.1.1</span> Kualitatif vs Kuantitatif</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Jenis</th>
+<th style="text-align: left;">Definisi</th>
+<th style="text-align: left;">Contoh</th>
+<th style="text-align: left;">Ringkasan yang tepat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Kualitatif</strong> (<em>kategorik</em>)</td>
+<td style="text-align: left;"><em>Data berupa</em> <strong>label,kategori, atau atribut</strong></td>
+<td style="text-align: left;"><em>Metode pembayaran,golongan darah,tingkat pendidikan</em></td>
+<td style="text-align: left;"><em>Frekuensi, persentase,modus</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Kuantitatif</strong> (<em>numerik</em>)</td>
+<td style="text-align: left;"><em>Data berupa</em> <strong>angka hasil menghitung atau mengukur</strong> <em>yang bermakna secara aritmetika</em></td>
+<td style="text-align: left;"><em>Jumlah transaksi,berat badan, lama menonton</em></td>
+<td style="text-align: left;"><em>Mean, median,simpangan baku, dsb.</em></td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>metode_bayar <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"QRIS"</span>, <span class="st">"Tunai"</span>, <span class="st">"QRIS"</span>, <span class="st">"Debit"</span>, <span class="st">"QRIS"</span>, <span class="st">"E-Wallet"</span>, <span class="st">"Tunai"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>nominal_trx <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">25000</span>, <span class="dv">18000</span>, <span class="dv">42500</span>, <span class="dv">150000</span>, <span class="dv">12000</span>, <span class="dv">67000</span>, <span class="dv">30000</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(metode_bayar) <span class="co"># kualitatif -&gt; dihitung frekuensinya</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>metode_bayar
+   Debit E-Wallet     QRIS    Tunai 
+       1        1        3        2 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.table</span>(<span class="fu">table</span>(metode_bayar))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>metode_bayar
+    Debit  E-Wallet      QRIS     Tunai 
+0.1428571 0.1428571 0.4285714 0.2857143 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(nominal_trx) <span class="co"># kuantitatif -&gt; dapat dirata-ratakan</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 49214.29</code></pre>
+</div>
+</div>
+</section>
+<section id="kuantitatif-diskrit-vs-kontinu" class="level3" data-number="2.1.2">
+<h3 data-number="2.1.2" class="anchored" data-anchor-id="kuantitatif-diskrit-vs-kontinu"><span class="header-section-number">2.1.2</span> Kuantitatif Diskrit vs Kontinu</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Jenis</th>
+<th style="text-align: left;">Ciri</th>
+<th style="text-align: left;">Contoh</th>
+<th style="text-align: left;">Cara memperoleh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Diskrit</strong></td>
+<td style="text-align: left;"><em>Nilai</em> <strong>terhitung</strong> <em>(biasanya bilangan bulat); ada “celah” di antara nilai yang mungkin</em></td>
+<td style="text-align: left;"><em>Jumlah anak, jumlah transaksi, jumlah mahasiswa yang hadir</em></td>
+<td style="text-align: left;"><strong>Menghitung</strong> <em>(counting)</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Kontinu</strong></td>
+<td style="text-align: left;"><em>Nilai dapat berada</em> <strong>dimana saja</strong> <em>dalam suatu rentang,dibatasi hanya oleh ketelitian alat</em></td>
+<td style="text-align: left;"><em>Tinggi badan, waktu tempuh, suhu, kadar TSS air</em></td>
+<td style="text-align: left;"><strong>Mengukur</strong> <em>(measuring)</em></td>
+</tr>
+</tbody>
+</table>
+<p>Pertanyaan praktis untuk membedakan: <strong>“Apakah nilai 2,5 masuk akal?”</strong> Jumlah anak 2,5 tidak mungkin (diskrit), tetapi waktu tempuh 2,5 jam masuk akal (kontinu).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>jumlah_anak <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>L, <span class="dv">2</span>L, <span class="dv">1</span>L, <span class="dv">3</span>L, <span class="dv">2</span>L) <span class="co"># L -&gt; integer (bilangan bulat)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>waktu_jam <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.25</span>, <span class="fl">2.5</span>, <span class="fl">0.75</span>, <span class="fl">3.1</span>, <span class="fl">1.8</span>) <span class="co"># numeric (bilangan desimal)</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(jumlah_anak); <span class="fu">class</span>(waktu_jam)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "integer"</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "numeric"</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Memeriksa apakah semua nilai bilangan bulat</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>semua_bulat <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">all</span>(x <span class="sc">==</span> <span class="fu">round</span>(x))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">jumlah_anak =</span> <span class="fu">semua_bulat</span>(jumlah_anak), <span class="at">waktu_jam =</span> <span class="fu">semua_bulat</span>(waktu_jam))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>jumlah_anak   waktu_jam 
+       TRUE       FALSE </code></pre>
+</div>
+</div>
+<p><strong>Pembulatan tidak mengubah jenis data.</strong> Usia yang dicatat “21 tahun” tetap <strong>kontinu,</strong> karena usia sebenarnya terus bertambah; bilangan bulat hanya akibat cara pencatatan. Sebaliknya, uang (Rp) secara teknis diskrit (satuan terkecil rupiah), tetapi karena rentangnya sangat besar, dalam praktik <strong>diperlakukan sebagai kontinu.</strong></p>
+<p>Perbedaan diskrit-kontinu memengaruhi grafik yang tepat (Pertemuan 4): data diskrit dengan sedikit nilai cocok dengan diagram batang per nilai, data kontinu dengan histogram.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">21</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>anak <span class="ot">&lt;-</span> <span class="fu">rpois</span>(<span class="dv">200</span>, <span class="at">lambda =</span> <span class="dv">2</span>) <span class="co"># diskrit</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>tempuh <span class="ot">&lt;-</span> <span class="fu">rgamma</span>(<span class="dv">200</span>, <span class="at">shape =</span> <span class="dv">4</span>, <span class="at">rate =</span> <span class="dv">2</span>) <span class="co"># kontinu (jam)</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">table</span>(anak), <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="at">main =</span> <span class="st">"Diskrit: Jumlah Anak"</span>, <span class="at">xlab =</span> <span class="st">"Jumlah anak"</span>, <span class="at">ylab =</span> <span class="st">"Frekuensi"</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(tempuh, <span class="at">breaks =</span> <span class="dv">15</span>, <span class="at">col =</span> <span class="st">"#DD8452"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="at">main =</span> <span class="st">"Kontinu: Waktu Tempuh"</span>, <span class="at">xlab =</span> <span class="st">"Jam"</span>, <span class="at">ylab =</span> <span class="st">"Frekuensi"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-2_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="pohon-klasifikasi-data" class="level3" data-number="2.1.3">
+<h3 data-number="2.1.3" class="anchored" data-anchor-id="pohon-klasifikasi-data"><span class="header-section-number">2.1.3</span> Pohon Klasifikasi Data</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tingkat 1</th>
+<th style="text-align: left;">Tingkat 2</th>
+<th style="text-align: left;">Skala yang mungkin</th>
+<th style="text-align: left;">Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><em>Kualitatif</em></td>
+<td style="text-align: left;"><em>Tanpa urutan</em></td>
+<td style="text-align: left;"><em>Nominal</em></td>
+<td style="text-align: left;"><em>Provinsi, merek ponsel</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>Kualitatif</em></td>
+<td style="text-align: left;"><em>Berurutan</em></td>
+<td style="text-align: left;"><em>Ordinal</em></td>
+<td style="text-align: left;"><em>Tingkat pendidikan,peringkat hotel</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>Kuantitatif</em></td>
+<td style="text-align: left;"><em>Diskrit</em></td>
+<td style="text-align: left;"><em>Rasio (umumnya)</em></td>
+<td style="text-align: left;"><em>Jumlah kunjungan</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>Kuantitatif</em></td>
+<td style="text-align: left;"><em>Kontinu</em></td>
+<td style="text-align: left;"><em>Interval atau rasio</em></td>
+<td style="text-align: left;"><em>Suhu °C (interval),berat (rasio)</em></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="sumber-data" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sumber-data"><span class="header-section-number">2.2</span> Sumber Data</h2>
+<section id="data-primer-vs-sekunder" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="data-primer-vs-sekunder"><span class="header-section-number">2.2.1</span> Data Primer vs Sekunder</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Aspek</th>
+<th style="text-align: left;">Data Primer</th>
+<th style="text-align: left;">Data Sekunder</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Pengumpul</strong></td>
+<td style="text-align: left;"><em>Dikumpulkan</em> <strong>sendiri</strong> <em>oleh peneliti untuk tujuan penelitiannya</em></td>
+<td style="text-align: left;"><em>Dikumpulkan</em> <strong>pihak lain</strong> <em>untuk tujuan lain, lalu dipakai ulang</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Contoh</strong></td>
+<td style="text-align: left;"><em>Kuesioner kepuasan yang Anda sebar; pengukuran sampel air di lapangan</em></td>
+<td style="text-align: left;"><em>Data BPS, laporan keuangan emiten, dataset Kaggle, log transaksi perusahaan</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Kelebihan</strong></td>
+<td style="text-align: left;"><em>Sesuai kebutuhan; definisi variabel dan metode diketahui persis</em></td>
+<td style="text-align: left;"><em>Murah, cepat, sering berukuran besar dan mencakup periode panjang</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Kelemahan</strong></td>
+<td style="text-align: left;"><em>Mahal, lama, butuh desain yang cermat</em></td>
+<td style="text-align: left;"><em>Definisi variabel mungkin tidak sesuai; kualitas dan cara pengumpulan harus diverifikasi</em></td>
+</tr>
+</tbody>
+</table>
+<p>Dalam <em>data science,</em> sebagian besar pekerjaan memakai data <strong>sekunder</strong> (misalnya data transaksi yang tercatat otomatis). Karena kita tidak mengumpulkannya sendiri, <strong>metadata</strong> keterangan tentang arti tiap variabel, satuan, kode, periode, dan cara pengumpulan menjadi sangat penting.</p>
+</section>
+<section id="menjelajahi-data-sekunder-di-r" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="menjelajahi-data-sekunder-di-r"><span class="header-section-number">2.2.2</span> Menjelajahi Data Sekunder di R</h3>
+<p>R menyediakan banyak dataset sekunder bawaan beserta dokumentasinya. Contohnya airquality: pengukuran kualitas udara harian di New York (Mei–September 1973).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(airquality)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   153 obs. of  6 variables:
+ $ Ozone  : int  41 36 12 18 NA 28 23 19 8 NA ...
+ $ Solar.R: int  190 118 149 313 NA NA 299 99 19 194 ...
+ $ Wind   : num  7.4 8 12.6 11.5 14.3 14.9 8.6 13.8 20.1 8.6 ...
+ $ Temp   : int  67 72 74 62 56 66 65 59 61 69 ...
+ $ Month  : int  5 5 5 5 5 5 5 5 5 5 ...
+ $ Day    : int  1 2 3 4 5 6 7 8 9 10 ...</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(airquality)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Ozone Solar.R Wind Temp Month Day
+1    41     190  7.4   67     5   1
+2    36     118  8.0   72     5   2
+3    12     149 12.6   74     5   3
+4    18     313 11.5   62     5   4
+5    NA      NA 14.3   56     5   5
+6    28      NA 14.9   66     5   6</code></pre>
+</div>
+</div>
+<p>Tanpa membaca dokumentasi (?airquality), kita tidak tahu bahwa Ozone diukur dalam <strong>ppb,</strong>Temp dalam <strong>°F</strong> (bukan °C), dan Month dikodekan 5–9 untuk Mei–September. Inilah pentingnya metadata.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>metadata_airquality <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="at">Variabel =</span> <span class="fu">names</span>(airquality),</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="at">Keterangan =</span> <span class="fu">c</span>(<span class="st">"Rata-rata ozon 13.00-15.00"</span>, <span class="st">"Radiasi matahari 08.00-12.00"</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="st">"Rata-rata kecepatan angin 07.00-10.00"</span>, <span class="st">"Suhu maksimum harian"</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="st">"Bulan pengamatan"</span>, <span class="st">"Tanggal pengamatan"</span>),</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="at">Satuan =</span> <span class="fu">c</span>(<span class="st">"ppb"</span>, <span class="st">"Langley"</span>, <span class="st">"mil/jam"</span>, <span class="st">"°F"</span>, <span class="st">"Kode 5-9 (Mei-Sep)"</span>, <span class="st">"1-31"</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(metadata_airquality, <span class="at">caption =</span> <span class="st">"Kamus Data (Data Dictionary) airquality"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Kamus Data (Data Dictionary) airquality</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variabel</th>
+<th style="text-align: left;">Keterangan</th>
+<th style="text-align: left;">Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ozone</td>
+<td style="text-align: left;">Rata-rata ozon 13.00-15.00</td>
+<td style="text-align: left;">ppb</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Solar.R</td>
+<td style="text-align: left;">Radiasi matahari 08.00-12.00</td>
+<td style="text-align: left;">Langley</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wind</td>
+<td style="text-align: left;">Rata-rata kecepatan angin 07.00-10.00</td>
+<td style="text-align: left;">mil/jam</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Temp</td>
+<td style="text-align: left;">Suhu maksimum harian</td>
+<td style="text-align: left;">°F</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Month</td>
+<td style="text-align: left;">Bulan pengamatan</td>
+<td style="text-align: left;">Kode 5-9 (Mei-Sep)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Day</td>
+<td style="text-align: left;">Tanggal pengamatan</td>
+<td style="text-align: left;">1-31</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(airquality)) <span class="co"># data sekunder sering memiliki nilai hilang (NA)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Ozone Solar.R    Wind    Temp   Month     Day 
+     37       7       0       0       0       0 </code></pre>
+</div>
+</div>
+</section>
+<section id="mensimulasikan-data-primer" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="mensimulasikan-data-primer"><span class="header-section-number">2.2.3</span> Mensimulasikan Data Primer</h3>
+<p>Data primer biasanya berasal dari formulir atau kuesioner yang Anda rancang. Contoh: hasil formulir <em>online</em> yang diekspor ke CSV. Di sini isi CSV kita tulis langsung sebagai teks.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>csv_survei <span class="ot">&lt;-</span> <span class="st">"responden,usia,jenis_kelamin,pendidikan,kepuasan,pengeluaran_bulanan</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="st">R01,23,P,S1,Puas,1250000</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="st">R02,31,L,SMA,Sangat Puas,980000</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="st">R03,27,P,S2,Netral,2100000</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="st">R04,45,L,S1,Tidak Puas,1750000</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="st">R05,19,P,SMA,Puas,650000</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="st">R06,38,L,D3,Sangat Tidak Puas,1400000"</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>survei <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="at">text =</span> csv_survei, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(survei)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   6 obs. of  6 variables:
+ $ responden          : chr  "R01" "R02" "R03" "R04" ...
+ $ usia               : int  23 31 27 45 19 38
+ $ jenis_kelamin      : chr  "P" "L" "P" "L" ...
+ $ pendidikan         : chr  "S1" "SMA" "S2" "S1" ...
+ $ kepuasan           : chr  "Puas" "Sangat Puas" "Netral" "Tidak Puas" ...
+ $ pengeluaran_bulanan: int  1250000 980000 2100000 1750000 650000 1400000</code></pre>
+</div>
+</div>
+<p>Perhatikan: <strong>read.csv()</strong> membaca <strong>pendidikan</strong> dan <strong>kepuasan</strong> sebagai teks biasa (chr). R <strong>tidak tahu</strong> bahwa “SMA &lt; D3 &lt; S1 &lt; S2” atau bahwa “Puas” lebih baik dari “Netral”. Informasi urutan itu harus kita tambahkan – inilah topik bagian berikutnya.</p>
+</section>
+</section>
+<section id="skala-pengukuran" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="skala-pengukuran"><span class="header-section-number">2.3</span> Skala Pengukuran</h2>
+<p>Skala pengukuran (tipologi Stevens) mengelompokkan data menurut <strong>sifat-sifat matematis</strong> yang dimiliki nilainya. Setiap tingkat memiliki semua sifat tingkat sebelumnya ditambah satu sifat baru.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Skala</th>
+<th style="text-align: left;">Sifat baru</th>
+<th style="text-align: left;">Arti</th>
+<th style="text-align: left;">Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Nominal </strong></td>
+<td style="text-align: left;"><em>Identitas</em></td>
+<td style="text-align: left;"><em>Nilai hanya</em> <strong>membedakan</strong> <em>kategori</em></td>
+<td style="text-align: left;"><em>Golongan darah, metode pembayaran, jenis kelamin</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Ordinal</strong></td>
+<td style="text-align: left;"><em>Urutan</em></td>
+<td style="text-align: left;"><em>Kategori dapat</em> <strong>diurutkan</strong>, <em>tetapi jarak antarkategori tidak pasti sama</em></td>
+<td style="text-align: left;"><em>Tingkat kepuasan, pendidikan terakhir,peringkat lomba</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Interval</strong></td>
+<td style="text-align: left;"><em>Jarak sama</em></td>
+<td style="text-align: left;"><em>Selisih antarnilai</em> <strong>bermakna dan setara</strong>, <em>tetapi</em> <strong>nol tidak mutlak</strong></td>
+<td style="text-align: left;"><em>Suhu °C/°F, tahun kalender, skor IQ</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Rasio</strong></td>
+<td style="text-align: left;"><em>Nol mutlak</em></td>
+<td style="text-align: left;"><em>Nol berarti</em> <strong>“tidak ada sama sekali”</strong>,<em>sehingga</em> <strong>perbandingan (rasio)</strong> <em>bermakna</em></td>
+<td style="text-align: left;"><em>Berat, pendapatan,jumlah transaksi, suhu Kelvin</em></td>
+</tr>
+</tbody>
+</table>
+<section id="operasi-yang-sah-untuk-tiap-skala" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="operasi-yang-sah-untuk-tiap-skala"><span class="header-section-number">2.3.1</span> Operasi yang Sah untuk Tiap Skala</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Operasi / Statistik</th>
+<th style="text-align: left;">Nominal</th>
+<th style="text-align: left;">Ordinal</th>
+<th style="text-align: left;">Interval</th>
+<th style="text-align: left;">Rasio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><em>Frekuensi,modus</em></td>
+<td style="text-align: left;"><em>Ya</em></td>
+<td style="text-align: left;"><em>Ya</em></td>
+<td style="text-align: left;"><em>Ya</em></td>
+<td style="text-align: left;"><em>Ya</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>Mengurutkan,median,persentil</em></td>
+<td style="text-align: left;"><em>Tidak</em></td>
+<td style="text-align: left;"><em>Ya</em></td>
+<td style="text-align: left;"><em>Ya</em></td>
+<td style="text-align: left;"><em>Ya</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>Penjumlahan/selisih,mean,simpangan baku</em></td>
+<td style="text-align: left;"><em>Tidak</em></td>
+<td style="text-align: left;"><em>Diperdebatkan</em></td>
+<td style="text-align: left;"><em>Ya</em></td>
+<td style="text-align: left;"><em>Ya</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>Perbandingan“dua kali lipat”,koefisien variasi</em></td>
+<td style="text-align: left;"><em>Tidak</em></td>
+<td style="text-align: left;"><em>Tidak</em></td>
+<td style="text-align: left;"><em>Tidak</em></td>
+<td style="text-align: left;"><em>Ya</em></td>
+</tr>
+</tbody>
+</table>
+<p>Tabel ini akan terus kita pakai: pada Pertemuan 5 untuk memilih ukuran pemusatan, dan pada paruh kedua semester untuk memilih uji statistik.</p>
+</section>
+<section id="nominal-angka-hanya-sebagai-label" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="nominal-angka-hanya-sebagai-label"><span class="header-section-number">2.3.2</span> Nominal: Angka Hanya Sebagai Label</h3>
+<p>Jika kategori nominal dikodekan dengan angka, R akan dengan senang hati menghitung rata-ratanya dan hasilnya tidak bermakna.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kode provinsi: 31 = DKI Jakarta, 32 = Jawa Barat, 33 = Jawa Tengah, 73 =Sulawesi Selatan</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>kode_prov <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">32</span>, <span class="dv">32</span>, <span class="dv">31</span>, <span class="dv">73</span>, <span class="dv">33</span>, <span class="dv">32</span>, <span class="dv">31</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(kode_prov) <span class="co"># "rata-rata provinsi" = 37,7 -&gt; tidak bermakna!</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 37.71429</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Perlakukan sebagai kategori</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>prov <span class="ot">&lt;-</span> <span class="fu">factor</span>(kode_prov, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">31</span>, <span class="dv">32</span>, <span class="dv">33</span>, <span class="dv">73</span>),</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"DKI Jakarta"</span>, <span class="st">"Jawa Barat"</span>, <span class="st">"Jawa Tengah"</span>, <span class="st">"Sulawesi Selatan"</span>))</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(prov)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>prov
+     DKI Jakarta       Jawa Barat      Jawa Tengah Sulawesi Selatan 
+               2                3                1                1 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(<span class="fu">which.max</span>(<span class="fu">table</span>(prov))) <span class="co"># modus: satu-satunya ukuran pusat yang sah</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Jawa Barat"</code></pre>
+</div>
+</div>
+</section>
+<section id="ordinal-berurutan-jarak-tidak-pasti" class="level3" data-number="2.3.3">
+<h3 data-number="2.3.3" class="anchored" data-anchor-id="ordinal-berurutan-jarak-tidak-pasti"><span class="header-section-number">2.3.3</span> Ordinal: Berurutan, Jarak Tidak Pasti</h3>
+<p>Pada skala kepuasan “Sangat Tidak Puas – Tidak Puas – Netral – Puas – Sangat Puas”, kita tahu urutannya, tetapi <strong>tidak</strong> tahu apakah jarak “Netral ke Puas” sama dengan jarak “Puas ke Sangat Puas”.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>tingkat_puas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Sangat Tidak Puas"</span>, <span class="st">"Tidak Puas"</span>, <span class="st">"Netral"</span>, <span class="st">"Puas"</span>, <span class="st">"Sangat Puas"</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>survei<span class="sc">$</span>kepuasan <span class="ot">&lt;-</span> <span class="fu">factor</span>(survei<span class="sc">$</span>kepuasan, <span class="at">levels =</span> tingkat_puas, <span class="at">ordered =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>survei<span class="sc">$</span>pendidikan <span class="ot">&lt;-</span> <span class="fu">factor</span>(survei<span class="sc">$</span>pendidikan, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"SMA"</span>, <span class="st">"D3"</span>, <span class="st">"S1"</span>,<span class="st">"S2"</span>),</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="at">ordered =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>survei<span class="sc">$</span>kepuasan</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] Puas              Sangat Puas       Netral            Tidak Puas       
+[5] Puas              Sangat Tidak Puas
+Levels: Sangat Tidak Puas &lt; Tidak Puas &lt; Netral &lt; Puas &lt; Sangat Puas</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>survei<span class="sc">$</span>kepuasan <span class="sc">&gt;</span> <span class="st">"Netral"</span> <span class="co"># perbandingan urutan kini sah</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  TRUE  TRUE FALSE FALSE  TRUE FALSE</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(survei<span class="sc">$</span>kepuasan)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Sangat Tidak Puas        Tidak Puas            Netral              Puas 
+                1                 1                 1                 2 
+      Sangat Puas 
+                1 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Median untuk data ordinal: kategori tengah setelah diurutkan.</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Jika n genap dan dua data tengah berbeda kategori, median berada "di antara"keduanya.</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>median_ordinal <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">median</span>(<span class="fu">as.integer</span>(x), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (m <span class="sc">==</span> <span class="fu">floor</span>(m)) <span class="fu">return</span>(<span class="fu">levels</span>(x)[m])</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(<span class="st">"antara"</span>, <span class="fu">levels</span>(x)[<span class="fu">floor</span>(m)], <span class="st">"dan"</span>, <span class="fu">levels</span>(x)[<span class="fu">ceiling</span>(m)])</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">as.integer</span>(survei<span class="sc">$</span>kepuasan)) <span class="co"># posisi urutan tiap responden</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 2 3 4 4 5</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">median_ordinal</span>(survei<span class="sc">$</span>kepuasan)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "antara Netral dan Puas"</code></pre>
+</div>
+</div>
+<p><strong>Likert: mean atau median?</strong> Skor Likert (1–5) dari <strong>satu butir pertanyaan</strong> secara ketat bersifat ordinal, sehingga median dan modus lebih tepat. Dalam praktik, <strong>jumlah atau rata-rata dari banyak butir</strong> (misalnya indeks kepuasan dari 10 pertanyaan) sering diperlakukan sebagai data interval. Apa pun pilihannya, <strong>nyatakan asumsi Anda.</strong></p>
+</section>
+<section id="interval-selisih-bermakna-rasio-tidak" class="level3" data-number="2.3.4">
+<h3 data-number="2.3.4" class="anchored" data-anchor-id="interval-selisih-bermakna-rasio-tidak"><span class="header-section-number">2.3.4</span> Interval: Selisih Bermakna, Rasio Tidak</h3>
+<p>Suhu dalam °C memiliki jarak yang setara (naik dari 10 ke 20 °C sama besarnya dengan dari 20 ke 30 °C), tetapi titik 0 °C <strong>bukan</strong> “tidak ada panas” – hanya titik beku air yang dipilih secara konvensi. Akibatnya, “20 °C dua kali lebih panas dari 10 °C” adalah pernyataan <strong>keliru.</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>suhu_c <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">pagi =</span> <span class="dv">10</span>, <span class="at">siang =</span> <span class="dv">20</span>)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>suhu_f <span class="ot">&lt;-</span> suhu_c <span class="sc">*</span> <span class="dv">9</span> <span class="sc">/</span> <span class="dv">5</span> <span class="sc">+</span> <span class="dv">32</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>suhu_k <span class="ot">&lt;-</span> suhu_c <span class="sc">+</span> <span class="fl">273.15</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a><span class="at">Satuan =</span> <span class="fu">c</span>(<span class="st">"Celsius"</span>, <span class="st">"Fahrenheit"</span>, <span class="st">"Kelvin"</span>),</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a><span class="at">Pagi =</span> <span class="fu">c</span>(suhu_c[<span class="st">"pagi"</span>], suhu_f[<span class="st">"pagi"</span>], suhu_k[<span class="st">"pagi"</span>]),</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a><span class="at">Siang =</span> <span class="fu">c</span>(suhu_c[<span class="st">"siang"</span>], suhu_f[<span class="st">"siang"</span>], suhu_k[<span class="st">"siang"</span>]),</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a><span class="at">Rasio_Siang_per_Pagi =</span> <span class="fu">round</span>(<span class="fu">c</span>(suhu_c[<span class="st">"siang"</span>] <span class="sc">/</span> suhu_c[<span class="st">"pagi"</span>],</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>suhu_f[<span class="st">"siang"</span>] <span class="sc">/</span> suhu_f[<span class="st">"pagi"</span>],</span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>suhu_k[<span class="st">"siang"</span>] <span class="sc">/</span> suhu_k[<span class="st">"pagi"</span>]), <span class="dv">3</span>),</span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a><span class="at">Selisih =</span> <span class="fu">c</span>(<span class="fu">diff</span>(suhu_c), <span class="fu">diff</span>(suhu_f), <span class="fu">diff</span>(suhu_k))</span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>), <span class="at">caption =</span> <span class="st">"Suhu yang sama dalam tiga satuan"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Suhu yang sama dalam tiga satuan</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Satuan</th>
+<th style="text-align: right;">Pagi</th>
+<th style="text-align: right;">Siang</th>
+<th style="text-align: right;">Rasio_Siang_per_Pagi</th>
+<th style="text-align: right;">Selisih</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Celsius</td>
+<td style="text-align: right;">10.00</td>
+<td style="text-align: right;">20.00</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fahrenheit</td>
+<td style="text-align: right;">50.00</td>
+<td style="text-align: right;">68.00</td>
+<td style="text-align: right;">1.360</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kelvin</td>
+<td style="text-align: right;">283.15</td>
+<td style="text-align: right;">293.15</td>
+<td style="text-align: right;">1.035</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>“Rasio” suhu berubah-ubah tergantung satuan (2 kali dalam °C, 1,36 kali dalam °F, 1,035 kali dalam Kelvin) tanda bahwa rasio pada skala interval <strong>tidak bermakna.</strong> Hanya Kelvin, yang nolnya mutlak, yang merupakan skala rasio.</p>
+</section>
+<section id="rasio-semua-operasi-sah" class="level3" data-number="2.3.5">
+<h3 data-number="2.3.5" class="anchored" data-anchor-id="rasio-semua-operasi-sah"><span class="header-section-number">2.3.5</span> Rasio: Semua Operasi Sah</h3>
+<p>Pada skala rasio, perbandingan <strong>tetap sama</strong> berapa pun satuannya.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>berat_kg <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">koper_A =</span> <span class="dv">10</span>, <span class="at">koper_B =</span> <span class="dv">20</span>)</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>berat_lb <span class="ot">&lt;-</span> berat_kg <span class="sc">*</span> <span class="fl">2.20462</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Rasio_kg =</span> <span class="fu">unname</span>(berat_kg[<span class="st">"koper_B"</span>] <span class="sc">/</span> berat_kg[<span class="st">"koper_A"</span>]),</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="at">Rasio_lb =</span> <span class="fu">unname</span>(berat_lb[<span class="st">"koper_B"</span>] <span class="sc">/</span> berat_lb[<span class="st">"koper_A"</span>]))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rasio_kg Rasio_lb 
+       2        2 </code></pre>
+</div>
+</div>
+<p>Koper B <strong>benar-benar</strong> dua kali lebih berat dari koper A, dalam satuan apa pun. Karena itu koefisien variasi (Pertemuan 5) hanya sah untuk skala rasio.</p>
+</section>
+<section id="menentukan-skala-tiga-pertanyaan-berurutan" class="level3" data-number="2.3.6">
+<h3 data-number="2.3.6" class="anchored" data-anchor-id="menentukan-skala-tiga-pertanyaan-berurutan"><span class="header-section-number">2.3.6</span> Menentukan Skala: Tiga Pertanyaan Berurutan</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Pertanyaan</th>
+<th style="text-align: left;">Jika “Tidak”</th>
+<th style="text-align: left;">Jika “Ya”</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><em>1</em></td>
+<td style="text-align: left;"><em>Apakah nilainya dapat diurutkan secara bermakna?</em></td>
+<td style="text-align: left;"><strong>Nominal</strong></td>
+<td style="text-align: left;"><em>Lanjut ke 2</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>2</em></td>
+<td style="text-align: left;"><em>Apakah jarak antarnilai setara dan bermakna?</em></td>
+<td style="text-align: left;"><strong>Ordinal</strong></td>
+<td style="text-align: left;"><em>Lanjut ke 3</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>3</em></td>
+<td style="text-align: left;"><em>Apakah nol berarti “tidak ada sama sekali”?</em></td>
+<td style="text-align: left;"><strong>Interval</strong></td>
+<td style="text-align: left;"><strong>Rasio</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>tentukan_skala <span class="ot">&lt;-</span> <span class="cf">function</span>(bisa_diurutkan, jarak_setara, nol_mutlak) {</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span>bisa_diurutkan) <span class="fu">return</span>(<span class="st">"Nominal"</span>)</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span>jarak_setara) <span class="fu">return</span>(<span class="st">"Ordinal"</span>)</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span>nol_mutlak) <span class="fu">return</span>(<span class="st">"Interval"</span>)</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="st">"Rasio"</span></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>contoh <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a><span class="at">Variabel =</span> <span class="fu">c</span>(<span class="st">"Golongan darah"</span>, <span class="st">"Peringkat lomba"</span>, <span class="st">"Tahun lahir"</span>, <span class="st">"Jumlah transaksi QRIS"</span>,</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a><span class="st">"Kadar TSS air (mg/L)"</span>, <span class="st">"Ukuran baju (S/M/L/XL)"</span>),</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a><span class="at">urut =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>),</span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a><span class="at">jarak =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>),</span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a><span class="at">nol =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>)</span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>contoh<span class="sc">$</span>Skala <span class="ot">&lt;-</span> <span class="fu">mapply</span>(tentukan_skala, contoh<span class="sc">$</span>urut, contoh<span class="sc">$</span>jarak, contoh<span class="sc">$</span>nol)</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(contoh, <span class="at">caption =</span> <span class="st">"Contoh Penentuan Skala Pengukuran"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Contoh Penentuan Skala Pengukuran</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variabel</th>
+<th style="text-align: left;">urut</th>
+<th style="text-align: left;">jarak</th>
+<th style="text-align: left;">nol</th>
+<th style="text-align: left;">Skala</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Golongan darah</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">Nominal</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Peringkat lomba</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">Ordinal</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tahun lahir</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">Interval</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jumlah transaksi QRIS</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">Rasio</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kadar TSS air (mg/L)</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">Rasio</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ukuran baju (S/M/L/XL)</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">Ordinal</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="skala-dan-tipe-data-di-r" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="skala-dan-tipe-data-di-r"><span class="header-section-number">2.4</span> Skala dan Tipe Data di R</h2>
+<section id="memetakan-skala-ke-tipe-data" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="memetakan-skala-ke-tipe-data"><span class="header-section-number">2.4.1</span> Memetakan Skala ke Tipe Data</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Skala</th>
+<th style="text-align: left;">Tipe R yang disarankan</th>
+<th style="text-align: left;">Cara membuat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><em>Nominal</em></td>
+<td style="text-align: left;"><strong>factor</strong> <em>(tanpa urutan)</em></td>
+<td style="text-align: left;"><strong>factor(x)</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>Ordinal</em></td>
+<td style="text-align: left;"><strong>ordered</strong> <em>factor</em></td>
+<td style="text-align: left;"><strong>factor(x, levels = …,ordered = TRUE)</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>Interval</em></td>
+<td style="text-align: left;"><strong>numeric / integer</strong></td>
+<td style="text-align: left;"><strong>as.numeric(x)</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>Rasio</em></td>
+<td style="text-align: left;"><strong>numeric / integer</strong></td>
+<td style="text-align: left;"><strong>as.numeric(x)</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>Label/ID</em></td>
+<td style="text-align: left;"><strong>character</strong></td>
+<td style="text-align: left;"><strong>as.character(x)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Tipe yang tepat membuat R membantu kita: grafik mengikuti urutan kategori, fungsi ringkasan memilih cara yang benar, dan model statistik memperlakukan variabel dengan semestinya.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(survei<span class="sc">$</span>kepuasan) <span class="co"># ordered factor -&gt; frekuensi per kategori,sesuai urutan</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Sangat Tidak Puas        Tidak Puas            Netral              Puas 
+                1                 1                 1                 2 
+      Sangat Puas 
+                1 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(survei<span class="sc">$</span>pengeluaran_bulanan) <span class="co"># numeric -&gt; ringkasan angka</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+ 650000 1047500 1325000 1355000 1662500 2100000 </code></pre>
+</div>
+</div>
+</section>
+<section id="urutan-level-yang-keliru" class="level3" data-number="2.4.2">
+<h3 data-number="2.4.2" class="anchored" data-anchor-id="urutan-level-yang-keliru"><span class="header-section-number">2.4.2</span> Urutan Level yang Keliru</h3>
+<p>Tanpa urutan yang ditentukan, R mengurutkan kategori <strong>menurut abjad</strong>, yang sering tidak logis:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>ukuran_baju <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"M"</span>, <span class="st">"L"</span>, <span class="st">"S"</span>, <span class="st">"XL"</span>, <span class="st">"M"</span>, <span class="st">"L"</span>, <span class="st">"M"</span>, <span class="st">"S"</span>, <span class="st">"XL"</span>, <span class="st">"L"</span>, <span class="st">"M"</span>)</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">table</span>(<span class="fu">factor</span>(ukuran_baju)), <span class="at">col =</span> <span class="st">"grey70"</span>, <span class="at">main =</span> <span class="st">"Urutan abjad (keliru)"</span>)</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">table</span>(<span class="fu">factor</span>(ukuran_baju, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"S"</span>, <span class="st">"M"</span>, <span class="st">"L"</span>, <span class="st">"XL"</span>))), <span class="at">col =</span><span class="st">"#4C72B0"</span>,</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a><span class="at">main =</span> <span class="st">"Urutan logis (benar)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="bab-2_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="jebakan-mengonversi-factor-berisi-angka" class="level3" data-number="2.4.3">
+<h3 data-number="2.4.3" class="anchored" data-anchor-id="jebakan-mengonversi-factor-berisi-angka"><span class="header-section-number">2.4.3</span> Jebakan: Mengonversi Factor Berisi Angka</h3>
+<p>Jika sebuah factor berisi angka, <strong>as.numeric()</strong> mengembalikan <strong>nomor urut level,</strong> bukan angkanya.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>tahun <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"2021"</span>, <span class="st">"2023"</span>, <span class="st">"2021"</span>, <span class="st">"2024"</span>))</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="fu">as.numeric</span>(tahun) <span class="co"># SALAH: 1 2 1 3 (nomor level)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 2 1 3</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.numeric</span>(<span class="fu">as.character</span>(tahun)) <span class="co"># BENAR: 2021 2023 2021 2024</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2021 2023 2021 2024</code></pre>
+</div>
+</div>
+</section>
+<section id="jebakan-angka-tersimpan-sebagai-teks" class="level3" data-number="2.4.4">
+<h3 data-number="2.4.4" class="anchored" data-anchor-id="jebakan-angka-tersimpan-sebagai-teks"><span class="header-section-number">2.4.4</span> Jebakan: Angka Tersimpan sebagai Teks</h3>
+<p>Data dari formulir atau <em>spreadsheet</em> sering memuat simbol (Rp, titik ribuan, koma desimal) sehingga terbaca sebagai teks.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>harga_teks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Rp 12.500"</span>, <span class="st">"Rp 8.000"</span>, <span class="st">"Rp 150.000"</span>, <span class="st">"Rp 27.250"</span>)</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="co"># mean(harga_teks) akan menghasilkan NA disertai peringatan</span></span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>harga <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">gsub</span>(<span class="st">"[^0-9]"</span>, <span class="st">""</span>, harga_teks)) <span class="co"># buang semua karakternon-angka</span></span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>harga</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  12500   8000 150000  27250</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(harga)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 49437.5</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="struktur-dataset" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="struktur-dataset"><span class="header-section-number">2.5</span> Struktur Dataset</h2>
+<section id="observasi-variabel-feature-dan-target" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="observasi-variabel-feature-dan-target"><span class="header-section-number">2.5.1</span> Observasi, Variabel, Feature, dan Target</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Istilah statistika</th>
+<th style="text-align: left;">Istilah <em>machine learning</em></th>
+<th style="text-align: left;">Posisi dalam tabel</th>
+<th style="text-align: left;">Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Observasi</strong> <em>(unitobservasi, kasus)</em></td>
+<td style="text-align: left;"><em>Instance, sample,record</em></td>
+<td style="text-align: left;"><em>Baris</em></td>
+<td style="text-align: left;"><em>Satu bunga iris</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Variabel</strong></td>
+<td style="text-align: left;"><em>Attribute, column</em></td>
+<td style="text-align: left;"><em>Kolom</em></td>
+<td style="text-align: left;"><em>Panjang kelopak</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Variabel independen</strong></td>
+<td style="text-align: left;"><strong>Feature</strong> <em>(prediktor,X)</em></td>
+<td style="text-align: left;"><em>Kolom yang dipakai untuk memprediksi</em></td>
+<td style="text-align: left;"><em>Panjang dan lebar kelopak/mahkota</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Variabel dependen</strong></td>
+<td style="text-align: left;"><strong>Target</strong> <em>(label,respons, y)</em></td>
+<td style="text-align: left;"><em>Kolom yang ingin diprediksi</em></td>
+<td style="text-align: left;"><em>Spesies</em></td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(iris)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   150 obs. of  5 variables:
+ $ Sepal.Length: num  5.1 4.9 4.7 4.6 5 5.4 4.6 5 4.4 4.9 ...
+ $ Sepal.Width : num  3.5 3 3.2 3.1 3.6 3.9 3.4 3.4 2.9 3.1 ...
+ $ Petal.Length: num  1.4 1.4 1.3 1.5 1.4 1.7 1.4 1.5 1.4 1.5 ...
+ $ Petal.Width : num  0.2 0.2 0.2 0.2 0.2 0.4 0.3 0.2 0.2 0.1 ...
+ $ Species     : Factor w/ 3 levels "setosa","versicolor",..: 1 1 1 1 1 1 1 1 1 1 ...</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> iris[, <span class="fu">c</span>(<span class="st">"Sepal.Length"</span>, <span class="st">"Sepal.Width"</span>, <span class="st">"Petal.Length"</span>, <span class="st">"Petal.Width"</span>)] <span class="co"># feature</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> iris<span class="sc">$</span>Species <span class="co">#target</span></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(X) <span class="co"># 150 observasi x 4 feature</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 150   4</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(y) <span class="co"># target kategorik (3 kelas)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>y
+    setosa versicolor  virginica 
+        50         50         50 </code></pre>
+</div>
+</div>
+<p><strong>Jenis target menentukan jenis tugas:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Skala target</th>
+<th style="text-align: left;">Jenis tugas</th>
+<th style="text-align: left;">Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><em>Nominal (2 kategori)</em></td>
+<td style="text-align: left;"><em>Klasifikasi biner</em></td>
+<td style="text-align: left;"><em>Pelanggan churn atau tidak</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>Nominal (&gt; 2 kategori)</em></td>
+<td style="text-align: left;"><em>Klasifikasi multikelas</em></td>
+<td style="text-align: left;"><em>Spesies iris</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>Ordinal</em></td>
+<td style="text-align: left;"><em>Klasifikasi ordinal</em></td>
+<td style="text-align: left;"><em>Tingkat risiko kredit rendah/sedang/tinggi</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>Interval/rasio</em></td>
+<td style="text-align: left;"><em>Regresi</em></td>
+<td style="text-align: left;"><em>Harga rumah, kadar TSS</em></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tidy-data" class="level3" data-number="2.5.2">
+<h3 data-number="2.5.2" class="anchored" data-anchor-id="tidy-data"><span class="header-section-number">2.5.2</span> Tidy Data</h3>
+<p>Sebuah dataset disebut <strong>tidy</strong> jika memenuhi tiga prinsip:</p>
+<ol type="1">
+<li>Setiap variabel menempati satu <strong>kolom.</strong></li>
+<li>Setiap observasi menempati satu <strong>baris.</strong></li>
+<li>Setiap <strong>nilai</strong> menempati satu sel.</li>
+</ol>
+<p>Hampir semua fungsi statistika di R mengasumsikan data <em>tidy</em>.</p>
+</section>
+<section id="format-wide-vs-long" class="level3" data-number="2.5.3">
+<h3 data-number="2.5.3" class="anchored" data-anchor-id="format-wide-vs-long"><span class="header-section-number">2.5.3</span> Format Wide vs Long</h3>
+<p>Data yang sama dapat disusun dalam dua format. Contoh: kadar TSS (mg/L) di tiga titik pemantauan selama tiga bulan.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>tss_wide <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="at">titik =</span> <span class="fu">c</span>(<span class="st">"Hulu"</span>, <span class="st">"Tengah"</span>, <span class="st">"Hilir"</span>),</span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a><span class="at">Jan =</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">120</span>, <span class="dv">210</span>),</span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a><span class="at">Feb =</span> <span class="fu">c</span>(<span class="dv">38</span>, <span class="dv">95</span>, <span class="dv">185</span>),</span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a><span class="at">Mar =</span> <span class="fu">c</span>(<span class="dv">52</span>, <span class="dv">140</span>, <span class="dv">260</span>)</span>
+<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tss_wide, <span class="at">caption =</span> <span class="st">"Format WIDE: bulan tersebar sebagai kolom"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Format WIDE: bulan tersebar sebagai kolom</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">titik</th>
+<th style="text-align: right;">Jan</th>
+<th style="text-align: right;">Feb</th>
+<th style="text-align: right;">Mar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hulu</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tengah</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">140</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hilir</td>
+<td style="text-align: right;">210</td>
+<td style="text-align: right;">185</td>
+<td style="text-align: right;">260</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>tss_long <span class="ot">&lt;-</span> <span class="fu">reshape</span>(tss_wide, <span class="at">direction =</span> <span class="st">"long"</span>,</span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a><span class="at">varying =</span> <span class="fu">c</span>(<span class="st">"Jan"</span>, <span class="st">"Feb"</span>, <span class="st">"Mar"</span>), <span class="at">v.names =</span> <span class="st">"tss"</span>,</span>
+<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a><span class="at">timevar =</span> <span class="st">"bulan"</span>, <span class="at">times =</span> <span class="fu">c</span>(<span class="st">"Jan"</span>, <span class="st">"Feb"</span>, <span class="st">"Mar"</span>), <span class="at">idvar =</span><span class="st">"titik"</span>)</span>
+<span id="cb65-5"><a href="#cb65-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(tss_long) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb65-6"><a href="#cb65-6" aria-hidden="true" tabindex="-1"></a>tss_long<span class="sc">$</span>bulan <span class="ot">&lt;-</span> <span class="fu">factor</span>(tss_long<span class="sc">$</span>bulan, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Jan"</span>, <span class="st">"Feb"</span>, <span class="st">"Mar"</span>))</span>
+<span id="cb65-7"><a href="#cb65-7" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tss_long, <span class="at">caption =</span> <span class="st">"Format LONG (tidy): satu baris = satu pengukuran"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Format LONG (tidy): satu baris = satu pengukuran</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">titik</th>
+<th style="text-align: left;">bulan</th>
+<th style="text-align: right;">tss</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hulu</td>
+<td style="text-align: left;">Jan</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tengah</td>
+<td style="text-align: left;">Jan</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hilir</td>
+<td style="text-align: left;">Jan</td>
+<td style="text-align: right;">210</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hulu</td>
+<td style="text-align: left;">Feb</td>
+<td style="text-align: right;">38</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tengah</td>
+<td style="text-align: left;">Feb</td>
+<td style="text-align: right;">95</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hilir</td>
+<td style="text-align: left;">Feb</td>
+<td style="text-align: right;">185</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hulu</td>
+<td style="text-align: left;">Mar</td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tengah</td>
+<td style="text-align: left;">Mar</td>
+<td style="text-align: right;">140</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hilir</td>
+<td style="text-align: left;">Mar</td>
+<td style="text-align: right;">260</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Pada format wide, satu variabel (bulan) tersembunyi di nama-nama kolom. Format long bersifat tidy: setiap baris adalah satu pengukuran (titik x bulan), sehingga mudah diringkas per kelompok:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(tss <span class="sc">~</span> titik, <span class="at">data =</span> tss_long, <span class="at">FUN =</span> mean)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   titik      tss
+1  Hilir 218.3333
+2   Hulu  45.0000
+3 Tengah 118.3333</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(tss <span class="sc">~</span> bulan, <span class="at">data =</span> tss_long, <span class="at">FUN =</span> mean)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  bulan      tss
+1   Jan 125.0000
+2   Feb 106.0000
+3   Mar 150.6667</code></pre>
+</div>
+</div>
+<p>Format <em>wide</em> tetap berguna untuk <strong>menyajikan</strong> tabel kepada pembaca manusia; format <em>long</em> lebih cocok untuk <strong>analisis</strong>.</p>
+</section>
+</section>
+<section id="studi-kasus-komprehensif-membersihkan-data-pelanggan" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="studi-kasus-komprehensif-membersihkan-data-pelanggan"><span class="header-section-number">2.6</span> Studi Kasus Komprehensif: Membersihkan Data Pelanggan</h2>
+<p><strong>Konteks</strong>: Tim <em>analytics</em> sebuah <em>e-commerce</em> menerima ekspor data pelanggan (data <strong>sekunder</strong> dari sistem CRM) untuk membangun model prediksi <em>churn</em> (pelanggan berhenti berlangganan). Datanya masih “mentah”.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>csv_pelanggan <span class="ot">&lt;-</span><span class="st">"id,gender,kota,segmen,rating_layanan,lama_langganan_bln,total_belanja,suhu_gudang_c,churn</span></span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="st">C001,1,Bekasi,Gold,4,26,Rp 4.250.000,24.5,Tidak</span></span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a><span class="st">C002,2,Bandung,Silver,2,5,Rp 850.000,25.1,Ya</span></span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a><span class="st">C003,2,Bekasi,Platinum,5,48,Rp 12.900.000,23.8,Tidak</span></span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a><span class="st">C004,1,Surabaya,Silver,3,12,Rp 1.320.000,26.0,Tidak</span></span>
+<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a><span class="st">C005,1,Bandung,Bronze,1,3,Rp 210.000,24.9,Ya</span></span>
+<span id="cb70-7"><a href="#cb70-7" aria-hidden="true" tabindex="-1"></a><span class="st">C006,2,Medan,Gold,4,30,Rp 5.100.000,25.4,Tidak</span></span>
+<span id="cb70-8"><a href="#cb70-8" aria-hidden="true" tabindex="-1"></a><span class="st">C007,1,Bekasi,Bronze,2,7,Rp 480.000,24.2,Ya</span></span>
+<span id="cb70-9"><a href="#cb70-9" aria-hidden="true" tabindex="-1"></a><span class="st">C008,2,Surabaya,Platinum,5,60,Rp 15.750.000,25.7,Tidak"</span></span>
+<span id="cb70-10"><a href="#cb70-10" aria-hidden="true" tabindex="-1"></a>pelanggan <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="at">text =</span> csv_pelanggan, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb70-11"><a href="#cb70-11" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(pelanggan)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   8 obs. of  9 variables:
+ $ id                : chr  "C001" "C002" "C003" "C004" ...
+ $ gender            : int  1 2 2 1 1 2 1 2
+ $ kota              : chr  "Bekasi" "Bandung" "Bekasi" "Surabaya" ...
+ $ segmen            : chr  "Gold" "Silver" "Platinum" "Silver" ...
+ $ rating_layanan    : int  4 2 5 3 1 4 2 5
+ $ lama_langganan_bln: int  26 5 48 12 3 30 7 60
+ $ total_belanja     : chr  "Rp 4.250.000" "Rp 850.000" "Rp 12.900.000" "Rp 1.320.000" ...
+ $ suhu_gudang_c     : num  24.5 25.1 23.8 26 24.9 25.4 24.2 25.7
+ $ churn             : chr  "Tidak" "Ya" "Tidak" "Tidak" ...</code></pre>
+</div>
+</div>
+<p><strong>Metadata dari tim CRM</strong>: gender 1 = Laki-laki, 2 = Perempuan; segmen berurutan Bronze &lt; Silver &lt; Gold &lt; Platinum; rating_layanan skala 1–5 (1 = sangat buruk); suhu_gudang_c = suhu rata-rata gudang pengirim (°C).</p>
+<section id="langkah-1-klasifikasi-setiap-variabel" class="level3" data-number="2.6.1">
+<h3 data-number="2.6.1" class="anchored" data-anchor-id="langkah-1-klasifikasi-setiap-variabel"><span class="header-section-number">2.6.1</span> Langkah 1: Klasifikasi Setiap Variabel</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variabel</th>
+<th style="text-align: left;">Jenis data</th>
+<th style="text-align: left;">Skala</th>
+<th style="text-align: left;">Tipe R saat ini</th>
+<th style="text-align: left;">Tipe R seharusnya</th>
+<th style="text-align: left;">Peran</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>id</strong></td>
+<td style="text-align: left;"><em>Label</em></td>
+<td style="text-align: left;"><em>–</em></td>
+<td style="text-align: left;"><em>chr</em></td>
+<td style="text-align: left;"><em>character</em></td>
+<td style="text-align: left;"><em>Pengenal</em> <em>(bukan feature)</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>gender</strong></td>
+<td style="text-align: left;"><em>Kualitatif</em></td>
+<td style="text-align: left;"><em>Nominal</em></td>
+<td style="text-align: left;"><strong>int</strong></td>
+<td style="text-align: left;"><strong>factor</strong></td>
+<td style="text-align: left;"><em>Feature</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>kota</strong></td>
+<td style="text-align: left;"><em>Kualitatif</em></td>
+<td style="text-align: left;"><em>Nominal</em></td>
+<td style="text-align: left;"><strong>chr</strong></td>
+<td style="text-align: left;"><strong>factor</strong></td>
+<td style="text-align: left;"><em>Feature</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>segmen</strong></td>
+<td style="text-align: left;"><em>Kualitatif</em></td>
+<td style="text-align: left;"><em>Ordinal</em></td>
+<td style="text-align: left;"><strong>chr</strong></td>
+<td style="text-align: left;"><strong>ordered</strong></td>
+<td style="text-align: left;"><em>Feature</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>rating layanan</strong></td>
+<td style="text-align: left;"><em>Kualitatif (berkode angka)</em></td>
+<td style="text-align: left;"><em>Ordinal</em></td>
+<td style="text-align: left;"><strong>int</strong></td>
+<td style="text-align: left;"><strong>ordered</strong></td>
+<td style="text-align: left;"><em>Feature</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>lama langganan bln</strong></td>
+<td style="text-align: left;"><em>Kuantitatif kontinu (dicatat bulat)</em></td>
+<td style="text-align: left;"><em>Rasio</em></td>
+<td style="text-align: left;"><strong>int</strong></td>
+<td style="text-align: left;"><strong>numeric</strong></td>
+<td style="text-align: left;"><em>Feature</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>totalbelanja</strong></td>
+<td style="text-align: left;"><em>Kuantitatif (diperlakukan kontinu)</em></td>
+<td style="text-align: left;"><em>Rasio</em></td>
+<td style="text-align: left;"><strong>chr</strong></td>
+<td style="text-align: left;"><strong>numeric</strong></td>
+<td style="text-align: left;"><em>Feature</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>suhu gudang c</strong></td>
+<td style="text-align: left;"><em>Kuantitatif kontinu</em></td>
+<td style="text-align: left;"><em>Interval</em></td>
+<td style="text-align: left;"><strong>num</strong></td>
+<td style="text-align: left;"><strong>num</strong></td>
+<td style="text-align: left;"><em>Feature</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>churn</strong></td>
+<td style="text-align: left;"><em>Kualitatif</em></td>
+<td style="text-align: left;"><em>Nominal (biner)</em></td>
+<td style="text-align: left;"><strong>chr</strong></td>
+<td style="text-align: left;"><strong>factor</strong></td>
+<td style="text-align: left;"><strong>Target</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="langkah-2-mengonversi-ke-tipe-yang-tepat" class="level3" data-number="2.6.2">
+<h3 data-number="2.6.2" class="anchored" data-anchor-id="langkah-2-mengonversi-ke-tipe-yang-tepat"><span class="header-section-number">2.6.2</span> Langkah 2: Mengonversi ke Tipe yang Tepat</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>bersih <span class="ot">&lt;-</span> <span class="fu">within</span>(pelanggan, {</span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>  gender <span class="ot">&lt;-</span> <span class="fu">factor</span>(gender, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Laki-laki"</span>, <span class="st">"Perempuan"</span>))</span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>  kota <span class="ot">&lt;-</span> <span class="fu">factor</span>(kota)</span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a>  segmen <span class="ot">&lt;-</span> <span class="fu">factor</span>(segmen, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Bronze"</span>, <span class="st">"Silver"</span>, <span class="st">"Gold"</span>, <span class="st">"Platinum"</span>), <span class="at">ordered =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a>  rating_layanan <span class="ot">&lt;-</span> <span class="fu">factor</span>(rating_layanan, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="at">ordered =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a>  total_belanja <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">gsub</span>(<span class="st">"[^0-9]"</span>, <span class="st">""</span>, total_belanja))</span>
+<span id="cb72-7"><a href="#cb72-7" aria-hidden="true" tabindex="-1"></a>  churn <span class="ot">&lt;-</span> <span class="fu">factor</span>(churn, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Tidak"</span>, <span class="st">"Ya"</span>))</span>
+<span id="cb72-8"><a href="#cb72-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb72-9"><a href="#cb72-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-10"><a href="#cb72-10" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(bersih)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   8 obs. of  9 variables:
+ $ id                : chr  "C001" "C002" "C003" "C004" ...
+ $ gender            : Factor w/ 2 levels "Laki-laki","Perempuan": 1 2 2 1 1 2 1 2
+ $ kota              : Factor w/ 4 levels "Bandung","Bekasi",..: 2 1 2 4 1 3 2 4
+ $ segmen            : Ord.factor w/ 4 levels "Bronze"&lt;"Silver"&lt;..: 3 2 4 2 1 3 1 4
+ $ rating_layanan    : Ord.factor w/ 5 levels "1"&lt;"2"&lt;"3"&lt;"4"&lt;..: 4 2 5 3 1 4 2 5
+ $ lama_langganan_bln: int  26 5 48 12 3 30 7 60
+ $ total_belanja     : num  4250000 850000 12900000 1320000 210000 ...
+ $ suhu_gudang_c     : num  24.5 25.1 23.8 26 24.9 25.4 24.2 25.7
+ $ churn             : Factor w/ 2 levels "Tidak","Ya": 1 2 1 1 2 1 2 1</code></pre>
+</div>
+</div>
+</section>
+<section id="langkah-3-ringkasan-yang-sesuai-skala" class="level3" data-number="2.6.3">
+<h3 data-number="2.6.3" class="anchored" data-anchor-id="langkah-3-ringkasan-yang-sesuai-skala"><span class="header-section-number">2.6.3</span> Langkah 3: Ringkasan yang Sesuai Skala</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(bersih<span class="sc">$</span>gender)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Laki-laki Perempuan 
+        4         4 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(bersih<span class="sc">$</span>segmen) <span class="co"># ordinal -&gt; frekuensi berurutan</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+  Bronze   Silver     Gold Platinum 
+       2        2        2        2 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="fu">median_ordinal</span>(bersih<span class="sc">$</span>rating_layanan) <span class="co"># ordinal -&gt; median kategori</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "antara 3 dan 4"</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(bersih<span class="sc">$</span>total_belanja) <span class="co"># rasio -&gt; mean sah</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5107500</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(bersih<span class="sc">$</span>total_belanja) <span class="sc">/</span> <span class="fu">min</span>(bersih<span class="sc">$</span>total_belanja) <span class="co"># rasio -&gt; perbandingan sah</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 75</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(bersih<span class="sc">$</span>segmen, bersih<span class="sc">$</span>churn) <span class="co"># hubungan feature ordinal dan target</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          
+           Tidak Ya
+  Bronze       0  2
+  Silver       1  1
+  Gold         2  0
+  Platinum     2  0</code></pre>
+</div>
+</div>
+</section>
+<section id="langkah-4-memisahkan-feature-dan-target" class="level3" data-number="2.6.4">
+<h3 data-number="2.6.4" class="anchored" data-anchor-id="langkah-4-memisahkan-feature-dan-target"><span class="header-section-number">2.6.4</span> Langkah 4: Memisahkan Feature dan Target</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>X_pel <span class="ot">&lt;-</span> bersih[, <span class="fu">setdiff</span>(<span class="fu">names</span>(bersih), <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"churn"</span>))]</span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a>y_pel <span class="ot">&lt;-</span> bersih<span class="sc">$</span>churn</span>
+<span id="cb86-3"><a href="#cb86-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(X_pel)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "gender"             "kota"               "segmen"            
+[4] "rating_layanan"     "lama_langganan_bln" "total_belanja"     
+[7] "suhu_gudang_c"     </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(y_pel)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>y_pel
+Tidak    Ya 
+    5     3 </code></pre>
+</div>
+</div>
+</section>
+<section id="pertanyaan-diskusi-dan-jawaban" class="level3" data-number="2.6.5">
+<h3 data-number="2.6.5" class="anchored" data-anchor-id="pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">2.6.5</span> Pertanyaan Diskusi dan Jawaban</h3>
+<p><strong>1. Mengapa gender tidak boleh dibiarkan sebagai int?</strong></p>
+<p>Karena angka 1 dan 2 hanya <strong>kode.</strong> Jika dibiarkan numerik, model akan menganggap “Perempuan= 2 kali Laki-laki” atau menghitung rata-rata gender (misalnya 1,5) yang tidak bermakna.</p>
+<p><strong>2. Bolehkah kita menyatakan “rata-rata rating layanan = 3,25”?</strong></p>
+<p>Secara ketat tidak, karena rating_layanan adalah <strong>satu butir</strong> skala ordinal – jarak antara rating 1 ke 2 belum tentu sama dengan 4 ke 5. Laporan yang aman: median (antara 3 dan 4) dan distribusi frekuensinya. Jika mean tetap dilaporkan, nyatakan bahwa rating diasumsikan berskala interval.</p>
+<p><strong>3. Mengapa rasio “suhu gudang C003 dibanding C001” tidak bermakna, sementara rasio total belanja bermakna?</strong></p>
+<p>Suhu °C berskala <strong>interval</strong> (nol tidak mutlak), sedangkan total belanja berskala rasio (Rp 0 berarti tidak berbelanja sama sekali). Pelanggan C008 benar-benar berbelanja sekitar 75 kali lipat pelanggan C005.</p>
+<p><strong>4. Mengapa id dikeluarkan dari feature?</strong></p>
+<p>id unik untuk setiap pelanggan dan tidak memuat informasi perilaku. Memasukkannya dapat membuat model “menghafal” pelanggan, bukan mempelajari pola.</p>
+</section>
+</section>
+<section id="latihan-mandiri" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="latihan-mandiri"><span class="header-section-number">2.7</span> Latihan Mandiri</h2>
+<section id="latihan-utama-dataset-airquality" class="level3" data-number="2.7.1">
+<h3 data-number="2.7.1" class="anchored" data-anchor-id="latihan-utama-dataset-airquality"><span class="header-section-number">2.7.1</span> Latihan Utama: Dataset airquality</h3>
+<p>Gunakan dataset bawaan <strong>airquality</strong> (data sekunder).</p>
+<section id="tugas-1-klasifikasikan-setiap-variabel" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-1-klasifikasikan-setiap-variabel">Tugas 1: Klasifikasikan setiap variabel</h4>
+<p>Tentukan jenis data (kualitatif/kuantitatif; diskrit/kontinu) dan skala pengukuran untuk <strong>Ozone, Solar.R, Wind, Temp, Month, dan Day.</strong></p>
+<p><strong>Jawaban:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variabel</th>
+<th style="text-align: left;">Jenis</th>
+<th style="text-align: left;">Skala</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Ozone</strong></td>
+<td style="text-align: left;"><em>Kuantitatif kontinu</em></td>
+<td style="text-align: left;"><em>Rasio</em></td>
+<td style="text-align: left;"><em>0 ppb berarti tidak ada ozon</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Solar.R</strong></td>
+<td style="text-align: left;"><em>Kuantitatif kontinu</em></td>
+<td style="text-align: left;"><em>Rasio</em></td>
+<td style="text-align: left;"><em>0 berarti tidak ada radiasi</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Wind</strong></td>
+<td style="text-align: left;"><em>Kuantitatif kontinu</em></td>
+<td style="text-align: left;"><em>Rasio</em></td>
+<td style="text-align: left;"><em>0 mil/jam berarti tidak ada angin</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Temp</strong></td>
+<td style="text-align: left;"><em>Kuantitatif kontinu</em></td>
+<td style="text-align: left;"><strong>Interval</strong></td>
+<td style="text-align: left;"><em>Suhu °F tidak memiliki nol mutlak</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Month</strong></td>
+<td style="text-align: left;"><em>Kualitatif (berkode angka)</em></td>
+<td style="text-align: left;"><em>Ordinal</em></td>
+<td style="text-align: left;"><em>Bulan berurutan kodenya label</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Day</strong></td>
+<td style="text-align: left;"><em>Kualitatif (berkode angka)</em></td>
+<td style="text-align: left;"><em>Ordinal</em></td>
+<td style="text-align: left;"><em>Menunjukkan urutan tanggal, bukan kuantitas</em></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tugas-2-ubah-month-menjadi-factor-berurutan-dengan-label-nama-bulan" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-2-ubah-month-menjadi-factor-berurutan-dengan-label-nama-bulan">Tugas 2: Ubah Month menjadi factor berurutan dengan label nama bulan</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>aq <span class="ot">&lt;-</span> airquality</span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>aq<span class="sc">$</span>Month <span class="ot">&lt;-</span> <span class="fu">factor</span>(aq<span class="sc">$</span>Month, <span class="at">levels =</span> <span class="dv">5</span><span class="sc">:</span><span class="dv">9</span>,</span>
+<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a><span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Mei"</span>, <span class="st">"Jun"</span>, <span class="st">"Jul"</span>, <span class="st">"Agu"</span>, <span class="st">"Sep"</span>), <span class="at">ordered =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb90-5"><a href="#cb90-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb90-6"><a href="#cb90-6" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(aq<span class="sc">$</span>Month)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Mei Jun Jul Agu Sep 
+ 31  30  31  31  30 </code></pre>
+</div>
+</div>
+</section>
+<section id="tugas-3-hitung-rata-rata-ozon-per-bulan-dengan-mengabaikan-nilai-hilang" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-3-hitung-rata-rata-ozon-per-bulan-dengan-mengabaikan-nilai-hilang">Tugas 3: Hitung rata-rata ozon per bulan dengan mengabaikan nilai hilang</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(Ozone <span class="sc">~</span> Month, <span class="at">data =</span> aq, <span class="at">FUN =</span> mean) <span class="co"># baris dengan NA otomatis diabaikan</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Month    Ozone
+1   Mei 23.61538
+2   Jun 29.44444
+3   Jul 59.11538
+4   Agu 59.96154
+5   Sep 31.44828</code></pre>
+</div>
+</div>
+</section>
+<section id="tugas-4-konversi-temp-ke-c-dan-kelvin-lalu-jelaskan-mengapa-rasio-suhu-hanya-sah-pada-kelvin" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-4-konversi-temp-ke-c-dan-kelvin-lalu-jelaskan-mengapa-rasio-suhu-hanya-sah-pada-kelvin">Tugas 4: Konversi Temp ke °C dan Kelvin, lalu jelaskan mengapa rasio suhu hanya sah pada Kelvin</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>aq<span class="sc">$</span>Temp_C <span class="ot">&lt;-</span> (aq<span class="sc">$</span>Temp <span class="sc">-</span> <span class="dv">32</span>) <span class="sc">*</span> <span class="dv">5</span> <span class="sc">/</span> <span class="dv">9</span></span>
+<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a>aq<span class="sc">$</span>Temp_K <span class="ot">&lt;-</span> aq<span class="sc">$</span>Temp_C <span class="sc">+</span> <span class="fl">273.15</span></span>
+<span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a>suhu_ekstrem <span class="ot">&lt;-</span> aq[<span class="fu">c</span>(<span class="fu">which.min</span>(aq<span class="sc">$</span>Temp), <span class="fu">which.max</span>(aq<span class="sc">$</span>Temp)), <span class="fu">c</span>(<span class="st">"Temp"</span>, <span class="st">"Temp_C"</span>, <span class="st">"Temp_K"</span>)]</span>
+<span id="cb94-4"><a href="#cb94-4" aria-hidden="true" tabindex="-1"></a>suhu_ekstrem</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Temp   Temp_C   Temp_K
+5     56 13.33333 286.4833
+120   97 36.11111 309.2611</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(suhu_ekstrem[<span class="dv">2</span>, ] <span class="sc">/</span> suhu_ekstrem[<span class="dv">1</span>, ], <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     Temp Temp_C Temp_K
+120 1.732  2.708   1.08</code></pre>
+</div>
+</div>
+<p><strong>Jawaban:</strong> Hari terpanas “tampak” 1.73 kali lebih panas dalam °F dan 2.71 kali dalam °C, tetapi hanya 1.08 kali dalam Kelvin. Hanya Kelvin yang nolnya mutlak, sehingga hanya rasio Kelvin yang bermakna secara fisik.</p>
+</section>
+<section id="tugas-5-tentukan-feature-dan-target" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-5-tentukan-feature-dan-target">Tugas 5: Tentukan feature dan target</h4>
+<p>Jika tujuannya memprediksi kadar ozon dari kondisi cuaca, tentukan feature, target, dan jenis tugasnya.</p>
+<p><strong>Jawaban:</strong> Target = Ozone (rasio) sehingga tugasnya <strong>regresi;</strong> feature =<strong>Solar.R, Wind, Temp, dan Month. Day</strong> sebaiknya tidak dipakai langsung karena hanya urutan tanggal.</p>
+</section>
+<section id="tugas-6-tantangan-ubah-ke-format-long" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-6-tantangan-ubah-ke-format-long">Tugas 6 (Tantangan): Ubah ke format long</h4>
+<p>Ubah kolom <strong>Ozone, Wind, dan Temp</strong> untuk 3 hari pertama menjadi format <em>long</em> dengan kolom variabel dan nilai.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>aq3 <span class="ot">&lt;-</span> airquality[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="fu">c</span>(<span class="st">"Month"</span>, <span class="st">"Day"</span>, <span class="st">"Ozone"</span>, <span class="st">"Wind"</span>, <span class="st">"Temp"</span>)]</span>
+<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a>aq3_long <span class="ot">&lt;-</span> <span class="fu">reshape</span>(aq3, <span class="at">direction =</span> <span class="st">"long"</span>, <span class="at">varying =</span> <span class="fu">c</span>(<span class="st">"Ozone"</span>, <span class="st">"Wind"</span>, <span class="st">"Temp"</span>),</span>
+<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb98-4"><a href="#cb98-4" aria-hidden="true" tabindex="-1"></a><span class="at">v.names =</span> <span class="st">"nilai"</span>, <span class="at">timevar =</span> <span class="st">"variabel"</span>,</span>
+<span id="cb98-5"><a href="#cb98-5" aria-hidden="true" tabindex="-1"></a><span class="at">times =</span> <span class="fu">c</span>(<span class="st">"Ozone"</span>, <span class="st">"Wind"</span>, <span class="st">"Temp"</span>), <span class="at">idvar =</span> <span class="fu">c</span>(<span class="st">"Month"</span>, <span class="st">"Day"</span>))</span>
+<span id="cb98-6"><a href="#cb98-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb98-7"><a href="#cb98-7" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(aq3_long) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb98-8"><a href="#cb98-8" aria-hidden="true" tabindex="-1"></a>aq3_long</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Month Day variabel nilai
+1     5   1    Ozone  41.0
+2     5   2    Ozone  36.0
+3     5   3    Ozone  12.0
+4     5   1     Wind   7.4
+5     5   2     Wind   8.0
+6     5   3     Wind  12.6
+7     5   1     Temp  67.0
+8     5   2     Temp  72.0
+9     5   3     Temp  74.0</code></pre>
+</div>
+</div>
+<p><strong>Catatan:</strong> format <em>long</em> seperti ini praktis untuk visualisasi banyak variabel sekaligus, tetapi perhatikan bahwa kolom nilai kini mencampur satuan berbeda (ppb, mil/jam, °F) – jangan meringkasnya bersama-sama.</p>
+</section>
+</section>
+<section id="latihan-tambahan-self-check" class="level3" data-number="2.7.2">
+<h3 data-number="2.7.2" class="anchored" data-anchor-id="latihan-tambahan-self-check"><span class="header-section-number">2.7.2</span> Latihan Tambahan (Self-Check)</h3>
+<p>Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada komentar kode.</p>
+<p><strong>Soal A</strong>. Tentukan skala pengukuran: (1) nomor punggung pemain, (2) peringkat klasemen liga, (3) skor TOEFL, (4) waktu lari 100 m, (5) tahun berdirinya perusahaan, (6) jumlah karyawan, (7) tingkat keparahan gempa pada skala MMI (I–XII).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
+<span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (1) Nominal (2) Ordinal (3) Interval (skor tanpa nol mutlak)</span></span>
+<span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a><span class="co"># (4) Rasio (5) Interval (tahun 0 bukan "tidak ada waktu")</span></span>
+<span id="cb100-4"><a href="#cb100-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (6) Rasio (7) Ordinal (tingkatan intensitas, jarak tidak setara)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Soal B</strong>. Tentukan apakah data berikut diskrit atau kontinu: (1) jumlah SKS yang diambil, (2) IPK, (3) volume air hujan harian, (4) jumlah kendaraan yang melintas per jam, (5) usia dalam tahun.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
+<span id="cb101-2"><a href="#cb101-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (1) Diskrit (2) Kontinu (dalam rentang 0-4, dibulatkan 2 desimal)</span></span>
+<span id="cb101-3"><a href="#cb101-3" aria-hidden="true" tabindex="-1"></a><span class="co"># (3) Kontinu (4) Diskrit</span></span>
+<span id="cb101-4"><a href="#cb101-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (5) Kontinu (usia terus bertambah; bilangan bulat hanya akibat pencatatan)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Soal C</strong>. Diberikan vektor <strong>kelas hotel</strong> &lt;- c<strong>(“Bintang 3”, “Bintang 5”, “Bintang 4”,“Bintang 3”, “Bintang 5”, “Bintang 3”)</strong>. Ubah menjadi <em>ordered factor</em>, tampilkan frekuensinya sesuai urutan, lalu tentukan medianya.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>kelas_hotel <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Bintang 3"</span>, <span class="st">"Bintang 5"</span>, <span class="st">"Bintang 4"</span>, <span class="st">"Bintang 3"</span>, <span class="st">"Bintang 5"</span>, <span class="st">"Bintang 3"</span>)</span>
+<span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb102-3"><a href="#cb102-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban yang benar:</span></span>
+<span id="cb102-4"><a href="#cb102-4" aria-hidden="true" tabindex="-1"></a>kelas_hotel <span class="ot">&lt;-</span> <span class="fu">factor</span>(kelas_hotel, </span>
+<span id="cb102-5"><a href="#cb102-5" aria-hidden="true" tabindex="-1"></a>                      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Bintang 3"</span>, <span class="st">"Bintang 4"</span>, <span class="st">"Bintang 5"</span>),</span>
+<span id="cb102-6"><a href="#cb102-6" aria-hidden="true" tabindex="-1"></a>                      <span class="at">ordered =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb102-7"><a href="#cb102-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb102-8"><a href="#cb102-8" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(kelas_hotel)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>kelas_hotel
+Bintang 3 Bintang 4 Bintang 5 
+        3         1         2 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(kelas_hotel)[<span class="fu">median</span>(<span class="fu">as.integer</span>(kelas_hotel))] <span class="co"># median</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Bintang 3"</code></pre>
+</div>
+</div>
+<p><strong>Soal D</strong>. Seorang analis menyatakan: “Kota A (suhu rata-rata 30 °C) dua kali lebih panas daripada Kota B (15 °C).” Apakah pernyataan ini benar? Buktikan dengan R.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
+<span id="cb106-2"><a href="#cb106-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">A =</span> <span class="dv">30</span>, <span class="at">B =</span> <span class="dv">15</span>) <span class="sc">+</span> <span class="fl">273.15</span> <span class="co"># 303.15 K dan 288.15 K</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     A      B 
+303.15 288.15 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a>(<span class="dv">30</span> <span class="sc">+</span> <span class="fl">273.15</span>) <span class="sc">/</span> (<span class="dv">15</span> <span class="sc">+</span> <span class="fl">273.15</span>) <span class="co"># rasio sebenarnya ~ 1.052</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.052056</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pernyataan KELIRU: °C berskala interval. Yang benar: Kota A lebih panas 15 °C daripada Kota B.</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="kesalahan-umum-dalam-jenis-data-dan-skala-pengukuran" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="kesalahan-umum-dalam-jenis-data-dan-skala-pengukuran"><span class="header-section-number">2.8</span> Kesalahan Umum dalam Jenis Data dan Skala Pengukuran</h2>
+<ol type="1">
+<li><strong>Menghitung mean dari kode kategori</strong> – misalnya “rata-rata gender = 1,46” atau “rata-rata kode provinsi”.</li>
+<li><strong>Menganggap semua angka sebagai kuantitatif</strong> – nomor punggung, kode pos, dan NIM adalah label.</li>
+<li><strong>Membuat pernyataan rasio pada skala interval</strong> – “20 °C dua kali lebih panas dari 10 °C”.</li>
+<li><strong>Mengira pembulatan membuat data menjadi diskrit</strong> – usia “21 tahun” tetap kontinu.</li>
+<li><strong>Membiarkan data ordinal sebagai teks</strong> – R mengurutkannya menurut abjad sehingga grafik dan tabel menjadi tidak logis.</li>
+<li><strong>Memakai as.numeric() langsung pada factor berisi angka</strong> – hasilnya nomor level;gunakan as.numeric(as.character(x)).</li>
+<li><strong>Membiarkan angka tersimpan sebagai teks</strong> (“Rp 12.500”) – perhitungan menghasilkan NA.</li>
+<li><strong>Memakai data sekunder tanpa membaca metadata</strong> – satuan (°F vs °C) atau kode (5= Mei) disalahartikan.</li>
+<li><strong>Memasukkan kolom ID sebagai feature</strong> – model menghafal, bukan belajar.</li>
+<li><strong>Menganalisis data dalam format wide</strong> ketika sebuah variabel tersembunyi di nama kolom ubah ke format long terlebih dahulu.</li>
+<li><strong>Merata-ratakan satu butir Likert tanpa menyatakan asumsi</strong> – laporkan median/frekuensi, atau nyatakan asumsi interval secara eksplisit.</li>
+</ol>
+</section>
+<section id="cheat-sheet-fungsi-r-yang-digunakan" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">2.9</span> Cheat Sheet: Fungsi R yang Digunakan</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Fungsi</th>
+<th style="text-align: left;">Kegunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>class(x),str(df)</strong></td>
+<td style="text-align: left;"><em>Memeriksa tipe data</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>integer (2L), numeric</strong></td>
+<td style="text-align: left;"><em>Tipe bilangan bulat dan desimal</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>factor(x, levels, labels)</strong></td>
+<td style="text-align: left;"><em>Data nominal; memberi label pada kode</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>factor(x, levels, ordered = TRUE)</strong></td>
+<td style="text-align: left;"><em>Data ordinal</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>levels(x)</strong></td>
+<td style="text-align: left;"><em>Melihat kategori dan urutannya</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>as.integer(f)</strong></td>
+<td style="text-align: left;"><em>Nomor urut level sebuah factor</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>as.numeric(as.character(f))</strong></td>
+<td style="text-align: left;"><em>Mengonversi factor berisi angka menjadi angka sebenarnya</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>as.character(x)</strong></td>
+<td style="text-align: left;"><em>Mengubah menjadi teks</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>gsub(“[^0-9]”, ““, x)</strong></td>
+<td style="text-align: left;"><em>Membuang karakter selain angka</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>read.csv(text = …) /read.csv(“file.csv”</strong>)</td>
+<td style="text-align: left;"><em>Membaca data CSV</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>is.na(x), colSums(is.na(df))</strong></td>
+<td style="text-align: left;"><em>Mendeteksi dan menghitung nilai hilang</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>table(x), prop.table(table(x))</strong></td>
+<td style="text-align: left;"><em>Frekuensi dan proporsi</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>within(df, {…})</strong></td>
+<td style="text-align: left;"><em>Mengubah beberapa kolom sekaligus</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>reshape(df, direction = “long”)</strong></td>
+<td style="text-align: left;"><em>Mengubah format wide menjadi long</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>aggregate(y ~ g, data, FUN)</strong></td>
+<td style="text-align: left;"><em>Ringkasan per kelompok</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>setdiff(a, b)</strong></td>
+<td style="text-align: left;"><em>Elemen a yang tidak ada di b (memilih kolom feature)</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>mapply(f, …)</strong></td>
+<td style="text-align: left;"><em>Menerapkan fungsi ke beberapa vektor secara berpasangan</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>data(nama), ?nama</strong></td>
+<td style="text-align: left;"><em>Memuat dataset bawaan dan membaca dokumentasinya</em></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="glosarium-istilah" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="glosarium-istilah"><span class="header-section-number">2.10</span> Glosarium Istilah</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Istilah</th>
+<th style="text-align: left;">Definisi Singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Data Kualitatif</strong></td>
+<td style="text-align: left;"><em>Data berupa label atau kategori</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Data Kuantitatif</strong></td>
+<td style="text-align: left;"><em>Data berupa angka hasil menghitung atau mengukur</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Data Diskrit</strong></td>
+<td style="text-align: left;"><em>Data kuantitatif yang nilainya terhitung (hasil menghitung)</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Data Kontinu</strong></td>
+<td style="text-align: left;"><em>Data kuantitatif yang dapat bernilai berapa pun dalam suatu rentang (hasil mengukur)</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Data Primer</strong></td>
+<td style="text-align: left;"><em>Data yang dikumpulkan sendiri untuk tujuan penelitian</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Data Sekunder</strong></td>
+<td style="text-align: left;"><em>Data yang dikumpulkan pihak lain dan dipakai ulang</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Metadata / Kamus Data</strong></td>
+<td style="text-align: left;"><em>Keterangan arti, satuan, kode, dan asal-usul setiap variabel</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Skala Nominal</strong></td>
+<td style="text-align: left;"><em>Skala yang hanya membedakan kategori</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Skala Ordinal</strong></td>
+<td style="text-align: left;"><em>Skala kategori yang dapat diurutkan, jarak tidak pasti setara</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Skala Interval</strong></td>
+<td style="text-align: left;"><em>Skala dengan jarak setara tetapi tanpa nol mutlak</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Skala Rasio</strong></td>
+<td style="text-align: left;"><em>Skala dengan jarak setara dan nol mutlak;perbandingan bermakna</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Nol Mutlak</strong></td>
+<td style="text-align: left;"><em>Titik nol yang berarti “tidak ada sama sekali”</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Factor</strong></td>
+<td style="text-align: left;"><em>Tipe data R untuk variabel kategorik</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Ordered Factor</strong></td>
+<td style="text-align: left;"><em>Factor yang kategorinya memiliki urutan</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Observasi</strong></td>
+<td style="text-align: left;"><em>Satu baris data (satu unit yang diamati)</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Feature</strong></td>
+<td style="text-align: left;"><em>Variabel masukan untuk memprediksi (variabel independen)</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Target</strong></td>
+<td style="text-align: left;"><em>Variabel yang ingin diprediksi (variabel dependen)</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Tidy Data</strong></td>
+<td style="text-align: left;"><em>Data dengan satu variabel per kolom, satu observasi per baris, satu nilai per sel</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Format Wide / Long</strong></td>
+<td style="text-align: left;"><em>Susunan data dengan pengukuran berulang sebagai kolom / sebagai baris</em></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="rangkuman-dan-kesimpulan" class="level2" data-number="2.11">
+<h2 data-number="2.11" class="anchored" data-anchor-id="rangkuman-dan-kesimpulan"><span class="header-section-number">2.11</span> Rangkuman dan Kesimpulan</h2>
+<ol type="1">
+<li><p><strong>Data kualitatif</strong> berupa kategori; <strong>data kuantitatif</strong> berupa angka yang bermakna secara aritmetika. Data kuantitatif dibagi menjadi <strong>diskrit</strong> (menghitung) dan <strong>kontinu</strong> (mengukur).</p></li>
+<li><p><strong>Data primer</strong> dikumpulkan sendiri, <strong>data sekunder</strong> dipakai ulang. Data sekunder wajib disertai <strong>metadata.</strong></p></li>
+<li><p><strong>Skala pengukuran</strong> – nominal, ordinal, interval, rasio – bersifat bertingkat. Makin tinggi skalanya, makin banyak operasi yang sah. Rasio “dua kali lipat” hanya sah pada skala rasio.</p></li>
+<li><p><strong>Tipe data di R harus mencerminkan skala:</strong> factor untuk nominal, ordered untuk ordinal, numeric untuk interval/rasio. R hanya tahu tipe penyimpanan; maknanya ditentukan analis.</p></li>
+<li><p><strong>Dataset tidy</strong> menempatkan observasi di baris dan variabel di kolom. Dalam <em>machine learning</em>, variabel dibagi menjadi <strong>feature dan target</strong>, dan skala target menentukan jenis tugas (klasifikasi atau regresi).</p></li>
+</ol>
+<p><strong>Jembatan ke sesi berikutnya:</strong> setelah memahami <strong>jenis</strong> data, Pertemuan 3 membahas <strong>bagaimana data diperoleh</strong>, metode pengumpulan data, teknik <em>sampling probabilitas dan non-probabilitas</em>, serta berbagai bentuk <strong>bias</strong> yang dapat merusak kesimpulan.</p>
+</section>
+<section id="referensi-pendukung" class="level2" data-number="2.12">
+<h2 data-number="2.12" class="anchored" data-anchor-id="referensi-pendukung"><span class="header-section-number">2.12</span> Referensi Pendukung</h2>
+<p>Materi ini merangkum topik jenis data dan skala pengukuran (<em>types of data and levels of measurement</em>) yang umum dibahas pada bab awal buku teks pengantar statistika bisnis/data science.</p>
+<p>Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:</p>
+<ul>
+<li>Modul/slide perkuliahan “Introduction to Statistics (SDT-1102)” – Pertemuan 2: Jenis Data dan Skala Pengukuran.</li>
+<li>Stevens, S. S. (1946). On the Theory of Scales of Measurement. Science, 103(2684), 677–680.</li>
+<li>Wickham, H. (2014). Tidy Data. Journal of Statistical Software, 59(10).</li>
+<li>Dokumentasi resmi <strong>R: ?factor, ?read.csv, ?reshape, ?airquality, ?iris</strong> (dapat diakses langsung di R/RStudio).</li>
+</ul>
+
+
+</section>
 
 </main> <!-- /main -->
 <script>
@@ -740,8 +2626,8 @@ document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((li
   </script>
 <nav class="page-navigation" aria-label="Halaman">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/bab-1.html" class="pagination-link" aria-label="bab-1.html">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">bab-1.html</span></span>
+      <a href="../chapters/bab-1.html" class="pagination-link" aria-label="Konsep Dasar Data dan Statistika">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Konsep Dasar Data dan Statistika</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -755,5 +2641,5 @@ document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((li
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/pakardata1/ebook-template-quarto.git/edit/main/chapters/bab-2.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pakardata1/ebook-template-quarto.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></div></div></footer><script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pakardata1/ebook-template-quarto.git/edit/main/chapters/bab-2.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/pakardata1/ebook-template-quarto.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></div></div></footer><script src="../site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>
