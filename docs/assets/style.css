@@ -249,3 +249,95 @@ p::selection {
 p::-moz-selection {
   background: none;
 }
+/* =========================================
+   1. TEKS, KETERANGAN & BLOK KODE
+   ========================================= */
+body {
+  text-align: left;
+  line-height: 1.75;
+  color: #1e293b; /* Slate Navy gelap agar kontras dan nyaman dibaca */
+  background: linear-gradient(180deg, #f0fdfa 0%, #eff6ff 50%, #f8fafc 100%);
+  background-attachment: fixed;
+}
+
+.book.font-family-0 {
+  font-family: 'Source Sans Pro', arial, sans-serif;
+}
+
+.book .book-header.fixed {
+  font-family: 'Pacifico', sans-serif;
+  background: linear-gradient(135deg, #0d9488 0%, #1d4ed8 55%, #0f172a 100%);
+  color: #ffffff;
+  border-bottom: none;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+}
+
+/* Memastikan ikon dan teks navigasi di header tetap putih terang */
+.book .book-header.fixed a,
+.book .book-header.fixed .btn {
+  color: #f0fdfa !important;
+}
+
+.book .book-header.fixed a:hover,
+.book .book-header.fixed .btn:hover {
+  color: #ffffff !important;
+  opacity: 0.85;
+}
+
+.title {
+  font-family: 'Pacifico', sans-serif;
+  background: linear-gradient(90deg, #0d9488, #1d4ed8, #0f172a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.book .book-body .page-wrapper .page-inner {
+  max-width: 850px !important;
+  margin: 0 auto;
+}
+/* =========================================
+   1. TEKS, KETERANGAN & BLOK KODE
+   ========================================= */
+body {
+  text-align: left;
+  line-height: 1.75;
+  color: #3c2415; /* Cokelat gelap hangat untuk mengurangi silau */
+  background: linear-gradient(180deg, #fffbeb 0%, #fff7ed 55%, #fef2f2 100%);
+  background-attachment: fixed;
+}
+
+.book.font-family-0 {
+  font-family: 'Source Sans Pro', arial, sans-serif;
+}
+
+.book .book-header.fixed {
+  font-family: 'Pacifico', sans-serif;
+  background: linear-gradient(135deg, #d97706 0%, #c2410c 60%, #9a3412 100%);
+  color: #fffbeb;
+  border-bottom: none;
+  box-shadow: 0 2px 8px rgba(154, 52, 18, 0.18);
+}
+
+/* Memastikan ikon dan teks navigasi di header tetap terang */
+.book .book-header.fixed a,
+.book .book-header.fixed .btn {
+  color: #fef3c7 !important;
+}
+
+.book .book-header.fixed a:hover,
+.book .book-header.fixed .btn:hover {
+  color: #ffffff !important;
+  opacity: 0.85;
+}
+
+.title {
+  font-family: 'Pacifico', sans-serif;
+  background: linear-gradient(90deg, #d97706, #c2410c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.book .book-body .page-wrapper .page-inner {
+  max-width: 850px !important;
+  margin: 0 auto;
+}
