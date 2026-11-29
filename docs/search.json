@@ -14,7 +14,17 @@
     "href": "index.html#penulis",
     "title": "Pengantar Statistika",
     "section": "Penulis",
-    "text": "Penulis\n\n\n\nFoto Arjuna Agustrimono Sitompul\n\n\nArjuna Agustrimono Sitompul merupakan mahasiswa aktif Program Studi Sains Data di Institut Teknologi Sains Bandung (ITSB). Sebagai pembelajar di bidang sains data, ia memiliki ketertarikan besar pada analisis statistika, eksplorasi data, visualisasi, serta pemrograman untuk pengolahan data.\nSelama menempuh perkuliahan, Arjuna terus mengasah kemampuannya dalam menggunakan bahasa pemrograman yang umum digunakan dalam analisis data, seperti R (melalui RStudio) dan Python, serta memanfaatkan Quarto untuk menyusun dokumen dan laporan berbasis data secara terstruktur. Penyusunan eBook ini menjadi bagian dari proses belajarnya dalam mendalami konsep dasar statistika sekaligus menuangkannya ke dalam bahan bacaan yang mudah dipahami oleh sesama mahasiswa maupun pembaca pemula.",
+    "text": "Penulis",
+    "crumbs": [
+      "Kata Pengantar"
+    ]
+  },
+  {
+    "objectID": "index.html#penulis-1",
+    "href": "index.html#penulis-1",
+    "title": "Pengantar Statistika",
+    "section": "Penulis",
+    "text": "Penulis\nArjuna Agustrimono Sitompul merupakan mahasiswa aktif Program Studi Sains Data di Institut Teknologi Sains Bandung (ITSB). Sebagai pembelajar di bidang sains data, ia memiliki ketertarikan besar pada analisis statistika, eksplorasi data, visualisasi, serta pemrograman untuk pengolahan data.\nSelama menempuh perkuliahan, Arjuna terus mengasah kemampuannya dalam menggunakan bahasa pemrograman yang umum digunakan dalam analisis data, seperti R (melalui RStudio) dan Python, serta memanfaatkan Quarto untuk menyusun dokumen dan laporan berbasis data secara terstruktur. Penyusunan eBook ini menjadi bagian dari proses belajarnya dalam mendalami konsep dasar statistika sekaligus menuangkannya ke dalam bahan bacaan yang mudah dipahami oleh sesama mahasiswa maupun pembaca pemula.",
     "crumbs": [
       "Kata Pengantar"
     ]

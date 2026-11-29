@@ -3,7 +3,7 @@ project:
   output-dir: docs
   resources:
     - .nojekyll
-    - images/author/Bakti.png
+    - images/author/arjuna.jpg
     - epub-reader.html
     - assets/epub-reader.js
 
@@ -16,6 +16,8 @@ book:
   repo-url: https://github.com/pakardata1/ebook-template-quarto.git
   repo-actions: [edit, issue]
   sidebar:
+    logo: "images/author/arjuna.jpg"
+    style: "docked"
     tools:
       - icon: file-pdf
         href: Quarto-Template.pdf
