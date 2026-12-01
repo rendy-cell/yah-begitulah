@@ -4,20 +4,16 @@ subtitle: "Praktikum 10: Introduction to Statistics"
 author: "Arjuna Agustrimono Sitompul"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
 
-output:
-  rmdformats::readthedown:
-    self_contained: false
-    lib_dir: libs
-    thumbnails: true
-    lightbox: true
-    gallery: true
-    number_sections: true
-    toc_depth: 3
-    df_print: "paged"
-    code_folding: "show"
-    code_download: no
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: show
+    df-print: paged
+    embed-resources: true
+    css: style.css
 
-css: "style.css"
 editor_options:
   markdown:
     wrap: 72
@@ -83,6 +79,9 @@ Melanjutkan latihan Pertemuan 9: mesin kopi bubuk seharusnya mengisi rata-rata 2
 Jika mesin benar ($\mu = 250$), maka menurut CLT $\bar{x} \sim N(250,\ 6/\sqrt{36} = 1)$. Kita lihat seberapa "jauh" 247,6 dari distribusi tersebut:
 
 ```{r}
+#| message: false
+#| warning: false
+
 library(plotly)
 
 mu0 <- 250
@@ -196,11 +195,7 @@ $\alpha$ adalah batas peluang kesalahan Tipe I yang bersedia kita tanggung—pel
 
 Statistik uji mengukur seberapa jauh estimasi sampel dari nilai $H_0$, dalam satuan *standard error*:
 
-$$
-\text{statistik uji} = \frac{\text{estimasi} - \text{nilai di } H_0}{SE}
-\qquad\qquad
-z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
-$$
+$$\text{statistik uji} = \frac{\text{estimasi} - \text{nilai di } H_0}{SE} \qquad\qquad z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}$$
 
 ```{r}
 z_hitung <- (xbar - mu0) / se
@@ -219,6 +214,9 @@ c(Dua_arah = qnorm(1 - alpha / 2), Kanan = qnorm(1 - alpha), Kiri = qnorm(alpha)
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+
 library(plotly)
 
 x <- seq(-4, 4, length.out = 800)
@@ -290,6 +288,9 @@ p_dua
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+
 library(plotly)
 
 x <- seq(-4, 4, length.out = 800)
@@ -471,6 +472,9 @@ mean(p_values_H0 <= 0.05)
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+
 library(plotly)
 
 h <- hist(p_values_H0, breaks = seq(0, 1, by = 0.05), plot = FALSE)
@@ -532,6 +536,9 @@ Dengan $n = 36$, uji hanya mendeteksi selisih 2 gram sekitar 52% dari waktu; sek
 ### Kurva Power: Faktor yang Memengaruhi
 
 ```{r}
+#| message: false
+#| warning: false
+
 library(plotly)
 
 mu_seq <- seq(245, 255, by = 0.05)

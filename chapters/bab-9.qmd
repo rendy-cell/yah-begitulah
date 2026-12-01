@@ -4,20 +4,16 @@ subtitle: "Practicum 09: Sampling Distribution dan Estimasi"
 author: "Arjuna Agustrimono Sitompul"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
 
-output:
-  rmdformats::readthedown:
-    self_contained: false
-    lib_dir: libs
-    thumbnails: true
-    lightbox: true
-    gallery: true
-    number_sections: true
-    toc_depth: 3
-    df_print: "paged"
-    code_folding: "show"
-    code_download: no
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: show
+    df-print: paged
+    embed-resources: true
+    css: style.css
 
-css: "style.css"
 editor_options:
   markdown:
     wrap: 72
@@ -94,6 +90,9 @@ c(N = N, mu = round(mu, 3), sigma = round(sigma, 3))
 ```
 
 ```{r}
+#| fig-width: 10
+#| fig-height: 3.5
+
 set.seed(1)
 satu_sampel <- sample(populasi, 40)
 banyak_rata <- replicate(10000, mean(sample(populasi, 40)))
@@ -104,6 +103,7 @@ hist(satu_sampel, breaks = 12, col = "#fdae6b", border = "white", main = "Satu s
      xlab = "Jam per hari", xlim = c(0, 20))
 hist(banyak_rata, breaks = 40, col = "#a1d99b", border = "white",
      main = "Sampling distribution x-bar", xlab = "Rata-rata sampel (n = 40)")
+
 ```
 
 ```{r}
@@ -160,6 +160,9 @@ ini $n/N = 0{,}2\%$, sehingga koreksi dapat diabaikan.
 ### Pengaruh Ukuran Sampel
 
 ```{r}
+#| fig-width: 10
+#| fig-height: 3.5
+
 set.seed(2)
 n_list <- c(5, 20, 80)
 par(mfrow = c(1, 3))
@@ -207,6 +210,9 @@ statistika inferensial—bukan karena data selalu normal, tetapi karena
 ### Demonstrasi pada Tiga Bentuk Populasi
 
 ```{r}
+#| fig-width: 10
+#| fig-height: 10
+
 set.seed(3)
 pop_bentuk <- list(
   "Seragam" = runif(20000, 0, 10),
@@ -332,6 +338,9 @@ kable(tabel_proporsi, align = c("l", "l"), escape = FALSE) |>
 ```
 
 ```{r}
+#| fig-width: 10
+#| fig-height: 3.5
+
 p_benar <- 0.08
 set.seed(5)
 par(mfrow = c(1, 3))
