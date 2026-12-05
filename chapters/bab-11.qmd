@@ -1,0 +1,759 @@
+---
+title: "Uji z dan Uji t"
+subtitle: "Praktikum 11: Introduction to Statistics"
+author: "Arjuna Agustrimono Sitompul"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: show
+    df-print: paged
+    embed-resources: true
+    css: style.css
+
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+<div style="text-align:center;">
+
+```{=html}
+<img class="zoom-img"
+     src="../arjuna.jpg"
+     style="width:250px;height:250px;border-radius:50%;
+            border:2px solid #2c3e50;
+            display:block;margin:auto;" />
+```
+
+<h3 class="zoom-text" style="margin-top:12px;">Arjuna Agustrimono Sitompul</h3>
+
+<p style="text-align:center;font-size:14px;margin-top:3px;">
+<a class="zoom-link" href="https://www.linkedin.com/in/arjuna-agustrimono-sitompul-0543b1427" target="_blank" rel="noopener noreferrer"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" class="zoom-icon" style="width:16px;height:16px;vertical-align:middle;" /> LinkedIn
+</a>
+<span style="margin:0 6px;">|</span>
+<a class="zoom-link" href="https://github.com/rendy-cell" target="_blank" rel="noopener noreferrer"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" class="zoom-icon" style="width:16px;height:16px;vertical-align:middle;" /> GitHub
+</a>
+<span style="margin:0 6px;">|</span>
+<a class="zoom-link" href="mailto:arjunaastpl13@gmail.com"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" class="zoom-icon" style="width:16px;height:16px;vertical-align:middle;" /> Email
+</a>
+</p>
+
+<p class="zoom-text" style="max-width:520px;margin:10px auto;text-align:center;
+          font-size:13.8px;line-height:1.5;color:#333;">
+Mahasiswa <strong>Sains Data</strong> di <strong>Institut Teknologi Sains Bandung (ITSB)</strong>,
+<br>Aktif mempelajari analisis statistik, dan mengasah keterampilan analitikal untuk menjadi
+<strong>Professional Data Analyst</strong>
+</p>
+
+</div>
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+
+## Pendahuluan
+
+### Latar Belakang
+
+Pertemuan 10 membangun kerangka uji hipotesis dengan satu kendaraan: uji z satu sampel dengan $\sigma$ diketahui. Di dunia nyata, pertanyaan yang muncul lebih beragam:
+
+- "Apakah rata-rata waktu penyelesaian tiket support memenuhi target 24 jam?" – satu kelompok dibandingkan dengan sebuah angka.
+- "Apakah desain halaman checkout baru lebih cepat daripada desain lama?" – dua kelompok independen.
+- "Apakah skor karyawan meningkat setelah pelatihan?" – dua pengukuran pada orang yang sama.
+
+Selain itu, $\sigma$ populasi hampir tidak pernah diketahui. Pertemuan ini membahas keluarga uji z dan uji t yang menjawab ketiga jenis pertanyaan tersebut, termasuk cara memilih uji yang tepat, memeriksa asumsinya, dan menafsirkan output R.
+
+### Tujuan Pembelajaran
+
+Setelah menyelesaikan praktikum ini, mahasiswa mampu:
+
+1. Memilih uji yang tepat (z atau t; satu sampel, dua sampel independen, atau berpasangan) berdasarkan desain data.
+2. Melakukan uji z satu sampel dan uji z dua sampel.
+3. Melakukan uji t satu sampel, uji t dua sampel independen (pooled dan Welch), dan uji t berpasangan, baik secara manual maupun dengan `t.test()`.
+4. Memeriksa asumsi masing-masing uji.
+5. Menafsirkan statistik t/z, derajat bebas, p-value, selang kepercayaan, dan besar efek (Cohen's d), lalu melaporkannya dengan benar.
+
+### Peta Alur Belajar
+
+| Tahap | Bagian | Fokus |
+|---|---|---|
+| 1 | Memilih Uji | Pohon keputusan z vs t; satu, dua, berpasangan |
+| 2 | Uji z | Satu sampel; dua sampel |
+| 3 | Distribusi t dan Asumsinya | Derajat bebas; normalitas; ketahanan |
+| 4 | Uji t Satu Sampel | Membandingkan satu mean dengan target |
+| 5 | Uji t Independen | Pooled vs Welch; besar efek |
+| 6 | Uji t Berpasangan | Data before-after; mengapa pasangan penting |
+| 7 | Menafsirkan dan Melaporkan | Membaca output `t.test()` |
+| 8–9 | Studi Kasus & Latihan Mandiri | Evaluasi program pelatihan; dataset sleep dan ToothGrowth |
+| 10–12 | Referensi Praktis | Kesalahan umum, cheat sheet R, glosarium |
+
+Praktikum ini hanya menggunakan base R (tidak memerlukan instalasi paket tambahan).
+
+## Memilih Uji yang Tepat
+
+### Pertanyaan Kunci
+
+| Pertanyaan | Pilihan |
+|---|---|
+| 1. Berapa kelompok/pengukuran yang dibandingkan? | Satu kelompok vs angka acuan; dua kelompok |
+| 2. Jika dua, apakah datanya berpasangan? | Unit yang sama diukur dua kali (atau dipasangkan) vs unit berbeda |
+| 3. Apakah $\sigma$ populasi diketahui? | Ya (atau $n$ sangat besar) → z; tidak → t |
+
+### Tabel Ringkas
+
+| Desain | $\sigma$ diketahui | $\sigma$ tidak diketahui | Fungsi R |
+|---|---|---|---|
+| Satu sampel vs $\mu_0$ | Uji z satu sampel | Uji t satu sampel ($df = n - 1$) | `t.test(x, mu = mu0)` |
+| Dua sampel independen | Uji z dua sampel | Uji t independen (Welch atau pooled) | `t.test(x, y)` |
+| Dua pengukuran berpasangan | (jarang) | Uji t berpasangan ($df = n - 1$ pasangan) | `t.test(x, y, paired = TRUE)` |
+
+Dalam praktik, uji t adalah pilihan bawaan. Uji z dipakai bila $\sigma$ benar-benar diketahui dari proses yang stabil (misalnya spesifikasi mesin) atau bila sampel sangat besar sehingga $s \approx \sigma$ dan distribusi t praktis sama dengan normal.
+
+## Uji z
+
+### Uji z Satu Sampel (Ringkasan)
+
+$$
+z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
+$$
+
+```{r uji-z1}
+uji_z1 <- function(x, mu0, sigma, arah = c("dua", "kanan", "kiri")) {
+  arah <- match.arg(arah)
+  z <- (mean(x) - mu0) / (sigma / sqrt(length(x)))
+  p <- switch(arah,
+              dua   = 2 * pnorm(-abs(z)),
+              kanan = 1 - pnorm(z),
+              kiri  = pnorm(z))
+  c(x_bar = mean(x), z = z, p_value = p)
+}
+
+set.seed(111)
+berat <- round(rnorm(36, 247.8, 6), 1)   # kemasan kopi; sigma mesin = 6 g
+round(uji_z1(berat, mu0 = 250, sigma = 6), 4)
+```
+
+### Uji z Dua Sampel
+
+Membandingkan mean dua populasi independen bila $\sigma_1$ dan $\sigma_2$ diketahui (atau kedua sampel besar, sehingga $s_1$ dan $s_2$ dapat dipakai sebagai pengganti):
+
+$$
+z = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)_0}{\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}}
+$$
+
+Biasanya $(\mu_1 - \mu_2)_0 = 0$ ("tidak ada perbedaan").
+
+**Contoh:** Sebuah e-commerce membandingkan rata-rata nilai belanja per transaksi di Bandung dan Surabaya. Karena sampel sangat besar, simpangan baku sampel dipakai sebagai $\sigma$.
+
+```{r uji-z2}
+uji_z2 <- function(x1, x2, sigma1 = sd(x1), sigma2 = sd(x2), selisih0 = 0, conf = 0.95) {
+  se <- sqrt(sigma1^2 / length(x1) + sigma2^2 / length(x2))
+  d  <- mean(x1) - mean(x2)
+  z  <- (d - selisih0) / se
+  ci <- d + c(-1, 1) * qnorm(1 - (1 - conf) / 2) * se
+  c(selisih = d, SE = se, z = z, p_value = 2 * pnorm(-abs(z)),
+    CI_bawah = ci[1], CI_atas = ci[2])
+}
+
+set.seed(112)
+bandung  <- round(rlnorm(420, log(185000), 0.5), -2)
+surabaya <- round(rlnorm(380, log(172000), 0.5), -2)
+
+c(Mean_Bandung = mean(bandung), Mean_Surabaya = mean(surabaya))
+round(uji_z2(bandung, surabaya), 4)
+```
+
+**Interpretasi:** Nilai z = 1,34 dengan p = 0,179, jauh di atas 0,05, sehingga $H_0$ tidak ditolak. Selisih rata-rata sekitar Rp 11.300 kemungkinan hanya akibat variasi sampel. Selang kepercayaan 95% (−Rp 5.162 sampai Rp 27.674) memuat nol, sehingga arah selisihnya pun belum pasti. Ini tidak membuktikan kedua kota sama, hanya bahwa data belum cukup untuk menyatakan keduanya berbeda. Karena sampelnya besar (420 dan 380), CLT membuat uji z tetap sah walaupun nilai belanja menjulur ke kanan.
+
+## Distribusi t dan Asumsinya
+
+### Distribusi t
+
+Ketika $\sigma$ diganti dengan $s$, statistik $\dfrac{\bar{x} - \mu}{s/\sqrt{n}}$ tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat bebas $df$. Distribusi t berekor lebih tebal untuk mengakomodasi ketidakpastian tambahan dari menaksir $\sigma$.
+
+```{r distribusi-t}
+df_list <- c(2, 5, 10, 30, 100)
+data.frame(df = df_list,
+           t_kritis_dua_arah_5pct = round(qt(0.975, df_list), 3),
+           P_T_lebih_dari_1.96    = round(2 * pt(-1.96, df_list), 4))
+```
+
+Jika kita keliru memakai 1,96 untuk sampel kecil (misalnya $df = 5$), peluang kesalahan Tipe I sebenarnya bukan 5% melainkan sekitar 10,7%.
+
+### Asumsi Uji t
+
+| Asumsi | Arti | Cara memeriksa |
+|---|---|---|
+| Sampel acak / independen | Observasi tidak saling memengaruhi | Desain pengumpulan data (Pertemuan 3) |
+| Normalitas | Populasi (atau selisih, untuk uji berpasangan) kira-kira normal | Histogram, boxplot, QQ-plot |
+| Kesamaan varians (hanya uji pooled) | $\sigma_1^2 = \sigma_2^2$ | Rasio SD; lebih aman pakai Welch |
+
+**Seberapa penting normalitas?** Uji t cukup **tahan (robust)** terhadap penyimpangan normalitas berkat CLT:
+
+| Ukuran sampel | Syarat praktis |
+|---|---|
+| $n < 15$ | Data harus kira-kira normal, tanpa outlier |
+| $15 \le n < 40$ | Boleh sedikit menceng, tanpa outlier ekstrem |
+| $n \ge 40$ | Umumnya aman meskipun data menceng |
+
+### QQ-Plot: Memeriksa Normalitas Secara Visual
+
+QQ-plot membandingkan kuantil data dengan kuantil distribusi normal. Jika data normal, titik-titik mengikuti garis lurus.
+
+```{r qqplot-demo, fig.width = 10, fig.height = 3.5}
+set.seed(113)
+contoh_normal  <- rnorm(30, 50, 10)
+contoh_menceng <- rexp(30, 0.1)
+contoh_outlier <- c(rnorm(29, 50, 5), 95)
+
+par(mfrow = c(1, 3))
+for (d in list(list(contoh_normal, "Normal"),
+               list(contoh_menceng, "Menjulur kanan"),
+               list(contoh_outlier, "Ada outlier"))) {
+  qqnorm(d[[1]], main = d[[2]], pch = 16, col = "#4C72B0")
+  qqline(d[[1]], col = "firebrick", lwd = 2)
+}
+par(mfrow = c(1, 1))
+```
+
+Pola melengkung menandakan kemencengan; satu titik yang jauh dari garis menandakan outlier.
+
+## Uji t Satu Sampel
+
+$$
+t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}}, \qquad df = n - 1
+$$
+
+**Contoh:** Divisi customer support menargetkan rata-rata waktu penyelesaian tiket paling lama 24 jam. Manajer mengambil sampel acak 18 tiket bulan ini. Apakah target terlampaui (rata-rata lebih dari 24 jam)?
+
+```{r tiket-data}
+tiket <- c(22.5, 27.1, 25.8, 19.4, 30.2, 26.7, 24.9, 21.3, 28.4,
+           26.0, 23.7, 29.5, 25.1, 22.8, 27.9, 24.4, 31.0, 26.3)
+
+round(c(n = length(tiket), Mean = mean(tiket), SD = sd(tiket)), 3)
+```
+
+### Langkah 1–2: Hipotesis dan Asumsi
+
+$H_0: \mu \le 24$ jam (target terpenuhi); $H_1: \mu > 24$ jam (target terlampaui); $\alpha = 0{,}05$.
+
+```{r tiket-asumsi, fig.width = 9, fig.height = 4}
+par(mfrow = c(1, 2))
+hist(tiket, breaks = 6, col = "#9ecae1", border = "white",
+     main = "Waktu penyelesaian", xlab = "Jam")
+qqnorm(tiket, pch = 16, col = "#4C72B0")
+qqline(tiket, col = "firebrick", lwd = 2)
+par(mfrow = c(1, 1))
+```
+
+Dengan $n = 18$, data tampak kira-kira simetris dan titik QQ-plot mengikuti garis tanpa outlier, sehingga asumsi normalitas cukup terpenuhi.
+
+### Langkah 3: Perhitungan Manual
+
+```{r tiket-manual}
+n_t   <- length(tiket)
+t_hit <- (mean(tiket) - 24) / (sd(tiket) / sqrt(n_t))
+df_t  <- n_t - 1
+c(t = round(t_hit, 4), df = df_t, t_kritis = round(qt(0.95, df_t), 4),
+  p_value = round(1 - pt(t_hit, df_t), 4))
+```
+
+### Langkah 4: Dengan t.test()
+
+```{r tiket-ttest}
+t.test(tiket, mu = 24, alternative = "greater")
+```
+
+Uji satu arah menghasilkan selang kepercayaan satu sisi (batas bawah saja, batas atas `Inf`). Untuk melaporkan rentang rata-rata, gunakan selang dua sisi:
+
+```{r tiket-ci}
+round(t.test(tiket)$conf.int, 2)
+```
+
+### Langkah 5: Kesimpulan
+
+**Interpretasi:** Nilai t = 2,36 melewati t kritis 1,74 dan p = 0,0152 < 0,05, jadi $H_0$ ditolak. Rata-rata penyelesaian tiket 25,7 jam, lebih lambat dari target 24 jam. Selang dua sisi 24,2–27,3 jam menunjukkan bahwa kelebihannya hanya sekitar 0,2 sampai 3,3 jam. Secara statistik target terlampaui, tetapi tim support dapat menilai sendiri apakah keterlambatan sekecil itu perlu ditangani.
+
+## Uji t Dua Sampel Independen
+
+Dipakai untuk membandingkan mean dua kelompok berbeda yang tidak saling berpasangan.
+
+### Dua Versi: Pooled dan Welch
+
+| | Pooled (varians sama) | Welch (varians tidak harus sama) |
+|---|---|---|
+| Asumsi | $\sigma_1^2 = \sigma_2^2$ | Tidak mengasumsikan varians sama |
+| Standard error | $s_p\sqrt{\dfrac{1}{n_1} + \dfrac{1}{n_2}}$ dengan $s_p^2 = \dfrac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1 + n_2 - 2}$ | $\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}$ |
+| Derajat bebas | $n_1 + n_2 - 2$ | Rumus Welch–Satterthwaite (biasanya pecahan) |
+| Fungsi R | `t.test(x, y, var.equal = TRUE)` | `t.test(x, y)` (bawaan R) |
+
+Statistik uji keduanya: $t = \dfrac{(\bar{x}_1 - \bar{x}_2) - 0}{SE}$.
+
+**Rekomendasi modern:** gunakan Welch sebagai bawaan. Jika varians memang sama, hasil Welch hampir identik dengan pooled. Jika varians berbeda (terutama dengan ukuran kelompok tidak seimbang), uji pooled bisa sangat menyesatkan. Aturan praktis lama "pooled boleh jika SD terbesar/terkecil < 2" masih sering diajarkan, tetapi Welch aman di kedua situasi.
+
+### Contoh: Uji A/B Waktu Checkout
+
+Tim produk menguji desain halaman checkout baru. Pengguna diacak ke desain lama (A) atau baru (B), lalu dicatat waktu menyelesaikan pembayaran (detik).
+
+```{r ab-data}
+set.seed(114)
+desain_A <- round(rnorm(28, mean = 74, sd = 14), 1)
+desain_B <- round(rnorm(32, mean = 65, sd = 11), 1)
+
+ringkas <- function(x) c(n = length(x), Mean = mean(x), SD = sd(x), Median = median(x))
+knitr::kable(round(rbind(A_lama = ringkas(desain_A), B_baru = ringkas(desain_B)), 2),
+             caption = "Waktu checkout (detik)")
+```
+
+```{r ab-boxplot, fig.width = 8, fig.height = 4}
+boxplot(list("A (lama)" = desain_A, "B (baru)" = desain_B),
+        col = c("#fdae6b", "#9ecae1"), horizontal = TRUE, las = 1,
+        xlab = "Waktu checkout (detik)", main = "Uji A/B Desain Checkout")
+stripchart(list(desain_A, desain_B), add = TRUE, method = "jitter",
+           pch = 16, col = rgb(0, 0, 0, 0.4), jitter = 0.15)
+```
+
+**Hipotesis:** $H_0: \mu_A = \mu_B$ (tidak ada perbedaan); $H_1: \mu_A \ne \mu_B$; $\alpha = 0{,}05$. Uji dua arah dipilih karena desain baru bisa saja justru lebih lambat.
+
+### Perhitungan Manual (Welch)
+
+```{r ab-manual}
+n1 <- length(desain_A); n2 <- length(desain_B)
+v1 <- var(desain_A);    v2 <- var(desain_B)
+
+se_w <- sqrt(v1 / n1 + v2 / n2)
+t_w  <- (mean(desain_A) - mean(desain_B)) / se_w
+df_w <- (v1 / n1 + v2 / n2)^2 / ((v1 / n1)^2 / (n1 - 1) + (v2 / n2)^2 / (n2 - 1))
+
+c(selisih = round(mean(desain_A) - mean(desain_B), 3), SE = round(se_w, 3),
+  t = round(t_w, 4), df = round(df_w, 2),
+  p_value = signif(2 * pt(-abs(t_w), df_w), 4))
+```
+
+### Dengan t.test()
+
+```{r ab-ttest}
+t.test(desain_A, desain_B)                              # Welch (bawaan)
+t.test(desain_A, desain_B, var.equal = TRUE)$p.value    # pooled, sebagai pembanding
+```
+
+### Besar Efek: Cohen's d
+
+P-value tidak menunjukkan seberapa besar perbedaannya. Cohen's d menyatakan selisih mean dalam satuan simpangan baku gabungan:
+
+$$
+d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}
+$$
+
+| $\lvert d \rvert$ | Pedoman kasar (Cohen) |
+|---|---|
+| sekitar 0,2 | Kecil |
+| sekitar 0,5 | Sedang |
+| sekitar 0,8 atau lebih | Besar |
+
+```{r cohen-d}
+cohen_d <- function(x, y) {
+  sp <- sqrt(((length(x) - 1) * var(x) + (length(y) - 1) * var(y)) /
+               (length(x) + length(y) - 2))
+  (mean(x) - mean(y)) / sp
+}
+round(cohen_d(desain_A, desain_B), 3)
+```
+
+**Interpretasi:** Welch $t(45{,}8) = 2{,}24$ dengan p = 0,030 < 0,05, maka $H_0$ ditolak. Desain B (baru) rata-rata 7,7 detik lebih cepat daripada desain A. Selang kepercayaannya 0,8–14,6 detik, sehingga penghematannya bisa sangat kecil atau cukup besar. Cohen's d = 0,6 termasuk efek sedang. Karena pengguna diacak ke dua desain, selisih ini dapat dikaitkan dengan desain itu sendiri.
+
+### Mengapa Welch Lebih Aman? Simulasi
+
+Kita simulasikan situasi $H_0$ benar (mean sama) tetapi varians berbeda jauh, dengan kelompok kecil bervarians besar.
+
+```{r simulasi-welch}
+set.seed(115)
+sim_tipe1 <- replicate(5000, {
+  x <- rnorm(10, 50, 15)   # kelompok kecil, SD besar
+  y <- rnorm(40, 50, 5)    # kelompok besar, SD kecil
+  c(Pooled = t.test(x, y, var.equal = TRUE)$p.value <= 0.05,
+    Welch  = t.test(x, y)$p.value <= 0.05)
+})
+round(rowMeans(sim_tipe1), 3)   # seharusnya sekitar 0,05
+```
+
+**Interpretasi:** Padahal $H_0$ benar, uji pooled menolaknya pada 25,5% simulasi, hampir lima kali dari batas 5%. Welch menolak pada 5,2%, mendekati yang dijanjikan. Penyebabnya, kelompok kecil dengan SD besar mendapat bobot terlalu rendah pada SD gabungan, sehingga SE terlalu kecil dan t terlalu mudah tampak signifikan. Itu alasan Welch menjadi pilihan bawaan.
+
+## Uji t Berpasangan
+
+Data berpasangan muncul ketika setiap nilai di satu kelompok terhubung secara alami dengan satu nilai di kelompok lain:
+
+- Pengukuran sebelum–sesudah pada subjek yang sama.
+- Dua perlakuan pada subjek yang sama (misalnya dua merek ban dipasang pada mobil yang sama).
+- Pasangan yang dicocokkan (kembar, pasangan suami–istri, dua titik pantau pada hari yang sama).
+
+Kuncinya: analisis dilakukan pada selisih $d_i = x_{\text{sesudah},i} - x_{\text{sebelum},i}$, sehingga uji berpasangan pada dasarnya adalah uji t satu sampel terhadap selisih dengan $\mu_d = 0$:
+
+$$
+t = \frac{\bar{d} - 0}{s_d / \sqrt{n}}, \qquad df = n - 1 \ (\text{banyaknya pasangan})
+$$
+
+### Contoh: Skor Sebelum dan Sesudah Pelatihan
+
+Dua belas karyawan mengikuti tes analisis data sebelum dan sesudah pelatihan tiga hari.
+
+```{r pelatihan-data}
+pelatihan <- data.frame(
+  karyawan = paste0("K", sprintf("%02d", 1:12)),
+  sebelum  = c(52, 68, 45, 71, 60, 55, 80, 48, 63, 58, 74, 66),
+  sesudah  = c(58, 72, 50, 74, 67, 57, 84, 55, 66, 65, 77, 70)
+)
+pelatihan$selisih <- pelatihan$sesudah - pelatihan$sebelum
+pelatihan
+
+round(c(Mean_selisih = mean(pelatihan$selisih), SD_selisih = sd(pelatihan$selisih)), 3)
+```
+
+```{r pelatihan-plot, fig.width = 9, fig.height = 4}
+par(mfrow = c(1, 2))
+matplot(t(pelatihan[, c("sebelum", "sesudah")]), type = "b", pch = 16, lty = 1,
+        col = rgb(0.2, 0.4, 0.7, 0.6), xaxt = "n", xlim = c(0.8, 2.2),
+        ylab = "Skor tes", main = "Setiap garis = satu karyawan")
+axis(1, at = 1:2, labels = c("Sebelum", "Sesudah"))
+
+hist(pelatihan$selisih, breaks = seq(-1, 8, by = 1), col = "#a1d99b", border = "white",
+     xlim = c(-1, 8), main = "Distribusi selisih", xlab = "Sesudah - Sebelum")
+abline(v = 0, col = "firebrick", lwd = 2, lty = 2)
+par(mfrow = c(1, 1))
+```
+
+Hampir semua garis naik, dan seluruh selisih bernilai positif.
+
+**Hipotesis:** $H_0: \mu_d \le 0$ (pelatihan tidak menaikkan skor); $H_1: \mu_d > 0$; $\alpha = 0{,}05$.
+
+```{r pelatihan-manual}
+d   <- pelatihan$selisih
+t_d <- mean(d) / (sd(d) / sqrt(length(d)))
+data.frame(t = round(t_d, 4), df = length(d) - 1,
+           p_value = signif(1 - pt(t_d, length(d) - 1), 4))
+
+t.test(pelatihan$sesudah, pelatihan$sebelum, paired = TRUE, alternative = "greater")
+```
+
+**Interpretasi:** Rata-rata kenaikan skor 4,6 poin, dengan t = 8,91 dan p = 0,0000012, sehingga $H_0$ ditolak. Seluruh 12 karyawan mengalami kenaikan, jadi pola ini konsisten pada setiap orang. Meski demikian, tanpa kelompok kontrol kenaikan ini belum bisa dipastikan berasal dari pelatihan, karena peserta mungkin hanya terbantu oleh pengalaman mengerjakan tes yang sama.
+
+### Mengapa Pasangan Penting?
+
+Apa yang terjadi jika data yang sama keliru dianalisis sebagai dua kelompok independen?
+
+```{r pasangan-penting}
+knitr::kable(data.frame(
+  Analisis = c("Berpasangan (benar)", "Independen (keliru)"),
+  t = round(c(t.test(pelatihan$sesudah, pelatihan$sebelum, paired = TRUE)$statistic,
+              t.test(pelatihan$sesudah, pelatihan$sebelum)$statistic), 3),
+  p_value = signif(c(t.test(pelatihan$sesudah, pelatihan$sebelum, paired = TRUE)$p.value,
+                     t.test(pelatihan$sesudah, pelatihan$sebelum)$p.value), 3)
+), caption = "Data sama, desain analisis berbeda (dua arah)")
+
+round(c(SD_skor_sebelum = sd(pelatihan$sebelum), SD_selisih = sd(pelatihan$selisih)), 2)
+```
+
+**Interpretasi:** Statistik t turun dari 8,91 menjadi 1,09, dan p naik dari 0,0000023 menjadi 0,288 hanya karena cara analisisnya berbeda. Skor awal antarkaryawan sangat beragam (SD ≈ 10,7), sedangkan selisih tiap orang hampir seragam (SD ≈ 1,8). Uji independen menganggap keragaman skor awal itu sebagai "noise" yang menutupi efek, sedangkan uji berpasangan menghapusnya dengan membandingkan setiap orang dengan dirinya sendiri.
+
+**Catatan desain:** desain terbaik membandingkan kelompok yang dilatih dengan kelompok kontrol yang diacak.
+
+## Menafsirkan dan Melaporkan Hasil
+
+### Anatomi Output t.test()
+
+| Bagian output | Arti |
+|---|---|
+| `t = ...` | Statistik uji: jarak selisih dari $H_0$ dalam satuan SE |
+| `df = ...` | Derajat bebas (pecahan pada Welch) |
+| `p-value = ...` | Peluang hasil seekstrem ini jika $H_0$ benar |
+| `alternative hypothesis: ...` | Arah $H_1$ yang dipakai; periksa apakah sesuai rencana |
+| `95 percent confidence interval` | Rentang nilai masuk akal untuk $\mu$, $\mu_1 - \mu_2$, atau $\mu_d$ |
+| `sample estimates` | Mean sampel (atau mean selisih) |
+
+Hasil `t.test()` dapat diambil bagian per bagian:
+
+```{r anatomi}
+hasil <- t.test(desain_A, desain_B)
+c(t = unname(hasil$statistic), df = unname(hasil$parameter), p = hasil$p.value)
+hasil$conf.int
+hasil$estimate
+```
+
+### Format Pelaporan
+
+Laporan hasil uji yang lengkap memuat: uji yang dipakai, statistik uji dengan df, p-value, besar efek dengan selang kepercayaan, dan kesimpulan dalam konteks. Contoh:
+
+> Uji t Welch menunjukkan waktu checkout desain baru (M = 65,8 detik, SD = 10,2) lebih cepat daripada desain lama (M = 73,5, SD = 15,4), t(45,8) = 2,24, p = 0,03, selisih 7,7 detik (CI 95%: 0,8–14,6), d = 0,6.
+
+## Studi Kasus Komprehensif: Evaluasi Program Pelatihan Analitik
+
+**Konteks:** Sebuah perusahaan menyelenggarakan pelatihan analitik data untuk karyawannya dalam dua format: luring (tatap muka) dan daring. Setiap peserta mengerjakan tes sebelum (pre-test) dan sesudah (post-test) pelatihan dengan skala 0–100. Manajemen mengajukan tiga pertanyaan.
+
+```{r kasus-data}
+set.seed(2026)
+n_lur <- 20; n_dar <- 24
+kasus <- data.frame(
+  format = c(rep("Luring", n_lur), rep("Daring", n_dar)),
+  pre    = round(c(rnorm(n_lur, 58, 10), rnorm(n_dar, 57, 11)))
+)
+kasus$post <- round(kasus$pre + ifelse(kasus$format == "Luring",
+                                       rnorm(n_lur, 14, 5), rnorm(n_dar, 10, 6)))
+kasus$gain <- kasus$post - kasus$pre
+
+aggregate(cbind(pre, post, gain) ~ format, data = kasus,
+          FUN = function(v) round(mean(v), 2))
+```
+
+### Pertanyaan 1: Apakah Rata-rata Post-test Seluruh Peserta Mencapai Standar Kompetensi 70?
+
+Uji t satu sampel; $H_0: \mu \le 70$ vs $H_1: \mu > 70$.
+
+```{r q1}
+q1 <- t.test(kasus$post, mu = 70, alternative = "greater")
+q1
+round(t.test(kasus$post)$conf.int, 2)
+```
+
+**Interpretasi:** Rata-rata post-test 68, lebih rendah dari standar 70, dengan t = −1,30 dan p = 0,90. Gagal menolak $H_0$. Karena rata-rata sampel bahkan berada di bawah 70, tidak ada indikasi peserta melampaui standar. Selang 64,9–71,1 masih memuat 70, jadi kita juga tidak bisa menyatakan rata-ratanya pasti di bawah standar.
+
+### Pertanyaan 2: Apakah Pelatihan Meningkatkan Skor?
+
+Uji t berpasangan pada seluruh peserta; $H_0: \mu_d \le 0$ vs $H_1: \mu_d > 0$.
+
+```{r q2}
+q2 <- t.test(kasus$post, kasus$pre, paired = TRUE, alternative = "greater")
+q2
+round(t.test(kasus$gain)$conf.int, 2)   # CI dua sisi untuk rata-rata kenaikan
+```
+
+**Interpretasi:** Rata-rata kenaikan 11,1 poin (CI 95%: 9,4–12,8) dengan p ≈ $6{,}7 \times 10^{-17}$, sehingga $H_0$ ditolak dengan sangat meyakinkan. Skor peserta naik secara nyata setelah pelatihan, dan kenaikannya cukup besar. Catatan tentang tidak adanya kelompok kontrol tetap berlaku.
+
+### Pertanyaan 3: Apakah Kenaikan Skor Berbeda antara Format Luring dan Daring?
+
+Uji t independen pada gain (kenaikan skor) kedua kelompok; $H_0: \mu_{\text{luring}} = \mu_{\text{daring}}$ vs $H_1: \mu_{\text{luring}} \ne \mu_{\text{daring}}$.
+
+```{r q3, fig.width = 7, fig.height = 4}
+gain_lur <- kasus$gain[kasus$format == "Luring"]
+gain_dar <- kasus$gain[kasus$format == "Daring"]
+
+boxplot(list(Luring = gain_lur, Daring = gain_dar),
+        col = c("#a1d99b", "#9ecae1"), ylab = "Kenaikan skor (post - pre)",
+        main = "Kenaikan Skor menurut Format Pelatihan")
+
+q3 <- t.test(gain_lur, gain_dar)
+q3
+round(cohen_d(gain_lur, gain_dar), 3)
+```
+
+**Interpretasi:** Kenaikan skor format luring rata-rata 13,0 poin dan daring 9,5 poin, selisih 3,5 poin. Welch t = 2,25, p = 0,031, sehingga $H_0$ ditolak. Selang kepercayaan selisihnya 0,35–6,65 poin, jadi keunggulan luring pasti positif tetapi ukurannya masih lebar. Cohen's d = 0,65 menunjukkan efek sedang. Hal ini belum tentu disebabkan oleh formatnya, karena peserta tidak diacak.
+
+### Pertanyaan Diskusi dan Jawaban
+
+**1. Mengapa ketiga pertanyaan memakai uji yang berbeda?**
+
+- Q1 membandingkan **satu kelompok dengan satu angka** (standar 70): uji t satu sampel.
+- Q2 membandingkan **dua pengukuran pada orang yang sama**: uji t berpasangan.
+- Q3 membandingkan **dua kelompok orang yang berbeda**: uji t independen.
+
+**2. Mengapa Q3 memakai gain, bukan post-test saja?**
+
+Skor awal peserta berbeda-beda. Jika hanya membandingkan post-test, perbedaan kemampuan awal ikut tercampur dengan efek format. Gain mengurangi pengaruh skor awal.
+
+**3. Apa keterbatasan kesimpulan Q3?**
+
+Jika peserta memilih sendiri formatnya, kelompok luring dan daring bisa berbeda dalam hal lain, misalnya motivasi atau jarak rumah. Ini disebut *confounding* (Pertemuan 3). Untuk menyimpulkan sebab-akibat, peserta perlu diacak ke format pelatihan.
+
+## Latihan Mandiri
+
+### Latihan Utama A: Dataset sleep (Uji t Berpasangan)
+
+Dataset bawaan `sleep` mencatat tambahan jam tidur (`extra`) 10 pasien setelah diberi dua obat berbeda (`group` 1 dan 2). Setiap pasien menerima kedua obat (ID sama).
+
+```{r sleep-data}
+sleep_wide <- reshape(sleep, idvar = "ID", timevar = "group", direction = "wide")
+names(sleep_wide) <- c("ID", "obat1", "obat2")
+sleep_wide$selisih <- sleep_wide$obat2 - sleep_wide$obat1
+sleep_wide
+```
+
+### Tugas 1: Tentukan Desain dan Uji yang Tepat
+
+**Jawaban:** data berpasangan, karena setiap pasien menerima kedua obat. Uji yang tepat adalah uji t berpasangan.
+
+### Tugas 2: Uji Berpasangan dan Uji Independen (Keliru), Lalu Bandingkan
+
+```{r sleep-tugas2}
+t.test(sleep_wide$obat2, sleep_wide$obat1, paired = TRUE)
+t.test(sleep_wide$obat2, sleep_wide$obat1)$p.value
+```
+
+**Interpretasi:** Uji berpasangan memberi t = 4,06 dan p = 0,0028, sehingga obat 2 menambah tidur rata-rata 1,58 jam lebih banyak daripada obat 1 (CI 95%: 0,70–2,46 jam). Dengan uji independen yang salah, p = 0,079 dan kesimpulannya terbalik menjadi tidak signifikan. Perbedaannya muncul karena kemampuan tidur antarpasien sangat bervariasi, dan hanya uji berpasangan yang menyingkirkan variasi itu.
+
+### Tugas 3: Periksa Asumsi Normalitas Selisih
+
+```{r sleep-qq, fig.width = 6, fig.height = 4}
+qqnorm(sleep_wide$selisih, pch = 16, col = "#4C72B0",
+       main = "QQ-plot selisih (obat2 - obat1)")
+qqline(sleep_wide$selisih, col = "firebrick", lwd = 2)
+```
+
+**Interpretasi:** Sebagian besar titik berada dekat garis, tetapi satu titik (selisih 4,6 jam) tampak jauh di atas garis. Dengan hanya 10 pasangan, satu nilai ekstrem itu bisa memengaruhi hasil. Kesimpulan uji berpasangan masih dapat dipakai, tetapi sebaiknya disertai catatan bahwa normalitas tidak sepenuhnya meyakinkan.
+
+### Latihan Utama B: Dataset ToothGrowth (Uji t Independen)
+
+`ToothGrowth` mencatat panjang odontoblas (`len`) 60 marmut yang diberi vitamin C melalui jus jeruk (`OJ`) atau asam askorbat (`VC`). Setiap marmut hanya menerima satu jenis suplemen.
+
+### Tugas 4: Bandingkan Panjang Odontoblas antara OJ dan VC pada Dosis 0,5 mg/hari
+
+```{r tg-tugas4}
+tg <- subset(ToothGrowth, dose == 0.5)
+tapply(tg$len, tg$supp, function(v) round(c(n = length(v), Mean = mean(v), SD = sd(v)), 2))
+
+hasil_tg <- t.test(len ~ supp, data = tg)
+hasil_tg
+round(cohen_d(tg$len[tg$supp == "OJ"], tg$len[tg$supp == "VC"]), 2)
+```
+
+### Tugas 5: Tuliskan Kesimpulan Lengkap
+
+**Interpretasi:** Pada dosis 0,5 mg/hari, panjang odontoblas kelompok OJ rata-rata 13,2 dan VC 8,0, selisih 5,25. Welch $t(15) = 3{,}17$ dengan p = 0,0064, sehingga $H_0$ ditolak. Selisih sebenarnya diperkirakan antara 1,7 dan 8,8. Cohen's d = 1,42 adalah efek sangat besar, tetapi dengan hanya 10 marmut per kelompok, taksiran ini masih cukup lebar.
+
+### Tugas 6 (Tantangan): Uji Satu Sampel
+
+Apakah rata-rata panjang odontoblas kelompok VC dosis 2 mg/hari berbeda dari 25?
+
+```{r tg-tugas6}
+vc2 <- ToothGrowth$len[ToothGrowth$supp == "VC" & ToothGrowth$dose == 2]
+t.test(vc2, mu = 25)
+```
+
+**Interpretasi:** Rata-rata kelompok VC dosis 2 mg/hari 26,1, dengan t = 0,75 dan p = 0,47. Gagal menolak $H_0$. Nilai 25 berada di dalam selang kepercayaan 22,7–29,6, jadi data konsisten dengan rata-rata 25. Ini tidak membuktikan rata-ratanya tepat 25, hanya bahwa sampel sebanyak 10 belum cukup untuk membedakannya.
+
+### Latihan Tambahan (Self-Check)
+
+Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada komentar kode.
+
+**Soal A.** Tentukan uji yang tepat: (1) membandingkan rata-rata gaji lulusan dua universitas; (2) membandingkan tekanan darah pasien sebelum dan sesudah terapi; (3) memeriksa apakah rata-rata isi botol berbeda dari 600 ml ($\sigma$ mesin diketahui 4 ml); (4) membandingkan kadar TSS di titik hulu dan hilir yang diukur pada 20 hari yang sama.
+
+```{r soal-a}
+# Kunci jawaban:
+# (1) Uji t dua sampel independen (Welch)
+# (2) Uji t berpasangan
+# (3) Uji z satu sampel
+# (4) Uji t berpasangan -- pasangan hulu-hilir pada HARI YANG SAMA
+#     (kondisi cuaca harian memengaruhi keduanya)
+```
+
+**Soal B.** Sampel 16 pengukuran memiliki $\bar{x} = 103{,}2$ dan $s = 6{,}4$. Uji $H_0: \mu = 100$ vs $H_1: \mu \ne 100$ pada $\alpha = 0{,}05$ secara manual.
+
+```{r soal-b}
+# Kunci jawaban:
+t <- (103.2 - 100) / (6.4 / sqrt(16))   # = 2.0
+qt(0.975, 15)                            # t kritis = 2.131
+2 * pt(-abs(t), 15)                      # p = 0.064 -> gagal menolak H0 pada 5%
+# Catatan: dengan z (keliru), p = 0.0455 -> "signifikan". Pentingnya memakai t untuk n kecil!
+```
+
+**Soal C.** Kelompok 1: $n = 12$, $\bar{x} = 45$, $s = 5$. Kelompok 2: $n = 15$, $\bar{x} = 40$, $s = 6$. Hitung statistik uji t pooled, df, dan Cohen's d.
+
+```{r soal-c}
+# Kunci jawaban:
+sp <- sqrt((11 * 5^2 + 14 * 6^2) / 25)        # 5.58
+t  <- (45 - 40) / (sp * sqrt(1/12 + 1/15))     # 2.31 ; df = 25
+2 * pt(-t, 25)                                 # p = 0.029
+(45 - 40) / sp                                 # d = 0.90 (besar)
+```
+
+**Soal D.** Seorang peneliti mengukur waktu reaksi 15 peserta dengan dan tanpa kafein (setiap peserta diuji dua kali), lalu melaporkan hasil `t.test(kafein, tanpa)` dengan $p = 0{,}18$ dan menyimpulkan "kafein tidak berpengaruh". Apa kesalahannya?
+
+```{r soal-d}
+# Kunci jawaban:
+# (1) Datanya berpasangan (peserta yang sama), tetapi dianalisis sebagai independen
+#     -> harus t.test(kafein, tanpa, paired = TRUE); variasi antarpeserta yang besar
+#     menutupi efek.
+# (2) "Gagal menolak H0" bukan bukti "tidak berpengaruh"; laporkan CI selisih dan besar efek.
+# (3) Periksa juga urutan perlakuan (sebaiknya diacak/diseimbangkan untuk menghindari efek belajar).
+```
+
+## Kesalahan Umum dalam Uji z dan Uji t
+
+1. **Menganalisis data berpasangan sebagai independen.** Kehilangan kepekaan besar; efek nyata tampak tidak signifikan.
+2. **Menganalisis data independen sebagai berpasangan.** Hanya karena jumlah datanya sama, bukan karena ada hubungan alami antarpasangan.
+3. **Memakai z untuk sampel kecil dengan $\sigma$ tidak diketahui.** Kesalahan Tipe I lebih besar dari $\alpha$.
+4. **Memaksakan uji pooled saat varians berbeda.** Gunakan Welch (bawaan `t.test()`).
+5. **Mengabaikan pemeriksaan asumsi untuk sampel kecil.** Outlier dan kemencengan dapat merusak uji t pada $n$ kecil.
+6. **Lupa mengatur `alternative`.** `t.test()` bawaannya dua arah; hipotesis satu arah harus dinyatakan dan ditetapkan sebelum melihat data.
+7. **Tertukar urutan kelompok pada `t.test(x, y)`.** Tanda selisih dan arah `alternative` mengikuti $x - y$.
+8. **Hanya melaporkan p-value.** Sertakan selisih, CI, dan Cohen's d.
+9. **Menyimpulkan sebab-akibat dari perbandingan kelompok yang tidak diacak.** Waspadai confounding.
+10. **Menyimpulkan efek pelatihan dari desain pre-post tanpa kelompok kontrol.** Kenaikan bisa karena efek belajar tes atau faktor waktu.
+11. **Membandingkan post-test antarkelompok tanpa memperhitungkan skor awal.** Gunakan gain atau metode yang mengendalikan skor awal.
+
+## Cheat Sheet: Fungsi R yang Digunakan
+
+| Fungsi | Kegunaan |
+|---|---|
+| `t.test(x, mu = mu0)` | Uji t satu sampel |
+| `t.test(x, y)` | Uji t independen Welch (bawaan) |
+| `t.test(x, y, var.equal = TRUE)` | Uji t independen pooled |
+| `t.test(y ~ g, data = df)` | Uji t independen dengan formula |
+| `t.test(x, y, paired = TRUE)` | Uji t berpasangan |
+| `alternative = "two.sided"` / `"greater"` / `"less"` | Arah $H_1$ (berlaku untuk $x - y$) |
+| `conf.level = 0.99` | Mengubah tingkat kepercayaan CI |
+| `hasil$statistic`, `$parameter`, `$p.value`, `$conf.int`, `$estimate` | Mengambil komponen hasil uji |
+| `qt(p, df)`, `pt(q, df)` | Nilai kritis dan peluang distribusi t |
+| `pnorm()`, `qnorm()` | Uji z |
+| `qqnorm(x)` + `qqline(x)` | QQ-plot untuk memeriksa normalitas |
+| `var(x)`, `sd(x)` | Varians dan SD sampel (untuk SE dan df Welch) |
+| `reshape(df, direction = "wide")` | Menyusun data berpasangan menjadi dua kolom |
+| `matplot(t(df), type = "b")` | Grafik garis sebelum–sesudah per subjek |
+| `tapply(y, g, f)`, `aggregate()` | Ringkasan per kelompok |
+
+## Glosarium Istilah
+
+| Istilah | Definisi Singkat |
+|---|---|
+| Uji z Satu Sampel | Membandingkan satu mean dengan nilai acuan bila $\sigma$ diketahui |
+| Uji z Dua Sampel | Membandingkan dua mean independen bila $\sigma_1$, $\sigma_2$ diketahui atau sampel besar |
+| Uji t Satu Sampel | Membandingkan satu mean dengan nilai acuan bila $\sigma$ ditaksir dengan $s$ |
+| Uji t Independen | Membandingkan mean dua kelompok yang tidak berpasangan |
+| Uji t Pooled | Uji t independen yang mengasumsikan varians kedua populasi sama |
+| Uji t Welch | Uji t independen tanpa asumsi varians sama; bawaan R |
+| Uji t Berpasangan | Uji t satu sampel terhadap selisih pasangan pengukuran |
+| Data Berpasangan | Data yang setiap nilainya terhubung alami dengan satu nilai lain |
+| Selisih (d) | Perbedaan nilai dalam satu pasangan |
+| Derajat Bebas (df) | Parameter distribusi t; bergantung pada ukuran sampel dan jenis uji |
+| Simpangan Baku Gabungan ($s_p$) | Taksiran SD bersama dua kelompok |
+| Cohen's d | Besar efek: selisih mean dibagi SD gabungan |
+| QQ-Plot | Grafik kuantil data vs kuantil normal untuk memeriksa normalitas |
+| Robust | Tetap valid meskipun asumsi sedikit dilanggar |
+| Gain Score | Kenaikan skor: post-test dikurangi pre-test |
+
+## Rangkuman dan Kesimpulan
+
+1. **Pilih uji dari desain data:** satu kelompok vs angka acuan (satu sampel), dua kelompok berbeda (independen), atau dua pengukuran pada unit yang sama (berpasangan).
+2. **Uji z** dipakai bila $\sigma$ diketahui atau sampel sangat besar; **uji t** adalah pilihan bawaan ketika $\sigma$ ditaksir dari data.
+3. Pada sampel kecil, distribusi t lebih lebar daripada normal. Memakai nilai kritis z di sana membuat kesalahan Tipe I lebih besar dari yang seharusnya.
+4. **Uji t independen:** gunakan Welch sebagai bawaan.
+5. **Uji t berpasangan** lebih peka karena membuang variasi antarindividu, tetapi hanya tepat bila datanya benar-benar berpasangan.
+6. **Laporkan secara lengkap:** statistik uji, df, p-value, selisih dengan CI, besar efek, dan kesimpulan dalam konteks beserta keterbatasan desain.
+
+**Jembatan ke sesi berikutnya:** uji t hanya membandingkan dua mean. Untuk tiga kelompok atau lebih, misalnya enam jenis pakan pada `chickwts`, banyak uji t akan menaikkan risiko false positive. Pertemuan 12 memperkenalkan uji F dan One-Way ANOVA sebagai solusinya.
+
+## Referensi Pendukung
+
+Materi ini merangkum topik uji z dan uji t untuk satu dan dua sampel yang umum dibahas pada buku teks pengantar statistika bisnis dan data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:
+
+- Modul/slide perkuliahan "Introduction to Statistics (SDT-1102)": Pertemuan 11, Uji z dan Uji t.
+- Delacre, M., Lakens, D., & Leys, C. (2017). Why Psychologists Should by Default Use Welch's t-test Instead of Student's t-test. *International Review of Social Psychology*, 30(1), 92–101.
+- Cohen, J. (1988). *Statistical Power Analysis for the Behavioral Sciences* (2nd ed.). Lawrence Erlbaum.
+- Dokumentasi resmi R: `?t.test`, `?qt`, `?qqnorm`, `?sleep`, `?ToothGrowth` (dapat diakses langsung di R/RStudio).
